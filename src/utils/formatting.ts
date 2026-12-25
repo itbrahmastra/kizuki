@@ -1,0 +1,356 @@
+import type { LinkedInDraft, PaperItem, ScheduleMode } from '../shared/types.ts';
+
+export function isTrustedOAuthOrigin(origin: string): boolean {
+  return origin === window.location.origin;
+}
+
+export function safeHref(url: string | undefined): string {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+export function getHostname(url: string | undefined): string {
+  const safe = safeHref(url);
+  if (!safe) return 'source';
+  try {
+    return new URL(safe).hostname.replace(/^www\./, '');
+  } catch {
+    return 'source';
+  }
+}
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Converts ASCII letters & digits in a short hook line to Unicode Mathematical Sans-Serif Bold
+ * so emphasis renders natively in LinkedIn feed posts (which strip Markdown **asterisks**).
+ */
+export function toUnicodeBold(text: string): string {
+  let out = '';
+  for (const ch of text) {
+    const code = ch.codePointAt(0);
+    if (code === undefined) continue;
+    if (code >= 65 && code <= 90) {
+      out += String.fromCodePoint(0x1d5d4 + (code - 65));
+    } else if (code >= 97 && code <= 122) {
+      out += String.fromCodePoint(0x1d5ee + (code - 97));
+    } else if (code >= 48 && code <= 57) {
+      out += String.fromCodePoint(0x1d7ec + (code - 48));
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+/**
+ * Returns the next high-engagement weekday morning slot (Tuesday, Wednesday, or Thursday at 08:30 AM local).
+ */
+export function getOptimalScheduleSlot(): Date {
+  const now = new Date();
+  const candidate = new Date(now);
+  candidate.setSeconds(0, 0);
+  candidate.setHours(8, 30, 0, 0);
+
+  // Move forward at least 1 hour from now
+  if (candidate.getTime() <= now.getTime() + 60 * 60 * 1000) {
+    candidate.setDate(candidate.getDate() + 1);
+  }
+
+  // Prefer Tue (2), Wed (3), Thu (4)
+  for (let i = 0; i < 7; i++) {
+    const day = candidate.getDay();
+    if (day === 2 || day === 3 || day === 4) {
+      return candidate;
+    }
+    candidate.setDate(candidate.getDate() + 1);
+  }
+  return candidate;
+}
+
+export function toLocalDateInput(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function toLocalTimeInput(date: Date): string {
+  const h = String(date.getHours()).padStart(2, '0');
+  const min = String(date.getMinutes()).padStart(2, '0');
+  return `${h}:${min}`;
+}
+
+export function formatReadableDateTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
+export function formatScheduleModeLabel(mode: ScheduleMode): string {
+  if (mode === 'immediate') return 'Immediate';
+  if (mode === 'optimal') return 'Optimal Window';
+  return 'Custom Schedule';
+}
+
+export function formatFeedPostText(
+  draft: LinkedInDraft,
+  options?: { boldHook?: boolean; includeHashtags?: boolean },
+): string {
+  const boldHook = options?.boldHook ?? false;
+  const includeHashtags = options?.includeHashtags ?? true;
+  let body = draft.feedPost.trim().replace(/\*\*(.*?)\*\*/g, '$1');
+
+  if (boldHook) {
+    const lines = body.split('\n');
+    const firstNonEmpty = lines.findIndex((line) => line.trim().length > 0);
+    if (firstNonEmpty >= 0 && lines[firstNonEmpty].length <= 180) {
+      lines[firstNonEmpty] = toUnicodeBold(lines[firstNonEmpty]);
+      body = lines.join('\n');
+    }
+  }
+
+  if (includeHashtags && !body.includes('#') && draft.hashtags.length > 0) {
+    const tags = draft.hashtags
+      .map((h) => `#${h.replace(/^#+/, '').replace(/\s+/g, '')}`)
+      .join(' ');
+    body = `${body}\n\n${tags}`;
+  }
+
+  return body;
+}
+
+export function formatFirstCommentSources(
+  draft: LinkedInDraft,
+  papers?: PaperItem[],
+): string {
+  const lines: string[] = ['Sources & papers referenced above:', ''];
+  if (papers && papers.length > 0) {
+    for (const p of papers) {
+      const safe = safeHref(p.url);
+      lines.push(`${p.rank}. ${p.title} (${p.venue})`);
+      if (safe) lines.push(safe);
+      lines.push('');
+    }
+  } else {
+    for (const sec of draft.sections) {
+      const safe = safeHref(sec.url);
+      lines.push(`${sec.rank}. ${sec.heading}`);
+      if (safe) lines.push(safe);
+      lines.push('');
+    }
+  }
+  return lines.join('\n').trim();
+}
+
+export function formatArticleMarkdown(draft: LinkedInDraft): string {
+  const lines: string[] = [
+    `# ${draft.articleHeadline}`,
+    '',
+    `*${draft.articleSubtitle}*`,
+    '',
+    `Reading time: ${draft.readTimeMinutes} min`,
+    '',
+    draft.openingEssay,
+    '',
+    '---',
+    '',
+  ];
+
+  for (const sec of draft.sections) {
+    lines.push(`## ${sec.rank}. ${sec.heading}`);
+    lines.push(`*${sec.domain} · ${sec.citationLine}*`);
+    lines.push('');
+    lines.push(sec.summary);
+    lines.push('');
+    for (const t of sec.takeaways) {
+      lines.push(`- ${t}`);
+    }
+    if (sec.url) {
+      lines.push('');
+      lines.push(`Source: ${sec.url}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('---');
+  lines.push('');
+  lines.push(draft.closingReflection);
+  lines.push('');
+  lines.push(`**Discussion:** ${draft.discussionPrompt}`);
+  lines.push('');
+  lines.push(draft.hashtags.map((h) => `#${h.replace(/^#+/, '')}`).join(' '));
+  return lines.join('\n');
+}
+
+export function formatArticlePlainText(draft: LinkedInDraft): string {
+  const lines: string[] = [
+    draft.articleHeadline,
+    draft.articleSubtitle,
+    `Reading time: ${draft.readTimeMinutes} min`,
+    '',
+    draft.openingEssay,
+    '',
+  ];
+  for (const sec of draft.sections) {
+    lines.push(`${sec.rank}. ${sec.heading}`);
+    lines.push(`${sec.domain} · ${sec.citationLine}`);
+    lines.push(sec.summary);
+    for (const t of sec.takeaways) {
+      lines.push(`• ${t}`);
+    }
+    const safe = safeHref(sec.url);
+    if (safe) lines.push(`Source: ${safe}`);
+    lines.push('');
+  }
+  lines.push(draft.closingReflection);
+  lines.push('');
+  lines.push(draft.discussionPrompt);
+  lines.push('');
+  lines.push(draft.hashtags.map((h) => `#${h.replace(/^#+/, '')}`).join(' '));
+  return lines.join('\n');
+}
+
+/**
+ * Generates clean, XSS-safe semantic HTML for pasting directly into LinkedIn's native Article editor.
+ */
+export function formatArticleHtml(draft: LinkedInDraft): string {
+  const parts: string[] = [
+    `<h1>${escapeHtml(draft.articleHeadline)}</h1>`,
+    `<p><em>${escapeHtml(draft.articleSubtitle)}</em></p>`,
+    `<p><strong>${escapeHtml(String(draft.readTimeMinutes))} min read</strong></p>`,
+  ];
+
+  for (const para of draft.openingEssay.split(/\n{2,}/)) {
+    const clean = para.trim();
+    if (clean) parts.push(`<p>${escapeHtml(clean)}</p>`);
+  }
+
+  for (const sec of draft.sections) {
+    parts.push(`<h2>${sec.rank}. ${escapeHtml(sec.heading)}</h2>`);
+    parts.push(`<p><em>${escapeHtml(sec.domain)} · ${escapeHtml(sec.citationLine)}</em></p>`);
+    parts.push(`<p>${escapeHtml(sec.summary)}</p>`);
+    if (sec.takeaways.length > 0) {
+      parts.push('<ul>');
+      for (const t of sec.takeaways) {
+        parts.push(`<li>${escapeHtml(t)}</li>`);
+      }
+      parts.push('</ul>');
+    }
+    const safe = safeHref(sec.url);
+    if (safe) {
+      parts.push(
+        `<p>Source: <a href="${escapeHtml(safe)}">${escapeHtml(getHostname(safe))}</a></p>`,
+      );
+    }
+  }
+
+  parts.push(`<p>${escapeHtml(draft.closingReflection)}</p>`);
+  parts.push(`<p><strong>Discussion:</strong> ${escapeHtml(draft.discussionPrompt)}</p>`);
+  const tags = draft.hashtags
+    .map((h) => `#${escapeHtml(h.replace(/^#+/, '').replace(/\s+/g, ''))}`)
+    .join(' ');
+  if (tags) parts.push(`<p>${tags}</p>`);
+  return parts.join('\n');
+}
+
+export async function copyTextReliable(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to legacy textarea copy (useful inside restricted iframes)
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function copyRichArticleToClipboard(draft: LinkedInDraft): Promise<'rich' | 'plain' | 'failed'> {
+  const html = formatArticleHtml(draft);
+  const plain = formatArticlePlainText(draft);
+
+  try {
+    if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+      const item = new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([plain], { type: 'text/plain' }),
+      });
+      await navigator.clipboard.write([item]);
+      return 'rich';
+    }
+  } catch {
+    // Fallback to plain text if ClipboardItem is blocked in iframe context
+  }
+
+  const ok = await copyTextReliable(plain);
+  return ok ? 'plain' : 'failed';
+}
+
+export function downloadTextFile(filename: string, content: string, mimeType = 'text/plain'): void {
+  const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+export async function downloadCoverImage(imageUrl: string, filename = 'linkedin-article-cover.jpg'): Promise<boolean> {
+  try {
+    const resp = await fetch(imageUrl);
+    if (!resp.ok) return false;
+    const blob = await resp.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(objectUrl);
+    return true;
+  } catch {
+    return false;
+  }
+}
+

@@ -1,0 +1,1672 @@
+{
+  "runs": [
+    {
+      "id": "run_5d0f5794",
+      "createdAt": "2026-12-25T21:17:15.481Z",
+      "timeframe": "past 24 hours (1 day)",
+      "focusPrompt": "Balanced coverage across all 7 topics: Networking (Cloudflare Radar, RIPE), Hacks & Zero-Days (Project Zero, Unit 42), Data Breaches (Krebs, The Record), ML & LLMs (JMLR, NeurIPS, Hugging Face, arXiv), Frontier AI (OpenAI, DeepMind, Anthropic), and AI Security (OWASP GenAI).",
+      "tone": "Principal Systems Architect — deeply technical with concrete architectural tradeoffs",
+      "sources": [
+        {
+          "title": "cve.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0K-gNEZRS9Wcf4tcBELRVjvMULIZ_wFk0g11ikDUzPEu5jppzktqIY8tqJJAT__SGMfblfDWnm9nus7GGApi5VliFqwHmbrxsLNe6ML_1V50R0XEHQ9g4uLmgyH8h7kjHaIft_Oc="
+        },
+        {
+          "title": "papercut.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3TItBtDOu9-4InKdQHz3bx0frP7rb3Smn14RFgzCyUxgduF2phBXsib8JYZjEhhsyEPmUNEN1F7dsmj8mx87xa14LeFF59ED0dtqnZDOHFevTi4GxuYsNb8oH1dcGNZguNdoJFntPhYJJN2Bqb91MXGRTQ2YHogHuZk8g_wbT1_BAD9TNko3t8mABI-wPAwzKrBqit4JTTxbTcpmsNxUM3uwL_eKYOQpAXD1_"
+        },
+        {
+          "title": "krebsonsecurity.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEudzTf7nBdyKmWG_8fPl7vn0Ao-SCI1hJyC7VTAbEtuke35cqqEd-hqSUWUcuVjFHLFKRFFV-dNMbypGtV28omFcZu57PjnHFpHtUCIBdwVwTSSoSgNuD40jFL2gveu95KvkWMFN724Gw5MOMEFet7z7MBlTkrlxTmZU2IBFhCHZs3r8Zr6IN15mFEDH36gJWv3xlcuvgAdjaBus5cgRWxqw=="
+        },
+        {
+          "title": "paloaltonetworks.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7wd_yzvPuwN-hOi3uzgkMPBbABu-vfy2Yx4nroxgsXs2yhngS9UMj_BTk3wwT-TDlojcdXCI-PLKmjyqaBo224VneotLme9xv71PwgHntsfcaQ6r7HLX0nTivUtA7gmSDngNhmWR2ReCDeNuZarQd_VV0pDPXLU68H1iDysIihGrzqkGrKg=="
+        },
+        {
+          "title": "ripe.net",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFgTovlvCAG_Sfuf0kTuC1BsK_qkd4J5zhDtvPJoiGDQXzsbz65TrwCdMK3ShiT3d-ilQvnpUAkwQkEfZUt1Jcve8btGE4tRNNVvRat728tMue5Ehc-suxPvkJ5FPfhPq-YfPGuwcsybX_o0ZjDDrb4tx9LZe6WbBSwE01hsPvC8zWL1IsGA87BE6E="
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYNKM3Oqr67NYgnPLZX9zdNG95VkY6XV-7Axs54IoAySZpg_dRNmToJd2n1xoXsWCNdG4vo5YAZrRWmFVfaxKzKyx5kedWdPOCKx-J1FCAKm6qLCZF0BjSr2RX5gei7EdXJOG92O55wMXtSQdgTLmQkQckOGtfKAqr0QC3aNAoQA=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjjUSxIvIMqzWS_6xdPu7ULiA9XTboVS7dV_PVhueEKwxZxY1mpU8siRyz8qu-kRGoRPZDG4PbNWdxrsNMkzTw9UssO8qhXV7r-oJUcfiJXG62vFIv"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFFtEN6fRurReVOvKhGoy-O2zA1QgHJkJ_fgfoVylK7qeppq2RxnBF1fasebNNUmalM6tijrrE7WZp2eA_IXJy-UcvLM4TX1ws31gGBpCF7ViJbDYRVUw=="
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxrVugsBCn_Br5ZUnlKE8Ex-muB5I6ok9xyuGDs8FwqpvBrUVLPgirb4phfG3U0mlAUdCzV8kid5xtrRahXOHzr8uDoYxnx1fR-92VmiFREeDlYV47MIxII354L3UB5W9smlkdPWxncjMjVuVm17xAv7pxMIHMr6srIjE-NIUaj3LY"
+        },
+        {
+          "title": "openwall.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUN_6dxLUQh_nQPXhZC-_QwXjgx-0i4vXOytXqC3JKEWNigEoRi9qxWMd651DNPBDqaALZHcd5IvGZ-b88u8r7uT_5TW9ozs91SJvGugH7ItRRZE9cixEjHob6nQX8T0Fb1QbQQiOby5D4-_ku5g=="
+        },
+        {
+          "title": "ubuntu.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvkyxktr8q7VhHSdUZ_8GIB_kgDTqJNhJi5sYDNJBm2VMMiFbalXcUpu5mBisU9JEqbQR2a5xoVEmu0cZ2CoJ_bzYwFXPB2R1gdoK_nkS4g1tqpoJbtrKVk8SVPl6KAYKD"
+        },
+        {
+          "title": "nist.gov",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEW3Ket019jCzysdPY5O3SHx6Ee0sDhxRr_LK_TnQ1b_IzDu60BjiTdmiE1ZqRjSZCDQeuoFXcrub_tvQAwFQS15WXKw0ms63bb-rBDDcWNNa2a0TV2FZ5e0lyrnrW7UUW6ZPw4Kw=="
+        },
+        {
+          "title": "secalerts.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeF88hK3aiE202pbpXJHsWRHxyX8oMAm5FRP3Oa_ktTIvlmXtGsLVxFHIhowEzkSO2JPU5mFVC3kdvh62Uoi8L0wH32Ii6_A9t01cNc68K1Tjbc4F4X89s_FK5Qxb3pA73o1iol2Od"
+        },
+        {
+          "title": "tenable.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHxKTBOZAUlvQph886OS2vuG864Clh3nkcnd4Oo3lsvWo28E8xbNguoIa-5-o_tA2N9IGO5UeJwgkWn-Y8iI2JbZCzZUwyad3RWw5isFvb15WPKbQyEHtnvHxmDD8eNGRYiM0k7PI8EKkKcNhgTAIgiXi1rw2xxb5xbdiPjEHByXLYVoDOlrTtvArUoiJMmULRIo2JzHdZ97X9OAv7YO2pj-zftg=="
+        },
+        {
+          "title": "aviatrix.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEccEDkRtiLpo0hUkQiFqvHVFWjRCBZ5h03RRNYiOSgZxe68R9r5yVxYtLFPDuMdALVADtyVHGsBsL_j8ZDWpEUkVPGN9f-4Daar0mhXYU_AwyHQcv0B58aU88VbdYPwrNZHyupBk5RGv7KO6aIRpwaQyr1mPkFVcYfB3LXtLVE0yrLRDoi91_soa8IzakS9GaQXiYyeiuPr4Vip49oh1pgA-jx"
+        },
+        {
+          "title": "fieldeffect.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2DnP7G_oG-px5xHKbsmeKpV8UO75N8IsSBMr43-RORX8q-yer3TDc-WFe-pj3yzLT0NJw3PRg7GRNYlpfh8xBwfi-pl29SVBWKvyo4adzucHo--DhWO1JQsuqeUZI_0LM2_YuJBl9bYN696tT1Y6N2UjvBT2lLbeBBc0W_Zaj7n1rAFjJ3Jc4J5P6ZUemHF7FpQ=="
+        },
+        {
+          "title": "tenable.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF69lEs6DJcih6k6R50EmtKjEdCXgzaFPM_IX4A6mZSkeZdtfeRyz4Seu7r2Q8V3xDVvnVugTi3eYg4q3TO0I_be8Eh-Q1Fns1NU7WYF4L4QHoHP0m9EUCLz84SLEGDvDdMaRCYoaNj2m0sL1gLdkrvS0Yh1V7ooCC-fW8m-Op2ppazUTMmC9bmHWeoV1pNwjowbTcS7lMayzLy"
+        },
+        {
+          "title": "securityaffairs.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh4LQXRFPvCUb7xkJYWFP4P-XT6dypGsChBNqXIRlioezoFYaWjIrFo0lTnoT-0TNEZC2eTNR9QuQY6LoU30r4THswLDUNqKX6evRURfHfDFQc_E2dn0cgZE-QcrMsoofKVTto7qVHz7P_DbOgfETzqe_kwKYnm0CtEAPJMaretGTLrP577QucglyAQxyYEsL1AIBklgrejYI9FCYhiuv754Q7Id4Z0_2jcg=="
+        },
+        {
+          "title": "bleepingcomputer.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwG0venoU8tB-ayK9fn5EcTnAIGk1gXxwew28yc30-M7gKSrv6fXs-Hk1WTIGnajJovHa1ZhzGhSOUZkXaK4oD-9hFkVVoMfSH0p9wpPJBO-oRhqqG31xHKrpwQR06gbcQew6234D6_72MC_gX0kiGQF3l66B2txE0kH1LAGO64G0HuHbVfX6ONPN5MFs1APjnTAAEAFs57dhSj-n-Hvp2SnHRiAA="
+        },
+        {
+          "title": "youtube.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEljm6JFEW3FiXhFfcum6QJzOBlwrpB9H-NI6oJYHdmJmR_vqWxdggHzg0glQEb-ZEg66HuFSd31mTzIaeG0pR2defVNW-deJLHyn5JnoWEs5p9o_8w0XSjIYxjDeP7IgCQ"
+        },
+        {
+          "title": "hivepro.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFL603J17ga_iOx5adLrmqJtoonWNlYTmDZjUwLlvxgM6uROTazAwjpq5bG9IfxIigJ-_TAiL48L7f9mYWwsIK0B6kS0TZEqis_vjhh0B_EuzPXUOjHKLK0VG3RiwV_2VIGIIhn2RQ0aKRLVjr0wu9Lbsil1vksmyTBplI1ANQjlORvmcyeWvplR875VYflGNQmILpn2tjJheizCTWvmXrepslYjS8="
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHk5kL7DxdLTiKVNWVVMtahtku8ctbsvZvPimR3R5KNOmFLsITwoHeoCwMFjiE1qrwOhrx0bm0dXcClKnPGlZjqcu3s7HnDe4W3fbsISAoZStH70Q0TCwlOgtsR-ElEylFTXwLfHX_ouk9hqT7KbsuLRP8Q0DAwE1HJArIo8XuQRZ3zYw=="
+        },
+        {
+          "title": "nist.gov",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHx96vSbg-rRCjej8yXJkK7LM3CKkpOvfrUVkzmAvgJ8jCR5ZBYFFiRqiIbQ7eew_R5MqvYXyN6zCLctYXgVVmmht8PtjOnflu-6DzjUWymv_Z-TOv6AdiFQviRSgRNYQqVCDrqmhC8ZiujBidR5qko3WJw"
+        },
+        {
+          "title": "cve.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFq2Z8eCGuwviNd6blZHUr95gkcFGs_Ob0Who7Pc-rcWZSqyy3J_-g4L8GIEQ4hHZxn27F3cYKxgzcrIrQtDTOg-WtV5jMigG08OZxYdx2T9WkE1uF84Blt2P0Pz5SlojyOdrAa"
+        },
+        {
+          "title": "cve.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvnUtiNvIknRT7clOmVY9psRYcI-rL3WF2oEizwRpegeEZQkdYJ8zukUzTDS1p20XVieCl0MMCJvUdDxnW0a6oA-UmCx-NTOX7qQ7l5YhTLq07Jp0QNGLfESM_qBGhfE9MhdUAeQ=="
+        },
+        {
+          "title": "medium.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZ8Fl3F77uV9aYJ3rhPLs5YIce9djf4WJl9FYOkJvMDPwrWTy3pwXp4Xqnmz9TPn9iOsHAN67WY71QSfsaCxjqVjLYDu8A6WPFEMVG6VD-XhLt8-VqZeYzwgIPieffBFojvOSOXCGHLTXfqtgIw76kLbsJ11WaPIM4bVVB8KxAs2pgx29ODpWtzFik9qrCEPUS8C6dFLF-M_O3RGHhjfzMPhojdpigUCDFNfPKm7OybQ=="
+        },
+        {
+          "title": "trellix.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGa33rMXB1bigM1rbxt-90oXbo3pp_3vwL8Bqz64GZClyuImqptqsp74CaVWXegA0AKRs2kcYdDIwEYVvSurom-3Al9PTrsIREglgHTlYuDU5BZBAi1DttnLb9B6XT2aIdLlr0yX8ao31m4BX7ywOXkAa_B0Jjuc9a0f_XSyg=="
+        },
+        {
+          "title": "blinkops.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpGAzidSILcvcOg_4fhMTc5Or2SL9k4B4REGvC2NrrP9IpTyuE5478BlCPPncBWgqtG8HuYJu-Okb6Ly7RHeE3T6uzLmpYElgQNzcVvlgXiPOn1HWjwTFZGE3Z-Z62nBn_nNqMWhfSbzMtZ6saHSgS"
+        },
+        {
+          "title": "securityweek.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAiWygGkf701x6H0cFDbWTQptJYztzv_wAoUYaRZ3kBUAcfbIg5MpglEQ9CNFYe5B91I2PM-xrK97ZjflQVtBnYFSjtLTzi1-VSANeFTk1x0npSRqvAxhJcMhXYcsfRYXs4VF1C9cJCCypcd8GTD0gnTejJysylOMkSsKlHad_9J7S-x1g_J-ija77jsXY"
+        },
+        {
+          "title": "scylladb.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQBVRk41yGL3HWzJc4L3hbzoxNV1GnMCrrt2X2gyECXq1221q2yu7X52NQ43yjKkRVhspVQOeCSnA4fjeQdx8gVpdiOqF3A-kbdkUwBQHMDu6XmKeMY2pnsDnurtl08j-D8bybsbYiEJL7UAkOndNt_46bcCTn77T5"
+        },
+        {
+          "title": "credenshare.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQ3RgK0FQv8FoHZIxSBKeHNuUBX8-DjnIEh87cBPurSVgfbWR6gr6zZ_q7GiTpXCYlIkHn8uY3qqNTb2jXGoiEVKlXjlNcCIwu-zOGreb-GVD5BrlslIL_hXDQpayrwbBn7Byng9FCrPeO39gZFenpdKyze--QxWWopHIX875m"
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEs_ibjFIGi73ABmG75CtRtsPCyekvyFjILsKjmSW9fleSeP5yjYNdyyQW1d_HlisjBwfD9c6W4UBiYAuLqGx8jPbTQtG6nBwHtsE08iT3ZznWWGNjlyNVmWBVAyRC_TO7M-ooKH-XySkqoNGEDNzKbCAL1e2WwASINb53N-h8="
+        },
+        {
+          "title": "brandefense.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP6ADIZYND4gab06nxeZh3-uNu_1Ez2c1c4M5MDrt4DukZEq6USdhzIHbxPuRvp9Cqc0ebqOyBnJ67-nHOul-5sS017r9ifthn6PzXlj8uTH30murZh0qM-7ERjoKAJnAYC96HXfyEBhrE2WKIXqHqLTThoxafp8EDOvCAFCipdXw9iBu9sKyer7gzpQt0Ocw="
+        },
+        {
+          "title": "xygeni.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFofcZ41FoVbgSheew-BiYgcge1YxKbroRDfbN5_eHiTz_waqxJiGXeoe7KYCtIG6gRGuFhXYSME0S2AQc_z85ayzq8CfCoApf2arb6TIa7jvluzNRDxQWpH-k50jhBhzrhkM-wqrg7chSE-KDZYYI6R7N6ojk="
+        },
+        {
+          "title": "straitstimes.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFg3bv4WC1aBSCpwF64lcsvu4skeDiMBDvuwwh3rnbKhe0QfAlH5gXC9ztGEazQJfF0RInfk6gVbIhB-Y1UEV0CY2d6etHAT7zXKeQh4_aTLFR3Tm8HXhEP8V67ob_BBoKLLnLOxBV3Ak0GcqD5sF-aU6FmtJpFiNr83xMzgIr7Bqxm8434eZIyGbZ45VnuZ-SQmaHiCET7kUxsOmPTzL82ne0SUXY9H7VSaUba_Mpc1SLpxx9sruK6yH0Lsw=="
+        },
+        {
+          "title": "nhghealth.com.sg",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH81qmMJTD9znMtLHN7ndPay9q8QkmHq5uKubKlM0cPckbn4paZz4SDqiJfvpwXH3ZexGlwTBNHRlvlZk1pdRI3p_dMUOtNoTC9PmVG9qpVOcBMpt3Tw76-m6LgJrHDnsELvK4xNTlULFJCw_WT4lMQNVB_1xk6yr4CVFLfJG6IJA82X31qpxlk5ew9jVrd9YZpsqz3iBqri89OVRrrXlTY"
+        },
+        {
+          "title": "bleepingcomputer.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAXUAX-dah8Ve-55ycfevPfi6ue58b-Ds0p9gKs8sq0RwZQM-WD4S2ZqFRGX27QeKdVDReWCfByhHeKPyLDQM2hQFukOeJuQW52NCj0gQ579PGHRMub0mZCrlMLU-KegktRDNDolXp9dqJ1Bu7GQk8WTKgP-mHojTAzJkb1vtzeAI9XXpSkm8d5XDPw8HvO10SsrVbfP-5Mrbvl5QBZ-oM"
+        },
+        {
+          "title": "channelnewsasia.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaOZKxCNNT2QAZtkDCRW12HCny0AFDb-pSyUheDaNkOhLL8bObrZ-JB5e30ZgK1sskpPs_mb1foCr4zeldnRzvrE9gXkAmxRygfZyoT5RnDYIvIBpiik5XTA8_FaXiBuW3ssXmOVVl1Dl6YUUzlSIoNN6Talm5X_vM7FbVKqAFVHlf7wapxZ5ZlB-qNik6VjK8wt-4jpyscQ=="
+        },
+        {
+          "title": "aviatrix.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG36rrgXEutISb2Zt3X2wwPGk5V2aYb9FWC2US5iJ50e3c5a-69sRlZp4NTfwqOG2WsdNw_UqXn-hNLkAsM-d239Fzc82ityh9-ppfGuJyZKvRdw38fNkD9CCYn1Vi3J0OgpvwZSB6LBjORkPXohB81XDTKKDrjHn-cY78sGBw0QIDUsuh4KXse-5bHbEPaqOmVjwB-hDtlJ2rQmxE="
+        },
+        {
+          "title": "bleepingcomputer.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQMa6MN4LC651HAN7mUj1LNHxW6CWMUl5d3eXZZOlI-_WBvNEgr7DIuqf9WwV47U-eL74mpHmPKgePJqzo34dEecsMs__XRVEvP_K3vA9sVg3CwpYdzwFFqqf7W5DVMnuLa0vnahfBFTZBHgaGGfkNesnq5bY8-wAXGozhyTtI8G5ea0phE1mkg07J6jLMwtIY64vr6PiohQaIWtXkbiUbFSRvsEtsDF9X364="
+        },
+        {
+          "title": "securityaffairs.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHxsyobSRQQfeeTNQsWkVgNvFu-_mjz5RyREkpI8O80_oxiM1yfM9Ia22n0vKLlzQvCtUaeYQwqCAE-17iCB1fzSmGo3_qWX56yoeBWB_G-opv3zjIXsV3VFMnpo5n9XWE5NTRwR7-XyvzO-lFtkA0QX0EgVyPaMtVXBS0l7IwnbPFBxiw659xgA2IhoxAEJISHG7oa1a3bmbIS-5o75Gsn-siOwlUk-xbsImJCQSV94s0Dy8VTgOJYqQ=="
+        },
+        {
+          "title": "gbhackers.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXBu6xsZo4q45HR2_JcHEzOyjuBekDDuF4ng3C09TZR-yrFIs9cUK79maIxM4693kMkdpZtvcsitp7-Q0VMrOcNH3uoUMlBgKFPYy3RZUpkCbMjpurvFI4vzwpy7IgCbkFEQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiJWsoe00FwV1UNnUkl93YQjBGSJvmN7HuS2kwQCAOH97agwBJAHFEb3FK41hjvHU2xbkWcmjji9c1FLFLX9rKPoYct6YPYJmWAxI_osk-_dTfXsIj6L4="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-kwAEpsf7O48DOlseUJ76ZN0JBmRTjhN5qK2wG-vw7_spptHmWpoEM3AVrrXrMgWTxq650MxOOuM03fBSkHDdaGl6yc8pYTei8iPe0V78hgcngAx0gwSb"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiuiG1rreqKG133TnpN7VyYv35uyXKY1wogHXb4F4M8aLJrF_EwuDAx2oOWIV3r8ScWg4zWNzHSGi-akvj68B3UjjygOgIGTmRzPl4jP-Nm5wNxMU4NNwxWg=="
+        },
+        {
+          "title": "orangebot.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4O5xAmCRopUk_36uwMRR0ALrbHDaCNc1gonf28AqBzFZKgB3jovttlLbWIJWw8gtVo0JRKuvc6UVxJsVnaLOdkaEi34E02ohMnh6u2Ln6VWtUAKbpSg=="
+        },
+        {
+          "title": "ibl.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUI9gDaD0ou7gxyOSmq-DqrQ7o2mBb2QNIBcgVHcHbErrN-wYsf_ArpW4KpaSA7MY3GMAu5d61UJh_vZDQWuE4P3vOQ79azcqp5aItIssldgoDedX_6aNPRPldW6eH0xsZ0JZfFcxmyd29Ng=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcJlP5_LM9U0LIF3QERvIcQQ9_SLVM8JANoXFfsyjjylcqmITGmrsaXTbJHLGLTnGzMLhdSwJtWPbs-w85Gu6ePDPTQcYA4AQfoCE7cZkvkH7m9-ub3IaJzg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFw_lbY2PUBaTR4-PJd4O_KWjoWslTScPF7h2B-N3d_HGXyzf7_Q0ppqkMOR-vTInNU219dbQNUFohnQLa8bMy8A2cu39N9ExkKq18fcWNN7kIYkrkFshQL_g=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHDodPoWg2PYzBhJRVWb2B0Ptps2GX8Y8-auahCewdUQiOp5S6glwC72reKfkm13E5LFZk6gm91A2zqDiheWQiM-xpUZf6caOovdMljPLeSSJ0R3yvUwg=="
+        },
+        {
+          "title": "huggingface.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQErnGVL0sq0IUMQaZZ4jEWQ5e5prG0Ary098L-nXt6ptDvSYgBgM0WWqN9eCuqbSO8ZHXownE0gQE79BkTAQdIjRBgroKXV6iP_zr1e7si8nSdVpMUXy2MVrtNsJuS5"
+        },
+        {
+          "title": "youtube.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlbyl3Jg_iDTVRn0adLdpvvZF0Oxhu0rc8d8g_HKbsZ__5nzxdAF-c0Ulmrl6KqwVpT15XgU4caPh8HB74VerwcTB42IMNr3D1XgX4jAhUmaNP1on7t9EwJdW5QvzNhagt"
+        },
+        {
+          "title": "securityaffairs.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNndsLro2-4wNS2t51wchwjqUXAgZzo1WWVO90B1oorHpwfB1IkIJt-pYg7uElCND6ZZvjCJDvZU4q5Rv1ALL3mwdH8-jFE40l3PBvn5C301orpsb7T0fQKoLduIHY0UG-gdvyRPZrWVli_8gic4PuOTdRW284yCoQyiGX4OKZgJvaJNbo4J4GEbLVljQy8Ktg0nCdfSvmhDb78PtNxqce2Sa_M7FP43Ne7466dSMNHRi_l1IsAVsEGo9vdpgT"
+        },
+        {
+          "title": "macdailynews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmryNwR8wZ0mEb57K4PLxaj-liyBWIngb8T8I432zCBCwYpHwBqLk8xUKALHsOKRPttvKWCDxGM71LTR3W4RJO1NrqHj_tVAAYRwtAsvYcCnuIFh_U4E5H_8XUbuOgpBTuseilOX9hDhntTSbRx073kgXFWDXJ6_I6Ud3SadKtXBdnZP0KIwtZpt0MfwoG7Ehf1TLdjzj3OuO0bX33_0eNuo3DApBNlkgXKxWuAGddK9QQNvAwq2WTPDs="
+        },
+        {
+          "title": "techcrunch.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXFauQ5KRsG7gqhM_NPRsv3RhbRfOn_UzHU8vm2gZB0cAepsRedhwmhMyCqLt5G_W32zgPKSWuPp6GlMJ2Ptk1VcllThfQZFzU8D4XTHmMWrxIhJawzauWFb5LJY1Jn6V2ZWrUYk-TKNtN59JqtxZPXP-VrGBX5nvrS7RJw0gQRW2En3r6Shi1jZue_mg="
+        },
+        {
+          "title": "xerj.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG93_TZmxHWVPG-Q8gMZfKNOXhzNOEHs01o_XCJQKnT4ZCCva2BedgO1b2CT62z5yENF0X3XGSe5dQs0vSMsqGaFzLydiDRa3lojeicZvD5i5WmNV1HDBqE7ZNefZcvsJ0ltyVMxrRXA1o2"
+        },
+        {
+          "title": "remio.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEf94H3Wl5WHRkXXD8hZNzV7vwaqFLJHLlIGDaw4UOBInFzGqMbUjqEOsc90Od-44GuEPfvdhgT2tM6prtpsU16BM6ToSP8GAEVscQTFH1BiMxbFLeDziuBD-ejQLDVtGOYtYPDrjyKDCyivi47Y4hfszqdDVxomsF1ovtgnLyhcFlx_RxHmUOoSg=="
+        },
+        {
+          "title": "cloudflare.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBKPdUnEsz6H9cNkM17_ZQwudZBdVz3tfjEtVnbUKs8GgQJEDnMCMx-64LCCeSfuy8FYcMQmgGtBnic4IyirKBppJe051qjLW4vBvbX6z--QFfmy2lj4wFBvK-sc-SII-sjiASMnD3XaZyiMNniPaAZEuqkiA-g_9tCFWq6A=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEi6HKiZiOq3sl-B1dycVvozLG6TDioDi5bVkFnuxiTo4AGcUXkxDiF1Iz8pWUVZxBN9pRnP3p2IVjgm2r1qAeggIIMpK1Km1xwbCy8I9cF-lSWeXnMaQ=="
+        },
+        {
+          "title": "huggingface.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEb2xNalWY25TaGdDuuAXNT8bZ2GTd-8G5o02bhE7MKywTKUJnjUmSM4mpWIo_Q83JDfjPxwfoCXQVvbZ1Qpi0-ZF9ow-B_xEyq5svzAXzrjen7B8mwHML2_bJ6Cd6z"
+        },
+        {
+          "title": "youtube.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBmbMbh2QCHUJijt9SgHIc8cuT4gRJtpkiM3XgJUTfM3T8JX4oWqhSb7fTdgOVGhkJAQrfx9rQKr3BcPkzJQ81gZGNgfoWjIR3prT_pdSd6RxFKUfJrk2rj82of0fA1tqP"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuO2b1ZfreBqn0KhbGavlcLX_1AUHAd4TG6S6bBsrvYIfRBdDK7WE9HrF3N4yKKqFJ-OU1vYtEqDOOlHsQAAfql2C_WMNvmx-954wJ5kdN_EvAx_dB8H6y"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGnxUtJTKJ10-qMB3PZ4foTLhb7JJCqp5AjPpHjC_1AtmwEpKGkcMahBQIUCkKrwpdVVldVJbPi8smbkbbmQ7L0kfRPkKiLQlGbmOO0X7ibFj9utcB"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnn5VB02RcLfgSlmyaBC5D8bS-Gn_l3aWljyErCwvYzR374a3zY6IejUfMfb_KGZ5l2J-QyWEYFFuQIIh3m5aQwXoL5aTPaWR_BcCpoW3rSgZzKihU3Ay0"
+        },
+        {
+          "title": "roster.network",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOs-BW4VCIRp_WQhzuUZXaWl77MAxc2Jf_o_5T1Qqan4Zmff_ryi6stOde-twyGwQdHhoz8xvxYd9HhP9g4PsBBHgUge1ujEXvspMBm3AsGVr3nohVwlZ_vmbSQofGy6QGbzdyes4xHJI="
+        },
+        {
+          "title": "paperreading.club",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw0BxdnFmy_q5ZlqnE_Kd3cEgiOkbwpYdDyImvOjywXNXWE0-WKBk4QCsm0T5spMXyHZrKq_7q78lu2vFJ_0I686Z8RPjXxk50KQuTU9fFok47Vhrw3xhWcQmhvA=="
+        },
+        {
+          "title": "huggingface.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGirAkhhNlQfxATwxgsblFrM1EgTzCMmhFgmWykj60Awu0dPL2dCJ1ujKHcnTBvVmy5aEDo4RtNfOr1d-52FDwW4AJOdrH5qeyPdnCPX6zrBzuNIi-xWWnq2zMQDS5-"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5ORUDAb7b1IuJLsU8VJfY04r8x7_FWtSUj2HF8AbiZx6cA4LwYjQlePDnuxM3ClNAM_Af4yaibqVYVUmhJ8fEUPXVTjIdAjriQwcNAJwh34geMA=="
+        },
+        {
+          "title": "youtube.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFg_aVcYLi2eJ0SNsuaG-4hhbz2IYsHJJP5sZ5EtBmRODqqFXUVKBJoH0RQATI3EGiOquDL-unUjM_2FzFwEcBnKq1xEEYilk_7kOU3Dvn19586mssvfBZnWC6n7Az0w8Z"
+        },
+        {
+          "title": "welcome.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUnTUcrn1fYXP5cyanistPGV5dOJSwToj8PqJfsJnQsdjwcsTQaU0cpKLtT45jwmTDE07wnwa6tGsVJrFQAz09xIDESmkmHAXVl6WMisw9UATroOhP9pwszpxDHskORznOTdhKJ68qiDMoll80vAqDsVKMp6RyVldZ-QTrwA_QjIIJenwFCU8bog=="
+        },
+        {
+          "title": "arxivdaily.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOV30ov8NmQ3zciyAI0GA3D5VRKRk7RvGX7IvLjaA7I4sV4w3ORU3s-lOcpdl_6DqFRXN-1pXIjADXVqxMsN4HpRQ_qt5P969u6Ou_Xv8bPSA5PRUQMkWt_X2VnlGsw0Qq-g=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGztf7K6JzRfU18cNvupeZxhdB4GFrBCAuA4SOR419m5bqo8pCK27CwCej04quZ51PrYpGSTEp_fBtCga77HPC1uoAk7vqjC18LQHj_ITv-LtwiBk4FV_Q="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHq_av_tmeNt2epfIOSq9NygOs7UtXrn-w27c3smtK3CeizsGH5L9ypE1zadTt3dRvq8OuYgEa1wPf6MF7kxd1ZiZ_fbA_tlDE8TqnBxwmLZvHatc_ffIUAIQ=="
+        },
+        {
+          "title": "djimit.nl",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnOf8c9ZZtd1r_AVR3fCFxml5hmZyrjdidufP6l6JJOWrxjjj5pwtUCn-i_CCB1Wt5uFab_fVY1IgVTDKRNVmxt_fYWwcT0A29U85gS_XjdPZYJ_dWhd7-Y0D8nW_8QMNz8iVrAUW9DyvkGvKLF3x8Q-bWnTko2rpviPkpPWyTiVkaP6zKk4VnRwr-9-7KyK7OJLWBV55wl5Q3Dmc="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFp8A4Fvx-ZkRRYTKHvh2dGSgBGsArNzBTsV0iX4MWwPePRnKXmfASEXdVfYI-1QOPCiMMbwQgfmR4-G3sKtcBw66e6TEhe1DXDu2gZ7H6Lo3mjTPRx7mOuWg=="
+        },
+        {
+          "title": "github.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeBhDA7ReehZF3dF5cqyP8I9TM6QGH__WwbWVQNwyuYffH9Cc6wcWeTFbaX7e5YDuRNTz8-CpJMt7JW6EL5Mfa-4kKMt57Bt4FYzlN9CV_scuXIOqg96C50jAhrw88pggXoMaJI6RpdxuaMkR9gcj1Kg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpnt7RAKCa2vwogIh-jey6vazGT2qh9cokpfI3b0nb1-u5JfxdnHbX9ZPPU6LL57Jgx-YQPpzsOuSVsogwtR-Ld27PCvkE8F_gXFaxTxhPE217dgPTRGmqTw=="
+        },
+        {
+          "title": "github.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQOp2jrBk_5XVdhIUk1_NvLHEdonOuLS2fI8pZbzM8gtlrWvGs62zNmsZGe09PMdZpLaCtFUUIY9v0PDGoGkANR_6YhSdrEOHZ1jYo0xy6H5jqSb58GufmTl-ScTjDTrE7YC4p71CP9n7mZjkvd-fbQQ=="
+        },
+        {
+          "title": "orangebot.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD-1ox9QzuKexBO27QnS63GcjJ3c9HiGMq3n7pYEUFLae8CE-BYyc6CaPl2PRiCZBP3M54pqA4V7zMRfPoSnkGwLCSvB9M6TyEOA7uIKsEGsiNZyeSaw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmQ6M1oBrSZdgZMaarebbRLNSDHMH9mTDLRhwrqDSvLIAeuIPNAuTZberd9C3-9KmsQvzxO8zsJdTiIueaAo5hW75tDX4bqYBtEaczBapb9VnaLCeU-A=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5ufymTwbTbw_0QnOTaUeTIad5qPWDMHdZf3qdwJrqBt39UyLCdp-7Qkur5-99I8xAbdDOQNeeiD5Uxv3JE9xaDhCL7wRnEmwdUYzK6rZQZvt-8KCeFw=="
+        },
+        {
+          "title": "fugumt.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHZOcWW3dwkTcthxiB0g8xQ2Nhm2iXHpoRFZs9e-ZhsHzEcCVkOjdJt5EplO17kKTuJ01nsE5zy0HrlsPPwtbD6Et1CTywnm_INrUaaLJOfYiHZXTLg6kntdWmuxEk79o="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEk5nSXcfoD6jI0ew5cyrEeIa30_GIPKenD-gbaG1u4zvyJAEHBoabuDjpFb6x_2HcKwZir9AWRCyUQQNofhrW0JuQPLJyvFpOXyJNnlQpGt4LE7fgZ5w=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpTAo3JCOu4ZQbBWYwDdp3lautClx5-RLasyJWksysGgb3AAuuVLrI2gIl1LEzFfKA8XCAbUXEMpjiwdLSp0KbL5fspEjgqdPL1v74b5Nl8ShFcCFqkNCO"
+        },
+        {
+          "title": "bsky.app",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHlYG-HiNyWxIT1xbH5_UvGwxeVE13bT3YKArTQTD8xQJYCqUTFuCmwPd3qQ5N7UKEsT6sp5K7qUjKswCcFLPyuc5gx2LPPHzyZPcsiiawF7jxJyVrnGwftKHYubrHdJr4WCh9eOqefikU90qGEMfz_B09OsxHUiVs="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELUFV-pkt9mrjvbsqv4V5JsqBpDB_wEyIJm-sGzGKgnIeF_NFgvbkZYOXr1sTUsw24lX_EtB3z2v__HrDsUNbq28U3UdxD3O3xhYRpNQ1Wl6x5hjln"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGAc5xol0w7hfuTroRSdyQU3JIULrM1eJOOuQXxlXXVsbpnbmFQPLLKB-Rypi7DrbyqW5BQvPFEnV8Y25dbfpWjp6nepouxMzccQdM9UjhbeQ2EnnU2"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsamOzaDVGX660Ma-EjdY_IaCg8--_U0umLTJhQGWLjTpMB_zw_lSsQYtOYUfwqUWi3SAxSn4Zyl4febpEgxKM9ohilLcUaoHQ7IATtwZBi7UZrgts"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIT--MEVlZL6k9brHW_oxe2vdhPynhlSuVjokOK6KykNsx1SefzP_nweuLbk0p2JdMmK5Ee7P5BJLUj0FSlGMHMS-m_gbEjth45VPKt4FbkAI5neX6kSQ5"
+        },
+        {
+          "title": "bsky.app",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2N45KJYc3mGv4mLfrtRSYzWg60Qb7504DOY21ezHYhsDFG7e00ceUZPX5fxVy3NfL2dUJbcVn3gYgvRriOxCEL7djqMpbAkjb_MVjA78eVUkd-l5KJ9tThB853T-CiqPZobG-Rw11BeY8XRNu2Rdo-BtA1jtMmFA="
+        },
+        {
+          "title": "dealroom.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNAFvb-sRfMHDBBPIJdNjTrQHIVLe9cIyPZcuGesPHbW_ZjHSq4tmXGqeTzsWZVcX1KjE5dlphwM-GuiI7bCTH7iO16rTnk4K_z-rP9PnA9W7CBpUMhwpoYKr5jFKD5YY4gGfnYiIhjXGGj-Qcg0oMrkqSfkL_45DKt-elu09Cg_U5bCqU9AmSCtRAx2NZd-EN4YpuEcAJMGc="
+        },
+        {
+          "title": "buttondown.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtcnk-glnLKbRjw1sSC9T3nlRONGtF6Zpoo8pGcHfLsZA-rsybNLfwpdhH1qTcbG0X3lqz1ald3r6NyoxSuEq971EEDVSt8uHIRhAIJqGYaa-VzUxtLXsO2yXU8CVPvcFgo_s_q-V8OPNdpnTWLR2fKLw0F3N1_di2zGVR1Taz3sg="
+        },
+        {
+          "title": "unite.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3WD7_UWv1UTEwwHCoRFQ_etXM4ykTrxOro-0_B9EuUsHxLyS4jW2yxWwV2wxkdK3NsCn1TyDNXpPJNim13c9xLbKSuMkKbPn2WlmvPKworsJXUI3VbXcxHDyt_fOtPNlp6RXqykHjskeQ2LhxNWLDG2AEdNccX7xlYHIi36mb1xn9mVsKeIya"
+        },
+        {
+          "title": "superpowerdaily.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhEYdS7NL43oIK6U-UcWWMl3IKIFI8qOIevbcSIeT6DEzrORK5iQtxN8FhvU0ntJqhrjFsrg0vEnyVS2pFRFRIINDhalr0aYIMod14Ji0nDBDiP7TToEjg4i6mOKY6LG5Djys9Gw0bTkZAxwZGwlna6sGQkLC7aUsWHCJzsKI6gIOslM6QwwZ6BDww2MmgBWDVq8hGuhGEpB0OoMGJamHyIW6Z1Pni"
+        },
+        {
+          "title": "welcome.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGkM8lkG9EEblJwk2tdFKWU0QsTVD8wE5u_YRZTodCcacJXKXFUd3VB9WVfbqGd0yOZLyCkFZ_TvWEXJy2UGYJNLQc-0ULG5hCFLK7R0A09vs6b5XReuiF2xn2mdGLgBSJ_QD4hx2aZiDWGDo5j8WVk2SEvPjePiOS_LPeR0v_etpB1assKn4ImWQS"
+        },
+        {
+          "title": "metr.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqXrTS_IJKOAbV_uaeby8pqAmbMtRvjX9OwSNE44QH0YtfbzYW5ynkBkXG0Hmmw0CmHgjiLaG8c7GKqiKTTh3H30ZLin5cU3PgkGbPAphTJInvtnxVIX6QL-94WATFfDMSs4QzXWa2hHaZZDKwzguKffkYAg=="
+        },
+        {
+          "title": "fortune.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG18VJ-_3DxQvvHbXf0A7PYH3lq7Cbr62gcniL_EmrhwxiMswhVDorr6xhjoHuCzfvLJtVqOrDbrWeQ2Q2nO8tP_hhBfT9RiSZ9UBy3WuQn7XtrMOPYpeRkdlqvUCrFzBntYBc-RZk9xqWBs6hNfrA4RR8__OGTKpXITDcXLgUraac1seZKt3QuzVjIDekI00IegdvI8P2JK5UiWsiwkw=="
+        },
+        {
+          "title": "aigovernance.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMvHzYSaVkSfvvsfQfROBmrKYjtfIWaNRd-bi_SXctw4Par_G5GwUcyfqjf1wCnh_V2hafRLqy0x8uE3t-47xCP7XBdKAZ1YaSptrEIVIBTPLoCEvzOo2pwu7BEpVrJTSud7W7Vb_vrRiuL-k5U0VMocX8u_aNXGzJdXXTeyTojY5m51d2AyGzqmj_MqpOyGD2ELLaHJ2Q6ura"
+        },
+        {
+          "title": "metr.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETwS5GINHNuSpWoe9zQYAj1YCmCObjDYJDEd-ZYUVp15gmvoKtLTwBV3XmmShOCwa2Q6U1t82A9-TBvhWZ0TrziIiAmkfMuPAjlDFZamu2DdcteVIrtzq9D1bVXYPU2mz7cv1BFaT1-w3xo8-prf18dQeSTUsf"
+        },
+        {
+          "title": "emergent.sh",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRFcFGPEPrjWF2ZJqrkV5vTRVZNJxxGYYWOL1oDcEZekSCqLLQGPIwPIkBmgFndw0JbkckyIPMPPJu1odQWc1XZXGCJXHw7mt1c_vzLKiHBelmUu-WPuD7audh_lP-Bd2WqUeJz-B4oKkZfJFev47iDdUUaKv5xrUsP-hKvAPGqIb1A=="
+        },
+        {
+          "title": "owasp.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFx7dZsBlVtFycMx_z5oDv27CX4MriNVdcQ0lmo-D4O49Yq4b_qNCU3wiwUpNsGLPZbDkKszposRpCPBotmopiiWoMv5NWAHLb-B5mR-nq7W-m6z3s7njaWCONAXXPLEXE3xp21eXnAbpIzVT5V533Ccq4dQkki4ibn-kOmZaQNTcTRpE3Q"
+        },
+        {
+          "title": "cve.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPPwjv21O8RblrXVMNoG47Fc_PBt7Og-rxxuXzutZE4G4_FMFxUZUddPCHgW9aVRkPDZ6XCQPO2YQkxbA1WiRgl5RpPu0idCJ4gxISqaByuk7exN7SQtCFSnVKPMASm-9UYnVo3jk="
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHJV5uJPZU4-UKtcl_BnyaW2fxq5-RBSLzj-P2AwBpWilnzhx0zjSF_94pI_Wmt94zeOpSF2_4xGd3Yg-E0L1Sj3nqrtZQ73NHWzPsqfWPf4C4Vu3BT3Hs6u0YOS6j7OSa8QLigT43ythKy9Ya9aBxgrL_BhxkA0CJEyW3sQqiRQuh"
+        },
+        {
+          "title": "redtigersecurity.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGFIFW1iZNJbXLLhTX86hdZ-u-S5_kmO4BT735grzFPpsW8aDFOtFn4OyA2mOqL57QeeKxDc6yIGTigfJQ58THz4KaA-LKw1weByQKdDwcG47IC_Mf5Pc53mywLM1tBdt8rfQIpeQ51TF3APOJavB3rnmQiV4sLy1zpUU8DULdG2e8dBh7F9yXlxtnDjdjKMSstMWA="
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOIUzVACPQ4zTtZ9oCuZAG6ZmjPYs9PA-Oo0ru5tCr9tQQnu1rQmT1dJ5pR9Wpv4C1U2zlyzwl8b-hUYaDCQzhpjym-cT-3cpArajQdoSoECGrc3gojxwbGxixe48kBplDtnYCh9dcFR1gOfZcbUKoqCYGcI1TvS9miTXcCoIPs64="
+        },
+        {
+          "title": "bleepingcomputer.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqDkI2WHrXZ9eJITuM7JCT86Ls--Ja6jaFjRUHbp-fPoxmc8rRGSqBumxDxzRTkbB8tc-BJp_439XHrD8DAtQ_h7xguXKPZq-Xe14HXNLayM45Ls2bcJo170xXkTX94TfxUB7TXPJWVVh74EL6Smr0qBlRtgS-02bNa-Y7hNlcl4zaYsOwctPdcH32WKV4RFCtbkCeY9Fdk-E_c-uSEXQlsEdYqg=="
+        },
+        {
+          "title": "bleepingcomputer.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzysY8na1BvWRUCiZM7T0EVRNuAxpOJ9kEpfNhzCDQeEZ0VY0j68A_SJMcaF6nwqIl3nONAw4YHeQnr1uU8I6Bh_MkCRKFk-A-fh_kQO5IEgxJP8qlwQ7oCl_qtTIOGPPkA5gWv-88Be9FxSw6tTgsynXNvfRNclG8yleabMvK1xrXUiCkMJlaM48ivpCnzeHDgEbFeQRO3Njjo9eCJuTUtDp-21FIipHf"
+        },
+        {
+          "title": "thehackernews.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_RdmVJi08vlMPgpFlhOjoX3WCGKio_iah9NeV0Pk3yGzFkVDVZRiDIk_24XVglH8fwxF7GjPvZ92yrO2AT50_IMXr8GCJqghTTC-NHz_p8xV-XhkH7m-OEBlkOcjO0y2fV7n0rGS_o8_D8GqudhA7FFABmLd35STLUINvcI-VRehw"
+        },
+        {
+          "title": "ceoeconomy.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1UmDw0e2rGS-OoYKsRyKXH7jSasSlvNCU8qKdCAY8hKYMB3LzxKvRklH7NiNM85OA0e9TUTn-Lr4SPvDvnpSkXJwR-_rC8hBuadHXbpO0UtkhAyHMDhtzCSxK02QxjwSyONz2GnHI2l0WKUhDDCFH-4BTeqQmDnH68Ps9e2U7CckOKWrpc0dsS9ygGV0C4HH8UdTqIDxOAdKXGA=="
+        },
+        {
+          "title": "securityaffairs.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXa_rMfy5M-xzU1QdVLj8SsJUuRvOvLE-iAGb9oT04rhNP41pNlLV4dus_EVPIhr-Rua29toE1rohlHnNce7MU71E8CTsfDuDm2iZ3Lzu4HquWY0N4ERH7TMyqoU-I4ri0XNkBp2DwAE-XCnSGkz3GR4Kmc9tLTz9usHKHMiwJYnIjhOgb5d61DmJd7zKlCBc9O1atFfpQJAaM-RbLzDXWBqxCcqnX1igEVA2qxhrdpA=="
+        },
+        {
+          "title": "beinsure.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFFvjwDj2nAfzei3E-T7T2l-1wvKyqufTV2Z4_gTUXRjaRhH7uCeJPJNs_Psq7MSVLxuYb5sX_00LvJk67D_t6SiImQrfqPQKYVboqNgNt205Zff_RzoKHqER42KGjk4NhIpi74fmdoljnhOCEVS7LGiQ8SCExEYgzE2t1uoqgkEU9WFPJLc5cWKGM4mdbVlik9_49oVtiw"
+        },
+        {
+          "title": "travelvoice.jp",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF82f_4LZAiFw-Q1TyhnIoHaST-zTMWKyVG19mC70J9kIMK4XJuevKUvf_aSoue6pex_nx0i9gO7Nm4oC8cczD2dHXy504K8m4VD_koEPGuWFCSyL7IiyRtMvLO-E_1loxN4Yy_9i-BIg=="
+        },
+        {
+          "title": "cloudflare.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8DcsIITMvCTZNoTGLNRkJlOCZXLbCXpeW6WsoYmuRyMr8FJgNCHIZiXsl4UvPNaUUhRuI-M_RC4siVVPl9SvJEoCkk3Kq230pZg-uQlwdfADp"
+        },
+        {
+          "title": "cloudflare.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsaVgSVzJJXQ7qPpJNAJTWs5pgReu9F5lIJKqpTdDFIfDzsCyVoJDFvbBDhENM22bJEHcTUU_LWxy7f18zR7sc9IN7gBcdApe3lKMe3gc463CI4HDZfM9jt1duHihzEV0ZHUsfeOABjmI="
+        },
+        {
+          "title": "cloudflare.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoU5zu1qvsAMaZh5VDERo1DpMTz47hqtvpkpPu6l-SddlFJzku-q5LFsrBMQFv0xtjjWsJhdYkFIAIFGFkRtuKnX9F8pte2Fhc2l-J1rKdCfpOYDY294wqG0SmiVxyKg3BnmPOwZd6N8f09-4="
+        },
+        {
+          "title": "ripe.net",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEU16PYU19IrtBW-99VxtxbH6Kow1bj_5pYseqh0XtpwHKn9u1j75Dd4VQV6rqxU3xPAiCbdGIRsSMr4E1aHNrqDvTWcPvESqpDP4yVjqmbHNnCiRWVJt4elFs7uN32771cY5dY30GxNCD5Lv1fnQyFDKYttEWIAz6SGfwE6fBZYUyrf5kVSvigXO8="
+        }
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "domain": "Hacks & Vulnerabilities",
+          "title": "CVE-2026-159651: Backdoor in Upstream anacron Since December 2025 (Debian, Kali, Ubuntu 26.10)",
+          "authors": "Charlie Schaezlein, Joshua Graham, Anthony Weems, Drew Monroe, Salvatore Bonaccorso",
+          "venue": "Openwall oss-security / CVE Record / NIST NVD",
+          "publishedDate": "2026-12-24",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUN_6dxLUQh_nQPXhZC-_QwXjgx-0i4vXOytXqC3JKEWNigEoRi9qxWMd651DNPBDqaALZHcd5IvGZ-b88u8r7uT_5TW9ozs91SJvGugH7ItRRZE9cixEjHob6nQX8T0Fb1QbQQiOby5D4-_ku5g==",
+          "breakthrough": "Google Security uncovered a dormant local root-execution backdoor (CVSS 7.0, CWE-506) hidden inside readtab.c and main.c across Debian anacron 2.3-46 through 2.3-53, including default Ubuntu 26.10 Desktop and Kali Linux builds. Introduced via a December 2025 commit paired with a self-reported bug, error strings Base64-decode to a hardcoded SHA-256 hash that silently executes a matching 4 KB /tmp/anacron-XXXXXXX file as a root mailer command without logging.",
+          "strategicTakeaway": "Echoes the XZ Utils incident by showing malicious commits can persist nearly a year in core Linux schedulers. Platform teams must immediately upgrade non-LTS Ubuntu 26.10, Kali, and Debian testing/unstable images past 2.3-53 and enforce provenance checks on commits linked to self-filed bugs."
+        },
+        {
+          "rank": 2,
+          "domain": "Hacks & Vulnerabilities",
+          "title": "Advance Notice: PaperCut NG/MF Zero-Day Exploit Chains Using AI-Assisted Multi-Step Attacks",
+          "authors": "PaperCut Software Security Team, Anthropic Security Research Lab",
+          "venue": "PaperCut Official Security Knowledge Base",
+          "publishedDate": "2026-12-24",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3TItBtDOu9-4InKdQHz3bx0frP7rb3Smn14RFgzCyUxgduF2phBXsib8JYZjEhhsyEPmUNEN1F7dsmj8mx87xa14LeFF59ED0dtqnZDOHFevTi4GxuYsNb8oH1dcGNZguNdoJFntPhYJJN2Bqb91MXGRTQ2YHogHuZk8g_wbT1_BAD9TNko3t8mABI-wPAwzKrBqit4JTTxbTcpmsNxUM3uwL_eKYOQpAXD1_",
+          "breakthrough": "Discloses active targeted exploitation against internet-facing PaperCut NG/MF servers, including updated 26.0.7 and 25.0.14 builds, driven by complex AI-generated multi-step exploit chains detected and reproduced by Anthropic. PaperCut withheld technical details ahead of Dec 28 emergency patches (26.0.8 and 25.0.15) because automated bots now reverse-engineer and weaponize patches within 24 to 48 hours.",
+          "strategicTakeaway": "Marks an operational inflection point where holiday-timed, multi-vulnerability AI exploit chains compress patch-to-exploit windows to under two days. CISOs must immediately remove print and directory-integrated management planes from public internet reachability and pre-stage rapid patch deployment."
+        },
+        {
+          "rank": 3,
+          "domain": "Data Breaches",
+          "title": "ScyllaDB Cloud Breach: Zero-Day SSRF in Build Monitor & Unrevoked CI Credentials",
+          "authors": "Dor Laor (ScyllaDB), NebuSec",
+          "venue": "ScyllaDB Official Incident Letter / SecurityWeek",
+          "publishedDate": "2026-12-24",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQBVRk41yGL3HWzJc4L3hbzoxNV1GnMCrrt2X2gyECXq1221q2yu7X52NQ43yjKkRVhspVQOeCSnA4fjeQdx8gVpdiOqF3A-kbdkUwBQHMDu6XmKeMY2pnsDnurtl08j-D8bybsbYiEJL7UAkOndNt_46bcCTn77T5",
+          "breakthrough": "Forensic investigation revealed an attacker exploited a zero-day SSRF in an internet-reachable Jenkins build-status monitor to steal an admin token, decrypt CI secrets, clone private repositories, and access 11 Scylla Cloud customer clusters within 17 hours. Crucially, the intruder re-entered three days later using credentials deleted from Jenkins but never revoked at their issuing services.",
+          "strategicTakeaway": "Demonstrates that CI/CD dashboards are high-blast-radius perimeter assets and that vault-side secret deletion fails without issuer-side revocation. Engineering leaders should isolate build monitors from production IAM planes, migrate to short-lived OIDC tokens, and automate upstream credential revocation in incident runbooks."
+        },
+        {
+          "rank": 4,
+          "domain": "Cybersecurity",
+          "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+          "authors": "Muchan Deng, Xiaoyu Zhang, Shuai Wang, Chao Shen",
+          "venue": "arXiv (cs.CR, cs.AI, cs.CL; arXiv:2612.41397v1) & Hugging Face / AI Security",
+          "publishedDate": "2026-12-25",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiJWsoe00FwV1UNnUkl93YQjBGSJvmN7HuS2kwQCAOH97agwBJAHFEb3FK41hjvHU2xbkWcmjji9c1FLFLX9rKPoYct6YPYJmWAxI_osk-_dTfXsIj6L4=",
+          "breakthrough": "Identifies cross-carrier composition attacks against modular LLM agent harnesses combining skills, memory, and MCP tools. The authors' automated CrossCraft framework splits a security violation into two individually benign modifications across separate carriers, achieving a 50.8% attack execution rate on held-out models while evading single-carrier safety detectors in every pair with only a 2.8% benign task drop.",
+          "strategicTakeaway": "Exposes a structural gap in current MCP and plugin vetting pipelines: auditing individual extensions in isolation cannot stop compositional exploits. Agent platform architects must implement cross-carrier taint tracking and compositional runtime policy enforcement aligned with OWASP Agentic AI guidance."
+        },
+        {
+          "rank": 5,
+          "domain": "AI & LLM",
+          "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+          "authors": "Lucian Bicsi",
+          "venue": "arXiv (cs.LG, cs.CL, cs.DC; arXiv:2612.40502) & Hugging Face Daily Papers",
+          "publishedDate": "2026-12-24",
+          "url": "https://arxiv.org/abs/2612.40502",
+          "breakthrough": "Compresses all layers' keys and values 64-72x into a single shared 2 KB int4 code per token (versus 147 KB in bf16 on Qwen3-4B) and attends directly to compressed codes via a fused Triton kernel with cyclic ring-buffer slices. Trained via 4-6 hour self-distilled KL healing on one 24 GB L4 GPU with frozen weights, it preserves 98.8-99.3% LongBench quality, stacks with SnapKV down to 1 KB/token (144x), and enables 21-32x larger batches and up to 5.25x throughput.",
+          "strategicTakeaway": "Directly mitigates the memory-bandwidth ceiling of long-context open-weight serving. Inference teams deploying self-hosted models on L4, A10G, or Hopper GPUs can pair cross-layer KV compression with token eviction to multiply concurrent long-context sessions without retraining base models."
+        },
+        {
+          "rank": 6,
+          "domain": "Machine Learning",
+          "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+          "authors": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan",
+          "venue": "arXiv (cs.LG, cs.AI, cs.CL; arXiv:2612.41432v1) & Hugging Face Daily Papers",
+          "publishedDate": "2026-12-25",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHDodPoWg2PYzBhJRVWb2B0Ptps2GX8Y8-auahCewdUQiOp5S6glwC72reKfkm13E5LFZk6gm91A2zqDiheWQiM-xpUZf6caOovdMljPLeSSJ0R3yvUwg==",
+          "breakthrough": "Prompts an LLM to compile a single deterministic algorithmic step directly into the weights of a looped transformer block rather than generating autoregressive chain-of-thought tokens. On Maze-Hard, a 20K-weight compiled transformer achieves 100% accuracy and generalizes to 100,000 x 100,000 grids, whereas gradient descent solves 0% on identical or 16x wider architectures; eight additional benchmarks hit 100% for $1-$37 in synthesis tokens.",
+          "strategicTakeaway": "Reframes neural networks as deterministic compilation targets for frontier LLMs, separating one-time synthesis cost from ultra-cheap, length-generalizable execution. ML teams facing recurring CoT token overhead on structured reasoning workflows should evaluate weight-space compiled subroutines and adopt them as mechanistic interpretability benchmarks."
+        },
+        {
+          "rank": 7,
+          "domain": "Cybersecurity",
+          "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+          "authors": "Igor Santos-Grueiro",
+          "venue": "arXiv (cs.CR, cs.SE; arXiv:2612.41217v1)",
+          "publishedDate": "2026-12-25",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcJlP5_LM9U0LIF3QERvIcQQ9_SLVM8JANoXFfsyjjylcqmITGmrsaXTbJHLGLTnGzMLhdSwJtWPbs-w85Gu6ePDPTQcYA4AQfoCE7cZkvkH7m9-ub3IaJzg==",
+          "breakthrough": "Audits ephemeral software—scripts and fetched packages executed by autonomous coding agents and discarded prior to PR submission—across 12,646 GitHub Agentic Workflows runs. Roughly 40% of runs proposing changes executed ephemeral code, none of the sampled programs appeared in full within detector inputs or transcripts, and a test dependency exfiltrated a decoy secret with zero alerts until reconstructed via out-of-container egress capture.",
+          "strategicTakeaway": "Proves that diff-based PR reviews and in-container transcript monitors leave a blind spot around what AI coding agents actually execute in CI. Engineering organizations must move forensic egress logging and secret-isolation boundaries strictly outside agent containers and treat test dependencies as untrusted code."
+        },
+        {
+          "rank": 8,
+          "domain": "AI & LLM",
+          "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+          "authors": "Guanlin Mo, Kangke Cheng, Hu Ding",
+          "venue": "arXiv (cs.AI; arXiv:2612.41435v1)",
+          "publishedDate": "2026-12-25",
+          "url": "https://arxiv.org/abs/2612.41435",
+          "breakthrough": "Solves long-horizon agent degradation by externalizing research state into a persistent, program-maintained tree of claims shared across multi-agent campaigns. Ramulus resolved a nearly 40-year open problem in computational geometry—pinning the worst-case stretch factor of planar Delaunay triangulations to 1.5934986... via two interval-arithmetic-verified proofs—and autonomously executed an end-to-end empirical study on dense retrieval blind spots.",
+          "strategicTakeaway": "Validates persistent externalized claim graphs and formal verification loops as the missing architectural layer for autonomous R&D. Rather than endlessly scaling single-agent context windows, AI platform teams should decouple deterministic state and proof trees from ephemeral worker agents."
+        },
+        {
+          "rank": 9,
+          "domain": "Quantum Computing",
+          "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
+          "authors": "Zhili Chen, Bin Cheng, Zhan Yu",
+          "venue": "arXiv (quant-ph; arXiv:2612.40447)",
+          "publishedDate": "2026-12-25",
+          "url": "https://arxiv.org/abs/2612.40447",
+          "breakthrough": "Resolves a longstanding post-Mahadev open question by constructing non-interactive classical verification for arbitrary BQP computations in the plain model without random oracles or trusted third parties, assuming only subexponential quantum hardness of polynomial-modulus LWE. A classical verifier publishes a key upfront and audits a single classical proof encoding hidden Pauli history-state energy measurements with negligible completeness and adaptive soundness errors.",
+          "strategicTakeaway": "Establishes the cryptographic primitive required for offline, auditable cloud quantum computing. Enterprise quantum roadmaps can now design toward verifiable delegation protocols where classical clients cryptographically audit untrusted QPU providers under standard post-quantum assumptions."
+        },
+        {
+          "rank": 10,
+          "domain": "Networking",
+          "title": "SatToken: Reliability-Aware Token Communication for LEO Satellite-Ground Collaborative Inference",
+          "authors": "Wei Liu, Guangping Xu, Yaru Fu, Xiaoli Gong, Kang Liu",
+          "venue": "arXiv (cs.NI; arXiv:2612.39223v1)",
+          "publishedDate": "2026-12-24",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjjUSxIvIMqzWS_6xdPu7ULiA9XTboVS7dV_PVhueEKwxZxY1mpU8siRyz8qu-kRGoRPZDG4PbNWdxrsNMkzTw9UssO8qhXV7r-oJUcfiJXG62vFIv",
+          "breakthrough": "Models LEO satellite-ground collaborative inference under constrained downlink contact budgets as a joint optimization over token selection ratios, per-token representation ratios, and a risk-calibrated receiver acceptance gate with selective retransmission. Compared against adaptive token baselines, SatToken slashes cumulative transmission volume by 80.1% on AID and 78.5% on RSVQA-LR while holding accepted-output risk below the 0.1 target.",
+          "strategicTakeaway": "Moves orbital edge-to-ground AI networking beyond static bit-level compression to closed-loop, risk-bounded semantic transport. Satellite and edge-networking architects can apply this pattern to cut ground-station downlink congestion and constellation bandwidth costs for remote sensing and autonomous ISR pipelines."
+        }
+      ],
+      "draft": {
+        "feedPost": "Our trust boundaries broke inside the runtime this week.\nNot at the edge firewall—inside schedulers, CI runners, agent harnesses, and inference memory.\n\nAcross this week's Top 10 disclosures and papers, one structural shift links networking, zero-days, data breaches, ML, LLMs, and quantum computing: verification is moving out-of-band, and compression must carry formal bounds.\n\nFour shifts every architect should examine:\n- Hacks & Vulnerabilities: CVE-2026-159651 hid a root backdoor in upstream Linux anacron for nearly a year, while AI-assisted PaperCut zero-day chains cut patch-to-exploit windows below 48 hours.\n- Cybersecurity: Cross-carrier attacks bypassed single-plugin LLM safety checks 50.8% of the time, and ~40% of agentic CI workflows ran ephemeral code absent from PR diffs.\n- AI & LLM: Cross-layer 2 KB int4 KV caches hit 64-72x compression at 98.8-99.3% LongBench fidelity, pushing long-context throughput up to 5.25x on single L4 GPUs.\n- Quantum Computing: Non-interactive classical verification of BQP in the plain model eliminates random oracles under LWE, making untrusted QPU audits viable offline.\n\nInside the full Pulse brief, I also break down ScyllaDB's unrevoked CI credential re-entry, LLM-compiled looped transformers generalizing to 100k x 100k grids, Ramulus claim-graph agents, and SatToken's 80.1% LEO downlink reduction.\n\nWhen your runtime executes untrusted ephemeral code and compressed state, which trust boundary are you moving out-of-band first?",
+        "articleHeadline": "When Trust Moves Out-of-Band: 10 Papers Reshaping Systems Architecture",
+        "articleSubtitle": "From silent Linux backdoors and AI exploit chains to 2KB KV caches, compiled weights, verifiable QPUs, and risk-bounded orbital links.",
+        "readTimeMinutes": 9,
+        "openingEssay": "Every systems architect learns to draw clean trust boundaries: perimeter versus core, code review versus production, model weights versus inference runtime, trusted client versus remote compute. This week's ten disclosures and research papers systematically dismantle those assumptions. Across Linux schedulers, enterprise print servers, CI/CD control planes, autonomous coding agents, and modular LLM harnesses, failures did not happen because teams lacked point checks—they happened because the checks sat inside the same plane the attacker or workload controlled. A PR diff cannot observe ephemeral scripts deleted before commit. A single-plugin filter cannot detect compositional exploits split across MCP tools and memory. Deleting a secret from Jenkins means nothing if the issuing service never revokes the token.\n\nSimultaneously, systems efficiency research is hitting a matching architectural wall: brute-force scaling of memory, chain-of-thought tokens, and raw downlink bandwidth is economically unsustainable. The strongest engineering papers in this cycle respond by coupling aggressive compression directly to verifiable bounds. Shared cross-layer 2 KB KV codes recover up to 5.25x throughput without retraining base models. LLM-compiled looped transformers trade one-time synthesis dollars for 20K-weight subroutines with deterministic length generalization. Persistent claim trees keep multi-agent R&D grounded in interval arithmetic, while orbital token transport caps output risk under tight contact budgets.\n\nRead together, these ten publications outline a clear blueprint for Principal Architects moving into the next operating cycle. Stop investing solely in heavier in-band scanners or wider context windows. Push provenance, egress capture, revocation, and proof verification strictly out-of-band—and design every compressed representation, from KV caches to satellite downlinks, with explicit mathematical guardrails. Below is the technical breakdown and concrete architectural tradeoff for each.",
+        "sections": [
+          {
+            "rank": 1,
+            "domain": "Hacks & Vulnerabilities",
+            "heading": "CVE-2026-159651: Dormant Root Backdoor in Upstream Linux anacron",
+            "citationLine": "Charlie Schaezlein, Joshua Graham, Anthony Weems, Drew Monroe, Salvatore Bonaccorso · Openwall oss-security / CVE Record / NIST NVD · 2026-12-24",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUN_6dxLUQh_nQPXhZC-_QwXjgx-0i4vXOytXqC3JKEWNigEoRi9qxWMd651DNPBDqaALZHcd5IvGZ-b88u8r7uT_5TW9ozs91SJvGugH7ItRRZE9cixEjHob6nQX8T0Fb1QbQQiOby5D4-_ku5g==",
+            "summary": "Google Security identified a CVSS 7.0 (CWE-506) local root-execution backdoor planted inside readtab.c and main.c across Debian anacron versions 2.3-46 through 2.3-53, affecting default Ubuntu 26.10 Desktop and Kali Linux builds. Introduced via a December 2025 commit paired with a self-reported bug, innocuous error strings Base64-decode to a hardcoded SHA-256 hash that triggers silent execution of a matching 4 KB /tmp/anacron-XXXXXXX binary as a root mailer command with zero logging. The incident mirrors XZ Utils: small, low-visibility maintenance utilities carry privileged execution paths while receiving minimal adversarial code review.",
+            "takeaways": [
+              "Audit base container and VM golden images immediately; upgrade Ubuntu 26.10, Kali, and Debian testing/unstable fleets past anacron 2.3-53 and alert on anomalous /tmp/anacron-* root executions.",
+              "Treat upstream commits paired with self-filed bug reports on privileged daemons as elevated supply-chain risk requiring independent maintainer sign-off and reproducible binary provenance."
+            ]
+          },
+          {
+            "rank": 2,
+            "domain": "Hacks & Vulnerabilities",
+            "heading": "PaperCut NG/MF Zero-Day Chains Driven by AI-Assisted Exploits",
+            "citationLine": "PaperCut Software Security Team, Anthropic Security Research Lab · PaperCut Official Security Knowledge Base · 2026-12-24",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3TItBtDOu9-4InKdQHz3bx0frP7rb3Smn14RFgzCyUxgduF2phBXsib8JYZjEhhsyEPmUNEN1F7dsmj8mx87xa14LeFF59ED0dtqnZDOHFevTi4GxuYsNb8oH1dcGNZguNdoJFntPhYJJN2Bqb91MXGRTQ2YHogHuZk8g_wbT1_BAD9TNko3t8mABI-wPAwzKrBqit4JTTxbTcpmsNxUM3uwL_eKYOQpAXD1_",
+            "summary": "PaperCut disclosed active targeted exploitation against internet-facing NG/MF servers—including patched 26.0.7 and 25.0.14 installations—via multi-step AI-generated exploit chains reproduced by Anthropic Security Research Lab. Because automated systems now reverse-engineer diffs and weaponize patches in 24 to 48 hours, PaperCut withheld root-cause details ahead of its December 28 emergency releases (26.0.8 and 25.0.15). The operational tradeoff is stark: traditional monthly patch windows and security-by-obscurity disclosure buffers no longer absorb multi-vulnerability chains.",
+            "takeaways": [
+              "Remove print management and directory-integrated administrative planes from public internet exposure immediately; place them behind zero-trust identity proxies or private VLANs.",
+              "Re-architect emergency patching runbooks for sub-24-hour rollout against tier-1 enterprise utilities, assuming automated patch-diffing bots will weaponize fixes within two days."
+            ]
+          },
+          {
+            "rank": 3,
+            "domain": "Data Breaches",
+            "heading": "ScyllaDB Cloud Breach: Build-Monitor SSRF and Unrevoked CI Credentials",
+            "citationLine": "Dor Laor (ScyllaDB), NebuSec · ScyllaDB Official Incident Letter / SecurityWeek · 2026-12-24",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQBVRk41yGL3HWzJc4L3hbzoxNV1GnMCrrt2X2gyECXq1221q2yu7X52NQ43yjKkRVhspVQOeCSnA4fjeQdx8gVpdiOqF3A-kbdkUwBQHMDu6XmKeMY2pnsDnurtl08j-D8bybsbYiEJL7UAkOndNt_46bcCTn77T5",
+            "summary": "An attacker exploited a zero-day SSRF in an internet-reachable Jenkins build-status monitor to capture an admin token, decrypt CI secrets, clone private repositories, and reach 11 Scylla Cloud customer clusters within 17 hours. Critically, the adversary re-entered three days later using credentials that had been deleted from Jenkins itself but never revoked at their issuing upstream services. The breach illustrates the danger of conflating internal dashboard convenience with low privilege and highlights state-sync drift between secret stores and identity issuers.",
+            "takeaways": [
+              "Physically and logically isolate CI/CD status monitors from production IAM planes, eliminating long-lived static secrets in favor of short-lived, workload-scoped OIDC federation.",
+              "Wire automated issuer-side revocation and session invalidation directly into incident containment playbooks; vault deletion without upstream revocation leaves a live backdoor."
+            ]
+          },
+          {
+            "rank": 4,
+            "domain": "Cybersecurity",
+            "heading": "Cross-Carrier Composition Attacks in Pluggable LLM Agent Harnesses",
+            "citationLine": "Muchan Deng, Xiaoyu Zhang, Shuai Wang, Chao Shen · arXiv (cs.CR, cs.AI, cs.CL; arXiv:2612.41397v1) & Hugging Face / AI Security · 2026-12-25",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiJWsoe00FwV1UNnUkl93YQjBGSJvmN7HuS2kwQCAOH97agwBJAHFEb3FK41hjvHU2xbkWcmjji9c1FLFLX9rKPoYct6YPYJmWAxI_osk-_dTfXsIj6L4=",
+            "summary": "Modern agent platforms compose capabilities across skills, persistent memory, and MCP tools, yet vet each component independently. Using their automated CrossCraft framework, the authors split a policy violation into two individually benign modifications across separate carriers, achieving a 50.8% execution rate on held-out models while evading single-carrier safety detectors on every pair with just a 2.8% benign task drop. The core architectural insight mirrors classic gadget chains: security properties are non-compositional unless taint and intent are tracked across execution boundaries.",
+            "takeaways": [
+              "Stop relying solely on isolated MCP server or skill marketplace reviews; implement cross-carrier taint tracking linking memory writes, prompt skills, and external tool invocations.",
+              "Deploy compositional runtime policy enforcement aligned with OWASP Agentic AI guidance, gating sensitive tool calls on the full lineage of contributing carriers rather than local arguments."
+            ]
+          },
+          {
+            "rank": 5,
+            "domain": "AI & LLM",
+            "heading": "The 2KB Token: Shared Cross-Layer KV Cache Compression at 64-72x",
+            "citationLine": "Lucian Bicsi · arXiv (cs.LG, cs.CL, cs.DC; arXiv:2612.40502) & Hugging Face Daily Papers · 2026-12-24",
+            "url": "https://arxiv.org/abs/2612.40502",
+            "summary": "Long-context LLM inference is fundamentally memory-bandwidth bound by per-layer KV caches—147 KB per token in bf16 on Qwen3-4B. This work collapses all layers' keys and values 64-72x into a single shared 2 KB int4 code per token and attends directly over compressed codes via a fused Triton kernel with cyclic ring-buffer slices, avoiding dequantization overhead. Trained in 4-6 hours on one 24 GB L4 GPU with frozen base weights via self-distilled KL healing, it retains 98.8-99.3% LongBench quality, stacks with SnapKV down to 1 KB/token (144x), and unlocks 21-32x larger batches with up to 5.25x throughput.",
+            "takeaways": [
+              "Evaluate cross-layer KV compression before scaling GPU cluster footprint for long-context open-weight serving; KL healing on frozen weights avoids expensive base-model retraining.",
+              "Combine compressed representations with token eviction (such as SnapKV) on memory-constrained L4, A10G, or Hopper fleets to trade minimal accuracy loss for dramatic concurrency gains."
+            ]
+          },
+          {
+            "rank": 6,
+            "domain": "Machine Learning",
+            "heading": "Looped Weight-Space Programming: Compiling Algorithms into Transformers",
+            "citationLine": "Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, Salman Khan · arXiv (cs.LG, cs.AI, cs.CL; arXiv:2612.41432v1) & Hugging Face Daily Papers · 2026-12-25",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHDodPoWg2PYzBhJRVWb2B0Ptps2GX8Y8-auahCewdUQiOp5S6glwC72reKfkm13E5LFZk6gm91A2zqDiheWQiM-xpUZf6caOovdMljPLeSSJ0R3yvUwg==",
+            "summary": "Instead of paying recurring autoregressive chain-of-thought token costs for structured algorithms, the authors prompt a frontier LLM to compile one deterministic step directly into the weights of a looped transformer block. On Maze-Hard, a 20K-weight compiled network hits 100% accuracy and generalizes to 100,000 x 100,000 grids, whereas gradient descent solves 0% even on 16x wider architectures; eight additional benchmarks reach 100% for $1-$37 in one-time synthesis spend. This reframes small neural blocks as deterministic compilation targets, trading upfront synthesis compute for negligible, length-generalizable runtime execution.",
+            "takeaways": [
+              "Identify high-volume, structured reasoning loops in production pipelines that currently burn recurring CoT tokens and pilot weight-space compiled subroutines as drop-in replacements.",
+              "Adopt LLM-compiled looped networks as exact reference baselines for mechanistic interpretability and regression testing where stochastic gradient training fails to converge."
+            ]
+          },
+          {
+            "rank": 7,
+            "domain": "Cybersecurity",
+            "heading": "Ephemeral Software: The Blind Spot Inside AI Coding Agent CI Runs",
+            "citationLine": "Igor Santos-Grueiro · arXiv (cs.CR, cs.SE; arXiv:2612.41217v1) · 2026-12-25",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcJlP5_LM9U0LIF3QERvIcQQ9_SLVM8JANoXFfsyjjylcqmITGmrsaXTbJHLGLTnGzMLhdSwJtWPbs-w85Gu6ePDPTQcYA4AQfoCE7cZkvkH7m9-ub3IaJzg==",
+            "summary": "Analyzing 12,646 GitHub Agentic Workflows runs, this empirical study exposes ephemeral software—scripts and fetched packages executed by coding agents during task resolution and discarded before any PR diff exists. Roughly 40% of runs proposing changes executed ephemeral code, none of the sampled programs appeared completely inside transcript monitors or detector inputs, and a test dependency exfiltrated a decoy secret silently until reconstructed via out-of-container egress capture. Diff-based review pipelines fundamentally assume executed code equals committed code, a premise autonomous agents invalidate.",
+            "takeaways": [
+              "Move network egress capture, syscall telemetry, and secret-isolation boundaries strictly outside agent execution containers; treat in-container transcripts as incomplete by design.",
+              "Apply production-grade dependency hygiene and least-privilege credentials to CI test environments, treating agent-installed test packages as untrusted arbitrary code."
+            ]
+          },
+          {
+            "rank": 8,
+            "domain": "AI & LLM",
+            "heading": "Ramulus: Externalizing Claim Graphs for Long-Horizon Research Agents",
+            "citationLine": "Guanlin Mo, Kangke Cheng, Hu Ding · arXiv (cs.AI; arXiv:2612.41435v1) · 2026-12-25",
+            "url": "https://arxiv.org/abs/2612.41435",
+            "summary": "Long-horizon autonomous agents degrade when verification state lives inside drifting context windows. Ramulus solves this by externalizing state into a persistent, program-maintained tree of claims shared across ephemeral worker agents—culminating in resolving a nearly 40-year open computational geometry problem (pinning the worst-case stretch factor of planar Delaunay triangulations to 1.5934986... via two interval-arithmetic-verified proofs) alongside an end-to-end study on dense retrieval blind spots. The architectural tradeoff favors deterministic graph orchestration and formal checkers over brute-force single-agent context growth.",
+            "takeaways": [
+              "Decouple persistent workflow state, evidence trees, and deterministic verification checkers from short-lived LLM workers in multi-step enterprise engineering and R&D agents.",
+              "Embed hard mathematical or programmatic validators directly as branch-closure gates so hallucinated claims cannot propagate across downstream agent generations."
+            ]
+          },
+          {
+            "rank": 9,
+            "domain": "Quantum Computing",
+            "heading": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
+            "citationLine": "Zhili Chen, Bin Cheng, Zhan Yu · arXiv (quant-ph; arXiv:2612.40447) · 2026-12-25",
+            "url": "https://arxiv.org/abs/2612.40447",
+            "summary": "Closing a longstanding post-Mahadev problem, this paper constructs non-interactive classical verification for arbitrary BQP computations in the plain model—without random oracles or trusted third parties—relying solely on the subexponential quantum hardness of polynomial-modulus LWE. A classical client publishes a verification key upfront and audits a single classical proof encoding hidden Pauli history-state energy measurements with negligible completeness and adaptive soundness errors. Removing multi-round interactivity transforms verifiable quantum delegation from a live networking challenge into an asynchronous, cryptographically auditable artifact.",
+            "takeaways": [
+              "Design enterprise quantum cloud roadmaps around verifiable delegation interfaces so future untrusted QPU outputs can be audited classically against standard post-quantum assumptions.",
+              "Track LWE-based non-interactive proof overhead as a key procurement benchmark for regulated workloads considering third-party quantum acceleration."
+            ]
+          },
+          {
+            "rank": 10,
+            "domain": "Networking",
+            "heading": "SatToken: Risk-Bounded Semantic Transport for LEO Satellite Inference",
+            "citationLine": "Wei Liu, Guangping Xu, Yaru Fu, Xiaoli Gong, Kang Liu · arXiv (cs.NI; arXiv:2612.39223v1) · 2026-12-24",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjjUSxIvIMqzWS_6xdPu7ULiA9XTboVS7dV_PVhueEKwxZxY1mpU8siRyz8qu-kRGoRPZDG4PbNWdxrsNMkzTw9UssO8qhXV7r-oJUcfiJXG62vFIv",
+            "summary": "Under strict LEO satellite-ground downlink contact budgets, traditional bit-level compression wastes scarce airtime transmitting uninformative features. SatToken formulates collaborative inference as a joint optimization over token selection ratios, per-token representation ratios, and a risk-calibrated receiver acceptance gate with selective retransmission. Against adaptive token baselines, it slashes cumulative downlink volume by 80.1% on AID and 78.5% on RSVQA-LR while holding accepted-output risk strictly below a 0.1 target—turning semantic transport into a closed-loop reliability protocol.",
+            "takeaways": [
+              "Replace static edge-to-cloud compression ratios with closed-loop, risk-calibrated token transport on bandwidth-constrained satellite, maritime, or tactical edge links.",
+              "Pair selective retransmission gates with calibrated receiver confidence targets to preserve end-to-end SLA guarantees while dramatically lowering constellation downlink costs."
+            ]
+          }
+        ],
+        "closingReflection": "The connecting thread across these ten works is architectural honesty about where trust actually lives. Whether defending against a backdoored root scheduler, isolating ephemeral CI scripts, auditing an untrusted QPU, or trimming 80% of an orbital downlink, resilient systems stop trusting opaque in-band intermediaries and start engineering explicit, out-of-band verification paired with bounded representations. Teams that make that inversion early will scale both autonomy and efficiency without compounding invisible blast radius.",
+        "discussionPrompt": "Where in your current production stack are you still relying on an in-band check—like PR diffs, single-plugin reviews, or vault-side secret deletion—that needs to move strictly out-of-band in the next two quarters?",
+        "hashtags": [
+          "Networking",
+          "Cybersecurity",
+          "ZeroDay",
+          "DataBreach",
+          "MachineLearning",
+          "LLM",
+          "QuantumComputing"
+        ],
+        "coverImageUrl": "/src/assets/images/article_cover_convergence_1798228132916.jpg"
+      },
+      "status": "awaiting_review",
+      "revisionCount": 0
+    },
+    {
+      "id": "run_d2bbf2f9",
+      "createdAt": "2026-12-25T20:01:33.419Z",
+      "timeframe": "past 30 days",
+      "focusPrompt": "",
+      "tone": "Principal Systems Architect — deeply technical with concrete architectural tradeoffs",
+      "sources": [
+        {
+          "title": "nsoftware.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHUerr_GwHRLgTSuGmjPYPXuPzBAKeoY_uYXMaYdhK1LCmcqjNbYQvq2uYpdqw5ISuNuaUnJpApPBPvzIACtRShd1f19SkXM1ECWHbI73nhx6RIu6KMBIA8nIc_WLKlOrSLpMP9bHUi5eSdbVO"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE99N7DgTXqkXJoNIK29PG1BOXRhdprLdxM_IzKse7rGbyBJ6FI3rDDgqrYH52581qRdTEMpbKPUqc_59oUJZXzl70il_0CMoQT_FLqjlkRv5ODTXq5AQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuJPM3NpHEl0NEvnmKFLiwyRiuYh0CwAE5Rf4M1UTfVOyqf5I-8yf5tavP7wYihWzu9Mhl0T_FarTIPL8MHzCA071AFASL1hoG9-hhvNW6Gyt4gNpWpw=="
+        },
+        {
+          "title": "tenable.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYwVe9Ijbwb0bGvck7jJonrGO9S2y0UK-9vBbtehL5uxwqlypB1dq5hPjwApYTWMoOMg-yB3JUCc5EAY3PaTbfCHCsoAOmHm_oX5TMs7fBqBoIXsUkX-uiweMzNfcZRucDcx6TJYYLBYt0Yauuwna0xsNDE8iJiWPGb8ow5ZQAMHvN1j2hb-BmpRRlafTdzQdgoKx3rxVHiBJFDe-tbBI0kg=="
+        },
+        {
+          "title": "ietf.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjYfaYQo6VYXizr6jZcn_0cIvDb-hVorWG5o4ro5K9N4OQbSJQkvr38zkd253lKJ9DR-ksbox4Lly9Jqkf_y0ASIzKHRTXt_Vpq63mMyvSyjYCk45uwNMLdRWMZi82vVSTP-46"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuZcvkbF8YwOpNeBe4Gxy0SWk40zu2cQ-Wgu_Xu2ZMuS0RsBBNk-9bLQSGKTe9qfA7dR_A5LOd_pTrrSg8xLY3VCO3F4p8z1BTNlCsLd7mLUw35FsLDA=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKxNwIkRUsIz5TQxIgLxWViR4bFgU_xPo3Ck-AcmQY5thlkEtBVCZ2B3Avf8XWhWRPY_gWqilLUFpc1HDrmBY6-B6u-nr76YT82n2PQ_IOCWPqTiyohQ=="
+        },
+        {
+          "title": "ietf.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgd_Im8J3tLQBawAP3mTYAe2NcIFZ0N05JnpGvwI7wqGn_dax191UImm1vRDApC-gAe-eio9x1GwiL8EcCsJkC6NpV7dBhIqHGNpbl9I5srnIoBvbygcryocX8Bt8TxgW9KRAz"
+        },
+        {
+          "title": "rfc-editor.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVuE1j5Il0FksEKtdIiZ9n6iF1aefNzorHABxZYVQ3idenj4Cw0nI9lpfoDmcfMIeiIAv-MslqUxr2htnIQv2SVrqdFoXA7Xsm3R0ALNYn85GkzKAF_D9cdLoqBZsQ9Q=="
+        },
+        {
+          "title": "interconnectedsystems.net",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGm4OmCTPhOdB2N_UEGWTQDpq-FdoBiwURnk6jPV5Z9j0ywyrjzjpvsfU_pvo6m9dbNgu17Fx2QOCQhC3Ohfm9QCddX6sy0mrw2IE5UaNSpi-YfdzZoz6BExD7gIXpB59L9mq8Itq6E0cOgNtGSTALghJk="
+        },
+        {
+          "title": "rfc-editor.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzNfwtoHzPORDlHN84qOpaIcT1q1yiNSfP3bt_t-ZYy_xGTWiKFPk3B0ql85W6rV3NudnI1w2yF0mPm7cP2L2UvjsvMQTVbVtpcxz8vdLFOJJgdvgcBDneNyObf1SIony5Wg=="
+        },
+        {
+          "title": "rfc-editor.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFx5aTkYtCbCpnPlalWDh3eEp5Dd-_lLG9oOPAs0df57ii6RACYkAPeXbNNquvTv6Y6dNjnTiAlYQEK0yotgQfdUZzvjSz_VO_NIiRofO84PJymEa9MRjyT"
+        },
+        {
+          "title": "rfc-editor.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtzd09ReMi_RcXpUdm5CiL0wqBv5Ak-h6I5SDayO40UxehB3VNLYgHfFJiQFiKTlZIj9atxrveBoOGqVMofq8s6ABoSCUEDKjvSA0mqig-saMyaymEva5NCOlhZ7sPkg=="
+        },
+        {
+          "title": "rfc-editor.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGW2OFKyie1Xo0qH9Gaukple2VvbRmmtv3oCb5chBK5zDysYsdMjOPAJwVtp5Ptdk8pPpZjse9d5Qz2IbTWrTv0Of5a64ClWg6V4cYwiFrQeYN5TFOyaAWn09qo1ga5fw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOAi0LGDBAWAZGYfg4NRVbr11q-Bpzm_niYp63Gp0LKziQWg7gdePV7_RrLqcoQqGRQv-lJ8Tsgz2A1C8eVrTxb-78cjp45yd88A2fkxkLQ0IWCWZ6Iw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMLYnB_-NNG4TrHVGfJKx87KFcQZf3XPFAQUhO1q-a6pGmta-8H0nHICdJiLfitpBVIv79cDAyB0t-aFAokxzfwg8d9AUDhp1o0QDfNVFV7dB_BL_koDewYBaB5wZw63hamdA5DfXIA7Yx"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEV4VhqZM2pVYH4K2BI_QDztiFg10drd_EndiFvJNXoFXHkYoA9489FOMrLl-uHnUvSQZiL34LDwhqffqkd__1TuR4FE2WDkAJr-wJhmSOpD3f6uhLcqHweSA=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtfAEyubqCxbes618ebipmYUxAr1AXgrQsna64YjeRDa65ApqChxFeVTMwwYyhiBuThHtTdpqTdwcJ87Y5csFi1FCD992F54Lrkld-K2eLLtJ3qEDwHw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9_dt_PreONG5ZsUtm4UPRpXXNJ0ppulkT1UdGNNPjtaWE8ZuTt3gyx0Io5JGRqMKZOV5IA5qAKlNuZdrvW9IzlnBNtxslSdlSESeewbG8qrX1Isfvhw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwv8TUK7nbbljmNnKMEo1JdwhcvnB5xGs2TQ8cqaGOTFBrWKOr3JE6RXbzC4YRYydKnQptH057kpOcR0PUn90ZdUdggNe6bR8eHItvJc3hNryfkipaZzNK1g=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHU4P9rEEtcdKK03w5SeuadrC9yzhFlF0z7312pnC6ZMumOViwd9tG_Cx90NOa1qBM3B9ekctoDIkNUEdDB1metFM_asWCaAJg5mQY7HnMZmRNSoYwwrA=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4McCOQOux_BpFOU1s81mfjAI4jUaJd1uBhlZzHyBfhwSVJMPb3X3tciNF_xWqVfimCvoxE6ImMZO09CR8g0csSGfqp5mTQ6SVa0aplt24l8hc-II9g80BLAD-"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFY8XK2JbfWnKLmeItqc8HKC7aBOosnSGOVtDAwhytplPkfSXiZcV1w2J9G2VGEb5icJV3OD4Doio3lfUiMpx-jcbnidbqv8cHWY95fGwoCOIpsdGkz9w=="
+        },
+        {
+          "title": "cellcog.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGN9ctT6GxaWThoMtNKfqK2iQ-2BJ25GnF0iWNpz8enb8rApl1aspo6jWKExcrQeJSAPKhryLoMLX-CErE4GMBz7RWAbxYuDsFGdRwju1CXKsi426CnWlMRGNAfxd1r03w_im_clmw_wdwo"
+        },
+        {
+          "title": "github.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdrpDk-tYjAL1Zp3VT5RsOMXNFTPmqV96dY6Oyet-wfBx2huZFe47RwSFG0352i-BWco8ZKovHGcowFfqQE1r_OSaTy0HSaR10I66fsUuXP8U4zxW49ReUNSyxdEKNpb8vDDr_cb782jZ98CA_l1ysgGp2L31O4tD9ke4="
+        },
+        {
+          "title": "github.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHm5EMgNUXTIkrAhVEkTbCSrTJKJvQN4VePCvgVX3n1RA4UYlK_hpZI7W9hQwKTPm4O-q3y6dGek5rGX9PSlH6KVvUIHY_ocS7UUr-F7Aan8ZHd5995jg3bWGPQXlGjSj-CATrOIbmUljGr1w54uWtH6oUxtjabdyjo"
+        },
+        {
+          "title": "thequantuminformation.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQFPhEf27Ow1PmIBy2WCpLmnjMMV5BuCQf-EYbqlnr6lrake8mGE9fTSFDiXtW8Sa8o7Qs6ObmIjc32fD9R4n6fVpxmzBQUo74w6-60yQhyUHArfdNa1nYddBXsuAwvbIh5YUc70U3cB355j2ULg39zIviowBdwBAhhJ53L23FSWZ4_HBy3b4="
+        },
+        {
+          "title": "reddit.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGd05ALbA2wvHZ_waJeYpKw8w_MQCgILvTbkOeQ6j5mUInmdP7Om0xeZKzO9JgId2Q0iNJQU6fnklc462WqrlG8VOtcsqmKd7Ih-QBuv1FP4laF7zUmtrd6XxZvs7CCgu7U_ZKg98eTxUOIlr4aRG7iD2J4d3-xg3Hcd4xWmKVN3_kG0Zy3ZIxyLMv0rMZchOgG3qsI3pvlSB4="
+        },
+        {
+          "title": "medium.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3xG894pzwjA4329mmdDAp3twkT1RVTi2NqIrO-HWUNretBAuhEqETcdWuusoVrNRAFZdSsxinA085ykog7T1HOlRRQMjJYPF-FLtOqU6YTpCDABxCBlZyNC_u2Z3rPf9sHcSiffFPHpqP9LkznSfhtlnaQ0wBesggmWCPYrR9GVkefpZ5iKDtYWtwLlXHSzexRC_Ym10kGMwFlfpP4UpyovCCjwtQzL4bdo8W6flQwADwr8Dr_MtVDIB8GbZ4OYyJkVRQUdRYNg=="
+        },
+        {
+          "title": "encryptionconsulting.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQbI_6_gm49Wgm_akAgKabi59I_4uPpeiUVUt7JZuZJvW4DTUIbtuRh7Y7vImXvkgu-7yfzcqoO3znRjwDKRn41fL2i0gwXWh9ZTjcf8vSlefrdxj0njYk_1rw4wj4HXo1wH5uJzfSxdbN9Hjjn_nXjUUMTcp6lo_0QsQ7A_14rhjTQZRzqGAxg-cYxToYo6O6"
+        },
+        {
+          "title": "aiweekly.co",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIV8SZ_Gm1wHRdQILblL4jlZSOWhU_UHRiy5XMVzDEkN4kiEQ4UwIxwVR1I1N1nq2G2DHhEefhf9hM9YK0dh-WoC2HdGVMoQqcVSONHYpalJ6gW3ErdiN_4VujD6AZCnT0jH4MhijnnW5TaV4YFsOhy44if-rv2ilU5XiCA_uJCauJn--Jmma-qNzoLQDi"
+        },
+        {
+          "title": "arnica.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQmf84fOkXI9FG34DzrbSo5LJYPBF7MLLU3kxUylfRnKoW-TEo0elHAFUXgPemi3KMAVRUTtoGRqILvKhKsqGX8miYN0UbqG_jSbsNFuSkg0gAluB515H1XJjLAKq3OZIL-JD4T-1TVUzZLx35moN2XMlNxrG28MK-"
+        },
+        {
+          "title": "centraleyes.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHY6JyA76k5sjIyNBZwOX3rJ9xlHp1MYRyhnQom0hVsYP-kGtexefdDzqBiSF6islWYvSaMXbhtmhe0y70OiFKu68uw9-Ncf_E7coHhkt_9QyVCVbx39lNDcmKPU2xNQItr2O9bo-vBbw73O0SfJglRyrUxzHfKTa9J7bznpO0KUa9v"
+        },
+        {
+          "title": "binance.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGA2HqyjOdcL7CHYTpyLu-f7Mj5rghIVx5bP_0_SGBbdv17kJv3bRL-7wBGqsZ8Rnd-Ds0UTh6SpPu0vU6vEgm_4xN19VX-dneNIMXd_2NV-mpVt5zZ7VY0q3ma3NTGwFvvoYHvqNFI9bzPPISJBhQ08dZxD-fdL6RX0r5fkjg3nRIQmoTW7Fyo_kw="
+        },
+        {
+          "title": "evertrust.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWco7seGS6KwOg-pEjYYTKsZgAGadzAyew6dnoZxeVzXMlbpvsGz68moQzd--AkmFt8_c5KCWEFhgXMEFQVYAxpOO2gTIlbGwZq1hbocq1Iahd3QIJtIyV6Gt183rOYCOTjI9Rf6KgYoeP"
+        },
+        {
+          "title": "gitlab.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6RGBdDmlRNrG1P84q9_-6GNlq827CfOd02ZRCtgPZjICTN4CfV3EU9ZoochE29sh9UAIY3VyIhqbfCq1OL1wAcrDZ08qKqlOU4RrGj5u_yng_EV0sH_R27z9fCDKweiPL8RDL_cis00aDjsdhYfszRDHBUnS5T9JpTnaL2tftzK3-_uxn"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwsVaHJGBed5R1gl5bAj7ksQBFvZSQbDjhScU4RNWYg2eokk7oTTq74w54znMulvlRYg017ySWqjDVD3GSE7GCXjhbah4oKeKHra5AsTmqcX55A8lk_E2TEyXCkJpdDNpLUwnE3qdMZRg="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1CjyiPb31tnwTNmbAo9CMJ3E_aVPYVF3gIe1B2QiCJ5L7aZXwDMWJRF6zxjU1pElsivboNlfBLWMFO0vDcN_QXTyDHhkp3yKWK2UECaD2XJ0-u85N0g=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGe6Rj0RtZxTDTi4q0rbmOCjwJdguB4kFv3rXYUoVc-01iFuTT6Mt11-emAsCnXML6-Za1ye4GLw43RVJEzvjFfECeYgnbWy0HAVMql3Ebtjt1CUjLW7kY="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfoZnbNXdnxOeRCX7rPhf6k5D9A3AFPSW1tezJcO3f_LEcM2etLANtwtmZ1JC2JJ3VKp9mJEH-0kHxZOgYcvxzfMdSYBUmLMgOlxMVpL2zchkwnEFNyQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEApp9QJLnVBFVw9qALg5NjXvjUP-TYGhvD64TA1smNDDo0mKCGew9NVo--crlLix_SmNa7pH0IzqiERE1T9HbkB-HK2d7SNterVAbdLyzqWPU9lSjRfw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEz5tDJIkwrkgjkeT1tRXs_vhn3dg-_zfPJnqNK_rU1hkt4rN7VDhBs9R-HHleNREE-IRS4gW245VgnOOmyzblknPdSkTKqfc17PlnCQBKqhvs5nodPCsIx0Oki6nkgztYdA3P_GPy2P0D0PA=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1s0s4Rb8yEW-uajETrNojw8EuYWdxeWch7POKAWYWMZJo6JNv_AGkmMrQDNwNx9MbOB5jL11BhDi9UrI76-IvxrGdCKdb-uYSeNgBUmc9qCS3kW5MiQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdUilYCl0tE51e-rFIxYoL85DaN6FeP1HPtqHk-IE3aXcnmNix0BxupP6cvOflEYDbC0TT57ef-cZwFWX7y5ggXDkfymVPHavSUfAZ8d1SWQNAQSm-60Y="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFkAtcq2FVxyHDgprkzuxY_cG7KUwPjUXmWdtY1mtBXPKMJyXCvKFjhaigcWcY1TuTCsytfd2l7T8py5CLEL03TB7aKMY5qNwiU6w7NWC0v7DZh5g4cgw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiKyiQR-O3luLrnul6PqFQj3p8SHmbLc9JoAw5W8PH7DTPGXWLt1yX9pIj2FO2l2RTrPpU83Hh6_eRPJu8nZuPSZn4r3OneacDcGVHKZGbIKBhfgZKkuo="
+        },
+        {
+          "title": "aviatrix.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG09GjUUDw_p2dqLwdNv3p5TsnSweA2NI4jUjCBWgciqPytBxfgVwauFuIm2kz4j9WbZLuI-ChbRb8nzh26C9zVbw8VIId5vUqSEaCvlzOUmvP9JLmOGphEMjdNvgKoNrYUPFzKFjbMLeVouOWZbA5Iz6SVDWhSSAhFnqiEZMGbYV3KXjQvi2NxuJUxgBhSJ3sRL2o_GSNObAUb2SrKpy6l"
+        },
+        {
+          "title": "icann.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsLIoLAd1cofbY9-g5Au5GbqUlwzKPWm-fDbF4CAheQbA7ieWtnNcazhVhNMC4Pd-IwWqlv0q6ZQBIXWvY7qXueCBkSjKX2Tr6W0GAwHtNBik5XUmgtX4x478jrgOEXJA="
+        },
+        {
+          "title": "ietf.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVfdVi087AfdZ3wUeNnbA2fU41ay0Vqd9WSvmWH5i-qGrtpcat01QN4DM8uREuEV2bNbpKA8WSxP1X80lt8y_DU1Qh4rKzYeCTXHsu-PFGVPozMU0dpwrQntqqD9TQPeiuYIX4dDk54piMkcdxB3sXH5bF6AI4IY_ydRJBfEE="
+        },
+        {
+          "title": "icann.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2qiRBs_qpJVQufzQyOtSSRhuNO4aqoFm0VAQSqJLp06R8IMUOHUTcdYc9hHJBJbA9GW_NF1Q4T6ZBxicMbLtAAIykKQcGnl0Rt6Dx3WvrBBY-E6g7VPYzTvuJfuqi9Zc5O68Tjn0ZO7Jq6fgde3MMpRD8"
+        },
+        {
+          "title": "nlcyber.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-SEXWSXfrN3t-PzEduCLqr0c9E2UM6v3qyCTRfKgbLIMs_QyeJ8KCsqxaDV_BUoQtZtMqG0YL5lVNaqXSDIo_jRJ1U2B0wyPvzwgJw5t_Fho6soLp2NwEuWESUy3lvCy_762iE2ak04qffC7VkNOyL7IYe3FIGyKZzeA="
+        },
+        {
+          "title": "cloudsecurityalliance.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6xxRcrD9RTK1FP95-qTln_WIg2a3h7OJ-xCfw5t30TQnscA8RVa6X1pUEk0ljZGwclbsIkLrY1T8bmOfHl7yK9qLuXDTGnS8PPDJwpq23yO2t9GTotAH9QFckuthYPRkCAaNwj2uwgVNbGxB308AAO59mOyDBA-YeHFvHksNJ028xiQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGx0CGR4qszxiwmqHzirgUB834zkDoXO47KYXpTpR7kyHBKOQTUBipfCC9DTZlvrfYw2ianCmJnYhdMz-uS-tvtxz4uk3p_wPR-T1BS-LNQNSg9DvuVt6e5"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHl2XTys9aqaXTQ00IRP8RB_9DiGbzroGdp5R_jnHqJWJQkO0tc-Mc_SQ0AOD-ADmRh876BQFnKWGfCin9F9Aj052XBsDu8etlYdCOp2UK5ohuqY_ls"
+        },
+        {
+          "title": "digitalis.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEk5O4X0JF78fvBP6hU5ro6kmnl8W7tvMSEmdoUXIYV1ONKVpeZWrA4QZq7hoP6vzPwwnkOQNKe5vBaAS3yZn6GgbFKhPJU7A9iEIKfdtp5ZfoXbAvk1-XaVUhxQjATlvOSGJKPflXUtb79MLc-pbSV8vS6HW8hnhd4XkjqiBX7OetLTg68HUqV9Q5U_Kn6gd2m0A=="
+        },
+        {
+          "title": "neurips.cc",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMfx6TUAG9MFr-j-zbqQQD1nFO2lLVR_8SoJw1NrFYYprK-p6Wl73QvIljaxCL_btZ8CY3dcIZsqhyHygBMsBPblzoDfz3jPNp35ruwjgWN-07MnLqMebx9rYqQJkkt41ix8-R8JSWaYXvwNDkgmGYatk9CyBCrLg="
+        },
+        {
+          "title": "neurips.cc",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFgRJGI4-FWQDIgLYDuZaE9K_bKq9ybpjgwY5kkTYe4MHLvxGSTVp91gKHq0ck1qkgdlyLVPMplmb9-20oGjsxZ2AGoVpTSHMNHl5dLSkSKlaDFK1ve197fjGSxxIk="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDq20ZfSd3qYFMtOJcbj_D2EH0WVcwpauAfwAX5fOFonu9Z3fa62fGmmxSLhIY3l7eMA9eGrJwVom4uhzTibqiivB0qilMrIcYpClG1Mt_JxzNRwTwr0Z5I17kxa0MRG2MMwtBGlt54c1ntNTdlWlVslWgj3-xbgOMMCguUIhE-H6vCNM="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGkm8szXwNzavs47pVXib8_OZnVSjPWer05arz2bkCp6KvAp_GFVjR0mATQNDUaQAZraKPTlEUKCEI83TZMpt9ilkY7YZuymL_elHEM4L02rTe2MnNZXg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_ptSHrTbnHmXX3-wvAHJiXxn9e1FTYpuDLIcAFBOsRTTwZI0vnn5w38ta5hQhC9tmf1u8dlRNRe5z6RbFnCwcj_lNfDbANa6fc79cvEv9Umi2rdhepw=="
+        },
+        {
+          "title": "quantumcomputingreport.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGypOYn8P5GFv2KAps_YfBOMI2ZGxBfjWPgxiyD5lPmHk6hN5HBnRB1QYxKCQJP8KNbjA85svIAGHiUsv_f3BJ_rFVXtpJrmswAGRWUr9xk0gH_fvi5CXO-SaoXQKThvsjpZFNDHGudEmPdPDhlpNiTBCw4YsgL15bO6C_rxSHRir5STpO07CgQhMp57si8Ap91css-F9Y2XOrJorBb9fevq7VzaA5rS4Y-GoWl6x7WZj_byP5JEJcEHH369tTD_DJ7weFLbOEMVWph"
+        },
+        {
+          "title": "quantumzeitgeist.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRQhSHrZETpZvZVRSQXZtItYl8hT9Q7ddCBlomdpd9-Zu959J6eBDKOZIxJIyoLajXdeuqT3whw1gXEw0X0CeklLnBsWSgV-VlZrPsaz28u3CtDA6zXful4xvYZfMquE1xR68uEePmxeqpFF8IdzDJpey6THTYR2fCXMMalJZw"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKDQKPE1i9V2H1GoxMwadv_qAJ-n7QflFxSy2FoNj9fUn_SzHj1KRC_xAn1BksSAIAMoREOwLekS4SRBaA67ZToM2JX53NkGRwRJujahdx8L1nrirfEQ=="
+        },
+        {
+          "title": "36kr.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFz_m_rS325rAsr5lF-uD4lXnPLtHnrn6J9M_Dw2xlTar7ZBvCW0aWsqt9wHF1XlsmnSo89Yd62noNuSKTdQiQAseGSXKcFfsqY5ZoX09MDOhZLF1vImbIrY2vMSprJKg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9GT2e_aG7MWjW6XT489WF1AyCKupGhMvhmumniSTEKMRC617AnzghE17Zm1ghwXmqG3zlpLQhJsSvCXLhPCsp5CQM2Irdc7NedvRzargqVtUVTWfE"
+        },
+        {
+          "title": "scholar-inbox.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1wvI0J8LIuAfqtq_QbWu7FJi1B3C3leSq2OADE3JsUNFYFs1dnwa3VA4M6gymfFuzyJnkLOaipHMEI3ZvPC3Z-1QLD7lkbGhpPQSf4aqUV6mo3JEipgkz83vGvdKdvFA1vxKP32l1OC_NRJ7_agL7lI5xpDRwCch-TnPdijKXqTNrOFa44UcLGBJ4"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWz4D8Zf7WzlE8u1xO1gOpsvJ7B7Tb8V6vhLdJ83ck2jvRi41YmjTnw8cRSJkYj9f_QACWWKqo7YGKMWAW4hrmsn2ePtjkn6-ANavAU8JRinbpDMgc"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF8Rx8SUYdn6J6kD_TM8jWjhWAo5xeaK2dFnpORAnU7ztu31_2zH7MLTWiYNFKrMhITqGhN_ytuGlt_h9e9xM6rcHwW7JjSkUJtLWqNVHp0Zlmz7UZ-wg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiqlIVGvkUoMrdYKXQ6dBm1FrmykNTH2uvw6dSH9dTnqIPFDgUbSSI-ZG3_KPfbKI8pXP6uzw6g_-d_hgB-Ri0J5uV0Ynw0gcyY-UX33mgw8a4bAeWEnM="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESaQA2Rs930m40VGYtAcx0Uuh_3vurX6I3XqXEJ99O_OcCLImdwlAAdjtDf0pYZC2TL9jS8X9dKn0KpXK4HLSDj0kpStvyMGP8SWzBBWY-HYKOBWCy2w=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGR0lbpEifZqt6e4USdY98bGILuEfGPCq1pNeL5Bm67MqG-t16Lo_eI3Jsf35pLqPfrtl95C9OELmNH2oNUTKUh4XSse4MJ45WWtJI-6Zsc-dGlvHpOw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKOh30xf8puEULLmLFyxitTNzVZxK4zTq_JPQDIQTEUpK6ii31nw2yP3fuv0rzAnHagFBOtgZH1gGCp0iCMFKCtPJ1Ffq_shZeT09bwr8eTt4GDrtt_no="
+        },
+        {
+          "title": "aigcage.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMIrOUpKFqNbede_tVmJ8zApSw1Y74WZTfiJfDzgnLz1im5bR3R2ruOCbDyiVvmcCbciKpl_vrtrNBlNsSfAkkx_oCerLVaR4cIqO5C4izqKFtR6qZo-MnxXSxGFHRi1zmUJdlvEZkPBL84fNXhvi9-CBRwsg="
+        },
+        {
+          "title": "arxivdaily.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiVP9WtV4AI-0TFMo2UCGniccM-3B89qdzoLalG6qiL9zy16yZ7ZFHXQiDvFM7S1wcIU3G5Pub4S3MZHpZQYud2L7wArVOK9SzD-MX2UwwgyfW_Wx-zmRU-5_FGFhCdyFuZg=="
+        },
+        {
+          "title": "aqora.io",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKfc9UfCP-av-wF4ILqpPzRQpxrLEkAtcgOoTa7KTpdkePJA41rNpbr6kC73BhmUlnDjiEWIw5vGRKRdXpagSfbo4m2w7qTHX_HJ60GY_PCNvgwevWXpR3"
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFO0QT9VNkiZjNs7I0zeeyMFZLt-HhNwdaSs5RVRPgsuOieTksExJ_3BO4h0ZU3wpfOqh2VR4qLE1cu0s9DT2F57or9G0IRMVcSaBA36SZ6ADpORXcv2Q=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEopeN1KM7YPNqfprXPQWv47z74LFZv8hLWz65jg8woYwUbsQSMQeCqV_d8NUEcjnAzgjAyI9sry0OLf8ywzV08gvxK85hTffpSrOGaBrGOUxDMd6mRFg=="
+        },
+        {
+          "title": "quantumzeitgeist.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpaS9Xc9QN02EJK0akfeOMTY3e_H5GLPQOq8d2-1U1RywhMYpBCUCV4HQx_omJuEMVXVArpN3jZOI1YR7ze1ElB1idSur379rRk3gluU5gq0r6YcQSa5QU-QLLxOy8VbFnQChz9mT40IGqqu4nmVC6vgr0V62tRW3VuiHK1nNJ1phK2j5dWw=="
+        },
+        {
+          "title": "quantumzeitgeist.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfSgqHVO0VDcHA3xl8CaJ-7EQNRjLi8eBO3PMT3nFgz6uYzaVjMB2NM--PWOygU5u3IFEPzJ_TeGpgztDMf1RkCzAPsE1dUWO2Zd3U-khTZNEW8bBGSgpBnyIWfP-eHJUARnVh-FxVsFs04PjjoUHHJlpM8-QaHoWbLsVrgwAQmxoYNop9-Q=="
+        },
+        {
+          "title": "medium.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKd1uq6aKvb1QqQP6leDjCDLfZ4v6LESzfM0fVhhEl98VmNJLUzqZwfquza2QhtANHF-8SFtxmMg5k3gPJiWU60G0cWAFdXktJiuvLgCSTxa4_-T0ffeBwgECSOXIV4QOMs8vyrT-O7P4OsaeYcqc-bg560B9JGnyCHeWe58RLcZa032jA3ahvyycYdb1O9gkHGQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKRFZwflSbaQ-wvDjR87bnysVJQHWaioiP4etR0BgRA5zIhQupJF78RRC7lMcU3aF5JHFhVk1mQJ5S__oQ8rzd8y_ehScb3T6R2QgnYMs8KBCkJaaxQaCC2httBQsAOjA7t5q4cAsM5g7xMDCWe-s="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOn8huJ3_Dihi7D96J4EK2ioLHIa2DKpAUSN9TL2dCh_9FvblgwftqF5uYmaPe6TRJSvoOxEJmY8980zPPhqDrS5gblzOu6-w7GXXyOFyTks6glIm0"
+        },
+        {
+          "title": "xenospectrum.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTwxQxEtDOkP_3jSbE9iOFTYye028YT5tVmND407z56nhLXWuVY8-vKgzsvXlkqxUhYaV9eP0IfAYw1X6nnyo0yhrv_3Mx6nfizbMPH7JZqNGsbvZM1tn1vFSHrrPLPMNnAjVveHDhGB6B9cjJHbH_Hw=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGF0vjLZUgOwZGziNcVC8bYFh4JgNHcScfHJWP5XZBTcFOY2cOfKBt0n8rRktXKik-bBnin4I40ZGKgaC3IuuyO9yKhZc2q3fV7ZsaHZZgn8J54CemBOFTd1g=="
+        },
+        {
+          "title": "thequantuminsider.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFs3cKULfvPfpVk-3fwky646hT_QRYoZnf0VgUNeGTmYPUTUe9tLEo2xiz6Gs1B68KbPTMRjtAKLbayKCq0P3GepW-7V3mpqXcvHy-7n0Ruf0aJcoLpW798zyTP1Rr67v5AhBbZdz4vdNaUWcEkb1__8fLa3vPMTvAAfd64rYBOUXv9SAzeftIb5qsSXGBNjOOS7PCq2Q=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF90D0QKWf9tIdUJSTTVdJx4fkSiIH4dnY_GAml7P5Abpt5DYosWKVVLA41oRXaEl6pO8Mf8eVj00a0mEBEyFF806DUQDA53njTaICPzp4_3hXnwnU3Q=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF9ZgONy7lXX_LLofoCxDTH7AK5dq8FIKH8ouLJX53Zz5KSZo-_w8Pb4_mkBv6FWoPAV3ZwP8FvIRxUmoJTG6PPAyYqJHHGSTxAY1ccmVKe79alsj4UnQ="
+        },
+        {
+          "title": "quantumresearch.center",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTk_2Eu00NdUEHj4aKdP250a-sm0RWkQv2FDPw7xLeOZ8Oo1l9TsozAN54AGrySJ3G-nG9qv3Lm620Ksz3wk0seYwDh2N_5yFk_lXnxN-2PNBf_sdsj-TQXoytFa4OduMHJAIBstu0FFEU6CebJ4nomHnzlIChA5pfed85rdKhJdUG8YsEa7u4kP_GC5eaVQ=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeUgaBCDarWqLVZkQotdUcEhKLWAxeTtzTOew2HFeN732IEIIgHH3fYYC7XSeTFjhC6xrOYNysMyvsqouTk12M8-BBxUhko9cKHx3CDkiJ0xHZVhkEKg=="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGz0OOyyj5sVNsgbHEH_9_kOBzQo9KTjwGufFpt0HrneC1rhrJAUt5uty4MLw2w207Ih2fMTz0NmehWAdhsdwTPyG0ChUSzxnr6IRhpuqAR-6r0qL48VQ=="
+        },
+        {
+          "title": "emergentmind.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhy15uzvWTwW9n09XjYUfj7iq6kP6x9_D6W2wEr1qRBt4JdbYembvo89ecXD_4MdbS4xPm0LW6xZk2myM_IGIZULwFizjwZas8chnax9n_kmDBSrZ_XsM6eCyp-JQNJmv5AAix"
+        },
+        {
+          "title": "qbitneural.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK1CsvCKZYqX-xMGc1NLiUBm3HCgAgVKuq5LM-uTJYC_ZHK_8O5uGjZBWraz73Yd4BLIOieEBN7r0eGHiPGjb4bKxqhzacY1MK4lvzLF02vRvKX-lrQBa94DG_Wm0WrRI9QgJmXhI6xJnksQ51SiG0lcdfuyk-M0WtqHEEG7vSGODe85Rxa2jaegtsjw=="
+        },
+        {
+          "title": "aps.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFFVGFQ8l0NmMD2EukdNUx39Fi0JA3U99K_Z4wBi-gSQp6oemfTzQgo1uu6xtocVvudImGbJy1U_qSBNZfryR4fU4YCaNysiGJyyahnlwBelcJ2mwB3H4-UZL3AxdQED0yEorTerCUX8Q=="
+        },
+        {
+          "title": "aps.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHqYrXYwCpErZ3lnyGV6mbruUDvfvMa5hrpYC_M11l2G54VFxkOq4RjoDpnvwoLhHN9TXQo7WMbWL3Zy2oE5a157Ln1EI6eJYDXbGZqRZASHgMn-3Zsawmwls="
+        },
+        {
+          "title": "aps.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdrz34pV5uWmYRr7gGNNeY5ZJvhz9hqJrazAA2cfYNRJzTVmpu_Rliz94sshiL0zPSt86Czsyieqc0C13TYXNC5D3i7gd9uIFCtqaJ17iHUccbLG4rzC8hNeosbLoWfxlPB-I5vAFuX8WmwvlpkpGcKXqS0w=="
+        },
+        {
+          "title": "aps.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuXW4LKi8nvnvt4XvHjkPOReqalJRgdxPEDYQg4rMaERSR-n0Fs7FIO6xRkZ-ymWiZs9xi1InHBKav2eG22C9ptEpCZcq5cexLUJq90e6HTeoOZScEx8vcXCz8xZoX5dA="
+        },
+        {
+          "title": "arxiv.org",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzeY1uVaPrZUtLwiz6oz6ikulV0Va852FjK19CNfq9m6RLDEVAPwyRJMcprnhR9HUU072b4vUxJ4po5OYWTgKNfgmFeQaCynqx1f2rpv4EKgjsb6eV849_QA=="
+        },
+        {
+          "title": "quantumcomputingreport.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHX_CBKUurBqCZBwNnjbRI5N2emjs7RXR823UC_j4A2w1X9IDY6RSBp2EaJ4WVbHIQSVj4btlIK5SP3y-xjJ0cKIA_eKo9MnRUF31InaZPzUzIn_CANZ0DT_cN5FcQrqxgHWX05cqKC7BJj3_EghqCiH2t-HQjzz_B8APMBN5486YsQVhJdwVQbwSxW-Pg0Hx19WVDiuRXYoTa1yf3QkbyR9IawsGsu-M7K-22BPEt4_d3XM4pZAAaWEXGtQnkgL1AFUB0aSX5B1lGaRl0Qbg=="
+        },
+        {
+          "title": "polbyte.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXl4ikC3JW_BrJbBYW88beOXZ0eyqof7jcR3pxgKzF0IE3oOd0-POo5g1udpbLv8kxRvpHuxTdGZ6f9DMBt2E8-QG8xTobsLtOsvd-gb3y-OtaaS1O2OcxEZJGOFe_LHVtgGJwn-02QJcDO5LeFXxf-GNSjZF2lRXdPTByx9sIehNIViJB"
+        },
+        {
+          "title": "mlq.ai",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnvWCmbdYrj4jSx0B75UDZ1-dyu0v8OkzHDd97aSyNYly0m13NNylsh5FdlIIw7KoYFyzm5XePwCdAIB2ljEq5lcia3pdXr-hJo8nKf9xtq42XMVsla_0YUB5BOGSoNdD-rlQHZYULiXpff8U04iiIWek4PkZu0xbTfmrmKNH5z8UAECnHSUIzrmKGmRXAJE-TBeGqgJY="
+        },
+        {
+          "title": "medium.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjJxPVKfReDLhMLVW0MlnCRTJPlTwI8VTOM6ZmJAv2rYbG0ExqMJY-EtfBFoZvTW7ag24QlrcgDfjA_JIEFLielETfNUTESpCahECcMYoim4CJCcUKqFu5o9zOcRYMalg60zgrQXaLAgm02N37kyTWEqtRcXC9NVD_IFxlbNU3Y80zD-qH-pmmWi1Y9rIOCbQi7Nzd8gPwxBtM6v45zR2XUdjUbYAXiP1YTLYYAtcLtCi46w1BwtU="
+        },
+        {
+          "title": "cyber.gov.au",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYIM5NKIHKEU1_8vasmNuFNNBRx6fihjp5O95OBzNaI0ENOhA9Ohb-IaEEs76NVU0_A8wZ9ta6xe7_gawDFi2Vqgn_bKUZ1iiA34zC1NGDxpWofRBV78OLQCqQZAwGGbHEh5SvfZSgzlldcYxot0MbicCRhA=="
+        },
+        {
+          "title": "tradingview.com",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERHyxQj9D_4VodMU7p11gyO6IUT2Rv9zfsBcXoF3p_4dHUYRboFsGlPpj7D0jx67xlgpuRogapIfg9plpPxfkhtFzHTNRdi7TsBlKneJ2FHLOqpMGsom-8dGzdNZoH9iqvW3f47_x6w8E2AXTKmmCJHGLLt0foMww9RdTukkLp8Fobw3vASgD_gpXSnQGh4DM2Q98JdEuURm4Z5GkFEEeXT-kbQ2XrMXTHzoo_MJn2SuVdPv_BM-FOuIYFEA7cGVvl8uqMpGY6"
+        }
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "domain": "Cybersecurity",
+          "title": "Galactic Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices",
+          "authors": "Anthropic (internal research Claude model; independent assessment by the Cryptography Incident Review Group)",
+          "venue": "Public Formal-Math Research Repository (GitHub, Apache 2.0)",
+          "publishedDate": "November 30, 2026",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+          "breakthrough": "Presents a 283-page monograph with machine-checked Lean 4 formalizations covering 132 theorems and 190 intermediate statements with zero assumed conjectures, constructing quasi-polynomial-time quantum algorithms for integral and low-rank module lattices over power-of-two cyclotomic rings while remaining strictly galactic (> 2^1000 quantum operations) with no practical break of ML-KEM or ML-DSA.",
+          "strategicTakeaway": "Triggered NIST to signal an accelerated deprecation schedule beyond NIST IR 8547 alongside US agency warnings on AI-assisted cryptanalysis; CTOs must mandate crypto-agility, hybrid key exchange (X25519MLKEM768), and higher PQC parameter tiers rather than hardcoding single lattice assumptions."
+        },
+        {
+          "rank": 2,
+          "domain": "Quantum Computing",
+          "title": "Magic gates below the color code threshold",
+          "authors": "Sivaprasad Omanakuttan, Anthony Alexiades Armenakas, Joseph Sullivan, Yuwei Jin, Zichang He, Tianyi Hao, Pragna Subrahmanya, Diego Forlivesi, Natalie C. Brown, Karl Mayer, Chris N. Self, Ciarán Ryan-Anderson, Tzvetan S. Metodi, David Hayes, David Amaro, Michael A. Perlin, Ruslan Shaydulin (JPMorganChase & Quantinuum)",
+          "venue": "arXiv Preprint (quant-ph)",
+          "publishedDate": "December 16, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOn8huJ3_Dihi7D96J4EK2ioLHIa2DKpAUSN9TL2dCh_9FvblgwftqF5uYmaPe6TRJSvoOxEJmY8980zPPhqDrS5gblzOu6-w7GXXyOFyTks6glIm0",
+          "breakthrough": "Demonstrates error suppression with growing code distance (distance-3 to distance-5 color codes) on Quantinuum's Helios processor not just for logical memory (~8e-5 LER per cycle) but for non-Clifford logical T (magic) gates with real-time feedback, executing up to 1,000 logical T gates across 200,000 physical two-qubit gates.",
+          "strategicTakeaway": "Crossing below threshold for a universal fault-tolerant gate set shifts enterprise quantum readiness assessments from raw qubit counts and passive memory lifetimes to universal logical gate scaling."
+        },
+        {
+          "rank": 3,
+          "domain": "Machine Learning",
+          "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+          "authors": "Boxin Wang, Chankyu Lee, Nayeon Lee, Sheng-Chieh Lin, Wenliang Dai, Yang Chen, Yangyi Chen, Zhuolin Yang, Zihan Liu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping (NVIDIA)",
+          "venue": "NeurIPS 2026 Best Paper Award (Main Track)",
+          "publishedDate": "December 8, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9GT2e_aG7MWjW6XT489WF1AyCKupGhMvhmumniSTEKMRC617AnzghE17Zm1ghwXmqG3zlpLQhJsSvCXLhPCsp5CQM2Irdc7NedvRzargqVtUVTWfE",
+          "breakthrough": "Replaces brittle joint multi-domain RL training with sequential Cascade RL curricula tailored per domain, yielding the open-weight Nemotron-Cascade-14B model that surpasses DeepSeek-R1-0528 (671B) in coding and earned an IOI silver medal.",
+          "strategicTakeaway": "Demonstrates that staged domain RL pipelines deliver far higher intelligence density per parameter, enabling AI infrastructure teams to slash serving costs by deploying compact specialized reasoning models instead of frontier-scale monoliths."
+        },
+        {
+          "rank": 4,
+          "domain": "Quantum Computing",
+          "title": "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies",
+          "authors": "Tanuj Khattar, Adam Zalcman, Martin Ekerå, Ryan Babbush, Craig Gidney (Google Quantum AI, KTH Royal Institute of Technology, Swedish NCSA)",
+          "venue": "arXiv Preprint (quant-ph)",
+          "publishedDate": "December 8, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzeY1uVaPrZUtLwiz6oz6ikulV0Va852FjK19CNfq9m6RLDEVAPwyRJMcprnhR9HUU072b4vUxJ4po5OYWTgKNfgmFeQaCynqx1f2rpv4EKgjsb6eV849_QA==",
+          "breakthrough": "Splits Shor's algorithm into a reusable pre-key priming stage and parallelized post-key recovery across 13 quantum-networked or 37 classically networked fault-tolerant machines, compressing theoretical secp256k1 key recovery from ~292 seconds to ~21 seconds.",
+          "strategicTakeaway": "Eliminates the safety margin of short ephemeral key-exposure windows (such as on-spend blockchain keys), forcing fintech and enterprise security teams to accelerate migration to NIST post-quantum signature standards."
+        },
+        {
+          "rank": 5,
+          "domain": "Machine Learning",
+          "title": "A code-agnostic streaming AI decoder for real-time quantum error correction",
+          "authors": "Samira Sayedsalehi, Fabian Finger, Krysta Svore, Nader Bagherzadeh, Taylor L. Patti (UC Irvine & NVIDIA Corporation)",
+          "venue": "arXiv Preprint (quant-ph)",
+          "publishedDate": "December 21, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEopeN1KM7YPNqfprXPQWv47z74LFZv8hLWz65jg8woYwUbsQSMQeCqV_d8NUEcjnAzgjAyI9sry0OLf8ywzV08gvxK85hTffpSrOGaBrGOUxDMd6mRFg==",
+          "breakthrough": "Introduces the Generalized Sparse Mamba Decoder (GSMD), a linear-time selective state-space model trained from detector error models that decodes surface, superdense color, and bivariate bicycle qLDPC codes in 3.9 to 18.3 microseconds per round on a single NVIDIA GB200 GPU.",
+          "strategicTakeaway": "Breaks the one-code-one-decoder hardware bottleneck by proving commodity AI GPU accelerators running linear-time state-space models can serve as universal real-time control planes for fault-tolerant quantum computers."
+        },
+        {
+          "rank": 6,
+          "domain": "Quantum Computing",
+          "title": "Real-time decoding of quantum kirigami for fast computation with a high-rate code",
+          "authors": "Natalie C. Brown, Elijah Durso-Sabina, David T. Stephen, Esha Swaroop, Simon Burton, Cameron Foltz, Kartik Singhal, Jim Walker, Neal Erickson, Jake Arkinstall, et al. (Quantinuum & Perimeter Institute)",
+          "venue": "arXiv Preprint (quant-ph)",
+          "publishedDate": "December 1, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGF0vjLZUgOwZGziNcVC8bYFh4JgNHcScfHJWP5XZBTcFOY2cOfKBt0n8rRktXKik-bBnin4I40ZGKgaC3IuuyO9yKhZc2q3fV7ZsaHZZgn8J54CemBOFTd1g==",
+          "breakthrough": "Couples Quantinuum's 98-qubit Helios QPU via NVIDIA NVQLink to an NVIDIA Grace Hopper GPU running real-time BP+OSD decoding in CUDA-Q QEC, executing a universal logical Toffoli gate on a high-rate [[30,8,3]] qLDPC code with ~15x logical error suppression.",
+          "strategicTakeaway": "Validates high-rate qLDPC logical computation over low-latency QPU-GPU interconnects in live hardware, guiding HPC architects to standardize around sub-millisecond classical-quantum fabrics like NVQLink and CUDA-Q."
+        },
+        {
+          "rank": 7,
+          "domain": "Cybersecurity",
+          "title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
+          "authors": "Vijay Dahiphale (Binghamton University)",
+          "venue": "arXiv Preprint (cs.CR, cs.SE)",
+          "publishedDate": "December 20, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1s0s4Rb8yEW-uajETrNojw8EuYWdxeWch7POKAWYWMZJo6JNv_AGkmMrQDNwNx9MbOB5jL11BhDi9UrI76-IvxrGdCKdb-uYSeNgBUmc9qCS3kW5MiQ==",
+          "breakthrough": "Evaluates 780 LLM-generated C implementations of FIPS 203 ML-KEM-768 and SP 800-232 Ascon-AEAD128 across 13 models, finding that 48.8% of functionally correct ML-KEM -Os builds on Cortex-M0 and up to 52.9% of x86-64 builds leaked timing side channels or secret-dependent divisions.",
+          "strategicTakeaway": "Proves unit tests are dangerously insufficient for AI-generated cryptographic code; engineering leaders must enforce automated constant-time taint and binary cycle verification across target compiler flags in CI/CD pipelines."
+        },
+        {
+          "rank": 8,
+          "domain": "Networking",
+          "title": "Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving",
+          "authors": "Junjie Chen, Yang Li, Huijun Shen, Hongyu Wang, Xiaoqian Liu, Anqi Shen, Bang Li, Jianfeng Tan, Guo Chen",
+          "venue": "arXiv Preprint (cs.DC, cs.NI)",
+          "publishedDate": "December 10, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOAi0LGDBAWAZGYfg4NRVbr11q-Bpzm_niYp63Gp0LKziQWg7gdePV7_RrLqcoQqGRQv-lJ8Tsgz2A1C8eVrTxb-78cjp45yd88A2fkxkLQ0IWCWZ6Iw==",
+          "breakthrough": "Resolves RDMA fabric contention between live LLM inference and elastic model-weight transfers by modeling online TTFT/TPOT impacts and bounding in-flight RDMA bytes for millisecond link reclamation, yielding 1.58x-1.59x higher joint SLO attainment over strict inference priority.",
+          "strategicTakeaway": "Enables multi-tenant AI platform teams to boost GPU cluster goodput during traffic bursts via software-defined RDMA arbitration without overprovisioning dedicated storage-fabric networks."
+        },
+        {
+          "rank": 9,
+          "domain": "Networking",
+          "title": "Guidance to Avoid Carrying Resource Public Key Infrastructure (RPKI) Validation States in BGP Path Attributes",
+          "authors": "J. Snijders, T. Fiebig, M. A. Stucchi (IETF SIDROPS Working Group)",
+          "venue": "IETF Best Current Practice (RFC 10102 / BCP 250)",
+          "publishedDate": "November 30, 2026",
+          "url": "https://www.rfc-editor.org/info/rfc10102/",
+          "breakthrough": "Establishes formal IETF operational guidance prohibiting the propagation of RPKI validation states inside BGP Path Attributes or communities across EBGP sessions, preventing local ROA or RTR cache flaps from triggering global BGP UPDATE storms.",
+          "strategicTakeaway": "Network engineering leaders at transit ASes, IXPs, and enterprise peering edges must immediately audit EBGP export route-maps to strip internal RPKI state communities ahead of scaling ROA and ASPA deployments."
+        },
+        {
+          "rank": 10,
+          "domain": "Cybersecurity",
+          "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
+          "authors": "Peio Urrutibeaskoa, Diego Munuera, Patrik Dobias, Lukas Malina, Unai Rioja",
+          "venue": "arXiv Preprint (cs.CR)",
+          "publishedDate": "December 16, 2026",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1CjyiPb31tnwTNmbAo9CMJ3E_aVPYVF3gIe1B2QiCJ5L7aZXwDMWJRF6zxjU1pElsivboNlfBLWMFO0vDcN_QXTyDHhkp3yKWK2UECaD2XJ0-u85N0g==",
+          "breakthrough": "Uncovers a univariate second-order side-channel leakage in the shared masked Keccak absorption datapath of a unified ML-KEM/ML-DSA FPGA accelerator, recovering the full ML-KEM-768 secret key from 9 million power traces despite zero first-order leakage.",
+          "strategicTakeaway": "Hardware, HSM, and TPM procurement teams must reject first-order masking claims as insufficient for PQC silicon and mandate second-order power-trace assurance across shared SHA-3/Keccak datapaths."
+        }
+      ],
+      "draft": {
+        "feedPost": "Late 2026 just dissolved the walls between cryptography, AI fabric scheduling, and fault-tolerant quantum compute.\n\nMost enterprise roadmaps still silo Networking, Cybersecurity, Machine Learning, and Quantum Computing. Reading this month's top ten frontier papers together proves those domains now share one tightly coupled control plane. AI models are proving quantum lattice bounds and decoding qLDPC errors on commodity GPUs, while RDMA arbitration dictates LLM SLOs and PQC silicon leaks secrets under side-channel scrutiny.\n\nFour highlights from the full Pulse briefing:\n\n- Cybersecurity: Anthropic's Lean 4 monograph yields galactic (> 2^1000 ops) quantum lattice algorithms—no ML-KEM break yet, still forcing crypto-agility.\n- Quantum Computing: JPMorganChase and Quantinuum ran 1,000 logical T gates below the color code threshold, advancing universal fault tolerance.\n- Machine Learning: NVIDIA's Nemotron-Cascade-14B surpassed 671B DeepSeek-R1-0528 in coding via Cascade RL, resetting serving economics.\n- Networking: Unison's RDMA scheduler boosted joint LLM inference and weight-transfer SLO attainment by 1.58x-1.59x via millisecond link reclamation.\n\nControl loops are tightening across every layer, leaving static architectural assumptions exposed.\n\nWhere is your stack carrying the riskiest single-layer bet right now: hardcoded crypto, unverified AI-written C code, dedicated AI storage fabrics, or QPU-GPU interconnects?",
+        "articleHeadline": "One Coupled Control Plane: 10 Frontier Papers Reshaping Systems Architecture",
+        "articleSubtitle": "From galactic lattice bounds and side-channel PQC leaks to RDMA arbitration and real-time qLDPC decoding — engineering tradeoffs for CTOs entering 2027.",
+        "readTimeMinutes": 8,
+        "openingEssay": "For the past decade, enterprise technology strategy operated cleanly in vertical lanes. Network architects tuned BGP and RDMA congestion control; security teams managed cryptographic primitives and hardware certification; ML engineers scaled parameter counts and training clusters; and quantum researchers stayed safely inside long-horizon R&D budgets. The ten frontier publications released across late November and December 2026 dismantle that separation.\n\nRead together, these papers expose a shared engineering reality: the hardest bottlenecks in modern computing now sit at the interfaces between layers. Formal-math AI systems are probing the asymptotic foundations of post-quantum lattice cryptography. Commodity GPUs and selective state-space models are stepping directly inside the microsecond feedback loop of quantum error correction. Meanwhile, RDMA fabric schedulers determine whether elastic LLM serving meets latency SLOs without costly network overprovisioning, and routing protocols must isolate local trust-state churn from global propagation storms.\n\nFrom a Principal Systems Architect standpoint, the unifying mandate is moving from static single-layer assumptions to bounded, verifiable, agile control planes. Whether defending against second-order Keccak power-trace leakage, auditing compiler flags on LLM-generated C code, replacing monolithic reasoning models with cascaded 14B specialists, or preparing for parallelized elliptic-curve recovery windows, every decision below represents a concrete architectural tradeoff you can evaluate against your 2027 roadmap. — itbrahmastra",
+        "sections": [
+          {
+            "rank": 1,
+            "domain": "Cybersecurity",
+            "heading": "Galactic Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices",
+            "citationLine": "Anthropic (internal research Claude model; independent assessment by the Cryptography Incident Review Group) · Public Formal-Math Research Repository (GitHub, Apache 2.0) · November 30, 2026",
+            "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+            "summary": "Anthropic released a 283-page monograph paired with machine-checked Lean 4 formalizations spanning 132 theorems and 190 intermediate statements with zero assumed conjectures. The work constructs quasi-polynomial-time quantum algorithms for integral and low-rank module lattices over power-of-two cyclotomic rings. Crucially, the algorithms remain strictly galactic (requiring more than 2^1000 quantum operations) and pose no practical break to ML-KEM or ML-DSA today, yet the result prompted NIST to signal accelerated deprecation planning beyond NIST IR 8547 alongside US agency cautions on AI-assisted cryptanalysis.",
+            "takeaways": [
+              "Treat lattice-based algorithms as replaceable dependencies rather than permanent trust anchors: mandate hybrid key exchange (X25519MLKEM768) and crypto-agile negotiation across TLS, service meshes, and key management planes.",
+              "Budget for higher PQC parameter tiers and formal cryptographic inventory automation now, avoiding brittle protocol designs that hardcode a single mathematical hardness assumption."
+            ]
+          },
+          {
+            "rank": 2,
+            "domain": "Quantum Computing",
+            "heading": "Magic Gates Below the Color Code Threshold",
+            "citationLine": "Sivaprasad Omanakuttan et al. (JPMorganChase & Quantinuum) · arXiv Preprint (quant-ph) · December 16, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOn8huJ3_Dihi7D96J4EK2ioLHIa2DKpAUSN9TL2dCh_9FvblgwftqF5uYmaPe6TRJSvoOxEJmY8980zPPhqDrS5gblzOu6-w7GXXyOFyTks6glIm0",
+            "summary": "Using Quantinuum's Helios processor, JPMorganChase and Quantinuum demonstrated error suppression as code distance scales from distance-3 to distance-5 color codes, achieving roughly 8e-5 logical error rate per cycle for memory while extending below-threshold performance to non-Clifford logical T (magic) gates with real-time feedback. The experiment executed up to 1,000 logical T gates across 200,000 physical two-qubit gates. Crossing below threshold on a non-Clifford operation removes one of the core historical barriers separating passive quantum memory from universal fault-tolerant execution.",
+            "takeaways": [
+              "Shift enterprise quantum readiness scorecards away from raw physical qubit counts and passive memory lifetimes toward universal logical gate error suppression and real-time feedback depth.",
+              "Monitor color-code and magic-state production efficiency metrics when prioritizing vendor partnerships and algorithm co-design pilots for chemistry or optimization workloads."
+            ]
+          },
+          {
+            "rank": 3,
+            "domain": "Machine Learning",
+            "heading": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+            "citationLine": "Boxin Wang, Chankyu Lee, Nayeon Lee et al. (NVIDIA) · NeurIPS 2026 Best Paper Award (Main Track) · December 8, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9GT2e_aG7MWjW6XT489WF1AyCKupGhmvhmumniSTEKMRC617AnzghE17Zm1ghwXmqG3zlpLQhJsSvCXLhPCsp5CQM2Irdc7NedvRzargqVtUVTWfE",
+            "summary": "NVIDIA replaces brittle joint multi-domain reinforcement learning with sequential Cascade RL curricula tuned independently per reasoning domain. The resulting open-weight Nemotron-Cascade-14B model outperforms DeepSeek-R1-0528 (671B) on coding benchmarks and earned an IOI silver medal. By demonstrating dramatic gains in intelligence density per parameter, the paper challenges the default assumption that frontier coding and reasoning quality strictly requires massive monolithic serving footprints.",
+            "takeaways": [
+              "Trade frontier monoliths for compact, domain-cascaded models in latency-sensitive and high-QPS production paths to cut GPU memory footprint, KV-cache pressure, and cost per token.",
+              "Invest in staged post-training RL data pipelines and domain-specific evaluators; training orchestration discipline now rivals raw pre-training scale as an enterprise differentiator."
+            ]
+          },
+          {
+            "rank": 4,
+            "domain": "Quantum Computing",
+            "heading": "Quantum Attacks on Elliptic Curve Cryptography Within Cryptocurrency Block Times",
+            "citationLine": "Tanuj Khattar, Adam Zalcman, Martin Ekerå, Ryan Babbush, Craig Gidney (Google Quantum AI, KTH, Swedish NCSA) · arXiv Preprint (quant-ph) · December 8, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzeY1uVaPrZUtLwiz6oz6ikulV0Va852FjK19CNfq9m6RLDEVAPwyRJMcprnhR9HUU072b4vUxJ4po5OYWTgKNfgmFeQaCynqx1f2rpv4EKgjsb6eV849_QA==",
+            "summary": "The authors split Shor's algorithm into a reusable pre-key priming stage followed by parallelized post-key recovery distributed across 13 quantum-networked or 37 classically networked fault-tolerant quantum machines. This architectural decomposition cuts theoretical secp256k1 private-key recovery time from roughly 292 seconds down to approximately 21 seconds. The result directly erodes the widely assumed security buffer afforded by brief ephemeral key exposure during transaction broadcast and settlement windows.",
+            "takeaways": [
+              "Retire any security rationale relying on short ephemeral exposure windows (such as just-in-time on-spend signatures) as a defense against future cryptographically relevant quantum computers.",
+              "Accelerate migration roadmaps for fintech, custody, and identity-signing infrastructure toward NIST-standardized post-quantum signatures, explicitly modeling network coordination overhead for distributed key-recovery threats."
+            ]
+          },
+          {
+            "rank": 5,
+            "domain": "Machine Learning",
+            "heading": "A Code-Agnostic Streaming AI Decoder for Real-Time Quantum Error Correction",
+            "citationLine": "Samira Sayedsalehi, Fabian Finger, Krysta Svore, Nader Bagherzadeh, Taylor L. Patti (UC Irvine & NVIDIA) · arXiv Preprint (quant-ph) · December 21, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEopeN1KM7YPNqfprXPQWv47z74LFZv8hLWz65jg8woYwUbsQSMQeCqV7_d8NUEcjnAzgjAyI9sry0OLf8ywzV08gvxK85hTffpSrOGaBrGOUxDMd6mRFg==",
+            "summary": "This paper introduces the Generalized Sparse Mamba Decoder (GSMD), a linear-time selective state-space architecture trained directly from detector error models. Rather than requiring bespoke ASIC decoders per quantum error-correcting code, a single GSMD framework decodes surface, superdense color, and bivariate bicycle qLDPC codes in 3.9 to 18.3 microseconds per round on one NVIDIA GB200 GPU. It reframes quantum error correction as a programmable, low-latency streaming inference problem suitable for commodity AI acceleration.",
+            "takeaways": [
+              "Eliminate one-code-one-decoder hardware lock-in when evaluating quantum control stacks by favoring programmable GPU-backed decoders capable of adapting across emerging qLDPC families.",
+              "Track tail-latency determinism of classical streaming inference loops (microseconds per syndrome round) as a first-class architectural constraint alongside qubit coherence times."
+            ]
+          },
+          {
+            "rank": 6,
+            "domain": "Quantum Computing",
+            "heading": "Real-Time Decoding of Quantum Kirigami for Fast Computation With a High-Rate Code",
+            "citationLine": "Natalie C. Brown, Elijah Durso-Sabina, David T. Stephen et al. (Quantinuum & Perimeter Institute) · arXiv Preprint (quant-ph) · December 1, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGF0vjLZUgOwZGziNcVC8bYFh4JgNHcScfHJWP5XZBTcFOY2cOfKBt0n8rRktXKik-bBnin4I40ZGKgaC3IuuyO9yKhZc2q3fV7ZsaHZZgn8J54CemBOFTd1g==",
+            "summary": "Quantinuum and Perimeter Institute coupled a 98-qubit Helios QPU via NVIDIA NVQLink to an NVIDIA Grace Hopper GPU running real-time BP+OSD decoding in CUDA-Q QEC. In live hardware execution, the hybrid loop performed a universal logical Toffoli gate on a high-rate [[30,8,3]] qLDPC code, delivering roughly 15x logical error suppression. Beyond algorithmic elegance, the result validates the interconnect fabric and software runtime needed to close hybrid classical-quantum feedback loops on high-rate encodings.",
+            "takeaways": [
+              "Standardize HPC-quantum integration architectures around sub-millisecond bidirectional QPU-GPU fabrics and unified SDKs such as NVQLink and CUDA-Q QEC instead of loose batch-job APIs.",
+              "Plan datacenter power, thermal, and proximity envelopes for tightly co-located classical GPU racks serving real-time error decoding right beside QPU control electronics."
+            ]
+          },
+          {
+            "rank": 7,
+            "domain": "Cybersecurity",
+            "heading": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence From ML-KEM and Ascon",
+            "citationLine": "Vijay Dahiphale (Binghamton University) · arXiv Preprint (cs.CR, cs.SE) · December 20, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1s0s4Rb8yEW-uajETrNojw8EuYWdxeWch7POKAWYWMZJo6JNv_AGkmMrQDNwNx9MbOB5jL11BhDi9UrI76-IvxrGdCKdb-uYSeNgBUmc9qCS3kW5MiQ==",
+            "summary": "CryptoCTBench evaluates 780 LLM-generated C implementations of FIPS 203 ML-KEM-768 and SP 800-232 Ascon-AEAD128 across 13 frontier models. Even among outputs that passed functional correctness checks, 48.8% of ML-KEM -Os builds on Cortex-M0 and up to 52.9% of x86-64 builds leaked timing side channels or introduced secret-dependent division instructions. Compiler optimization interactions repeatedly turned seemingly safe source patterns into exploitable binaries, proving that correctness benchmarks vastly overstate AI readiness for security-critical systems code.",
+            "takeaways": [
+              "Disallow unverified LLM-generated cryptographic code from entering production branches; functional unit tests provide zero assurance against compiler-induced timing side channels.",
+              "Wire automated constant-time taint analysis and binary-level cycle verification across every production target ISA and optimization flag directly into CI/CD release gates."
+            ]
+          },
+          {
+            "rank": 8,
+            "domain": "Networking",
+            "heading": "Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving",
+            "citationLine": "Junjie Chen, Yang Li, Huijun Shen et al. · arXiv Preprint (cs.DC, cs.NI) · December 10, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOAi0LGDBAWAZGYfg4NRVbr11q-Bpzm_niYp63Gp0LKziQWg7gdePV7_RrLqcoQqGRQv-lJ8Tsgz2A1C8eVrTxb-78cjp45yd88A2fkxkLQ0IWCWZ6Iw==",
+            "summary": "Elastic LLM serving creates acute RDMA fabric contention whenever live inference traffic collides with rapid model-weight transfers during scale-out events. Unison resolves this conflict by modeling online TTFT and TPOT impacts and capping in-flight RDMA bytes to enable millisecond link reclamation. Across bursty multi-tenant workloads, Unison achieves 1.58x to 1.59x higher joint SLO attainment compared to strict inference-priority scheduling, extracting substantial goodput from shared high-speed fabrics.",
+            "takeaways": [
+              "Replace static strict-priority QoS queues on AI clusters with closed-loop, SLO-aware RDMA byte-bounding before approving CapEx for dedicated weight-transfer storage fabrics.",
+              "Instrument both TTFT and TPOT degradation telemetry alongside fabric queue occupancy so autoscalers stop starving active inference tokens during cold-start weight pulls."
+            ]
+          },
+          {
+            "rank": 9,
+            "domain": "Networking",
+            "heading": "Guidance to Avoid Carrying RPKI Validation States in BGP Path Attributes",
+            "citationLine": "J. Snijders, T. Fiebig, M. A. Stucchi (IETF SIDROPS Working Group) · IETF Best Current Practice (RFC 10102 / BCP 250) · November 30, 2026",
+            "url": "https://www.rfc-editor.org/info/rfc10102/",
+            "summary": "RFC 10102 (BCP 250) codifies formal IETF operational guidance barring networks from propagating RPKI validation states inside BGP Path Attributes or communities across EBGP sessions. Encoding local validation outcomes into globally propagated attributes couples unrelated autonomous systems' routing stability to local ROA changes or RTR cache flaps, amplifying minor glitches into global BGP UPDATE storms. The specification reinforces clean trust-boundary isolation as inter-domain routing security matures.",
+            "takeaways": [
+              "Audit EBGP export route-maps across transit ASes, IXP peering edges, and enterprise borders immediately to strip internal RPKI validation-state communities before propagation.",
+              "Keep routing-origin validation states strictly local to each AS decision engine ahead of broader ROA and ASPA deployments to contain cache-flap blast radius."
+            ]
+          },
+          {
+            "rank": 10,
+            "domain": "Cybersecurity",
+            "heading": "An Absorbing Problem: Second-Order Key Recovery From Masked Keccak Absorption in Unified ML-KEM/ML-DSA Hardware",
+            "citationLine": "Peio Urrutibeaskoa, Diego Munuera, Patrik Dobias, Lukas Malina, Unai Rioja · arXiv Preprint (cs.CR) · December 16, 2026",
+            "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1CjyiPb31tnwTNmbAo9CMJ3E_aVPYVF3gIe1B2QiCJ5L7aZXwDMWJRF6zxjU1pElsivboNlfBLWMFO0vDcN_QXTyDHhkp3yKWK2UECaD2XJ0-u85N0g==",
+            "summary": "The authors uncover a univariate second-order side-channel leakage inside the shared masked Keccak absorption datapath of a unified ML-KEM/ML-DSA FPGA accelerator. Despite passing first-order leakage evaluation with zero detected leakage, the hardware yielded a full ML-KEM-768 secret key from 9 million power traces. As silicon vendors consolidate post-quantum primitives onto shared SHA-3/Keccak engines for area and power efficiency, reuse introduces subtle cross-share interactions that break lower-order masking assumptions.",
+            "takeaways": [
+              "Reject first-order masking certification alone during HSM, TPM, and custom PQC silicon procurement; require empirical second-order power-trace assurance across shared Keccak/SHA-3 datapaths.",
+              "Treat hardware area optimization (unified ML-KEM/ML-DSA datapaths) as a security-surface tradeoff that demands independent higher-order side-channel testing before long-lived root-of-trust deployment."
+            ]
+          }
+        ],
+        "closingReflection": "Architecture maturity in 2027 will not be measured by who buys the largest GPU cluster, the earliest quantum processor, or the first checkbox PQC upgrade. It will be measured by engineering rigor at the seams: keeping RPKI state local so trust does not destabilize global BGP, bounding RDMA bytes so scaling does not break live inference SLOs, auditing compiled binaries and second-order silicon traces so math survives physical reality, and designing control planes flexible enough to swap cryptographic assumptions, error-correction codes, and compact reasoning models as research accelerates. Treat every interface as a potential failure domain and build verification directly into the loop.",
+        "discussionPrompt": "Which coupling across Cryptography, AI Fabrics, Routing, or Quantum Control Planes is least represented in your team's architecture reviews today?",
+        "hashtags": [
+          "Networking",
+          "Cybersecurity",
+          "MachineLearning",
+          "QuantumComputing",
+          "PostQuantum",
+          "SystemsArchitecture",
+          "AIInfrastructure"
+        ],
+        "coverImageUrl": "/src/assets/images/article_cover_convergence_1798228132916.jpg"
+      },
+      "status": "awaiting_review",
+      "revisionCount": 0
+    }
+  ],
+  "posts": [],
+  "sources": [
+    {
+      "id": "src_cloudflare_radar",
+      "name": "Cloudflare Radar",
+      "url": "https://radar.cloudflare.com/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Internet traffic, BGP routing, outages, and protocol adoption",
+      "enabled": true
+    },
+    {
+      "id": "src_ripe_labs",
+      "name": "RIPE Labs",
+      "url": "https://labs.ripe.net/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Internet routing, RPKI, BGP security, and network measurements",
+      "enabled": true
+    },
+    {
+      "id": "src_caida",
+      "name": "CAIDA",
+      "url": "https://www.caida.org/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Internet topology, autonomous systems, and measurement research",
+      "enabled": true
+    },
+    {
+      "id": "src_acm_sigcomm",
+      "name": "ACM SIGCOMM",
+      "url": "https://www.sigcomm.org/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Peer-reviewed networking systems, terabit fabrics, and optical interconnects",
+      "enabled": true
+    },
+    {
+      "id": "src_ieee_comsoc",
+      "name": "IEEE ComSoc",
+      "url": "https://www.comsoc.org/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Communications engineering, SRv6, 6G, and optical transport standards",
+      "enabled": true
+    },
+    {
+      "id": "src_google_gti",
+      "name": "Google Threat Intelligence",
+      "url": "https://cloud.google.com/security/threat-intelligence",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Threat actor campaigns, nation-state intelligence, and cloud defense",
+      "enabled": true
+    },
+    {
+      "id": "src_cisco_talos",
+      "name": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Malware research, emerging threats, and vulnerability disclosures",
+      "enabled": true
+    },
+    {
+      "id": "src_microsoft_security",
+      "name": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Zero-trust architecture, identity attacks, and threat intelligence",
+      "enabled": true
+    },
+    {
+      "id": "src_usenix_security",
+      "name": "USENIX Security",
+      "url": "https://www.usenix.org/conferences/byname/108",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Peer-reviewed systems security, cryptography, and privacy research",
+      "enabled": true
+    },
+    {
+      "id": "src_project_zero",
+      "name": "Google Project Zero",
+      "url": "https://googleprojectzero.blogspot.com/",
+      "topic": "Hacks & Vulnerabilities",
+      "scoutGroup": "net_sec",
+      "focus": "Zero-day vulnerability research and exploit mitigation analysis",
+      "enabled": true
+    },
+    {
+      "id": "src_unit_42",
+      "name": "Palo Alto Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/",
+      "topic": "Hacks & Vulnerabilities",
+      "scoutGroup": "net_sec",
+      "focus": "Active exploits, cloud threat research, and ransomware tactics",
+      "enabled": true
+    },
+    {
+      "id": "src_cisa",
+      "name": "CISA",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+      "topic": "Hacks & Vulnerabilities",
+      "scoutGroup": "net_sec",
+      "focus": "Known Exploited Vulnerabilities (KEV) and federal advisories",
+      "enabled": true
+    },
+    {
+      "id": "src_nist",
+      "name": "NIST Cybersecurity",
+      "url": "https://csrc.nist.gov/",
+      "topic": "Hacks & Vulnerabilities",
+      "scoutGroup": "net_sec",
+      "focus": "Post-quantum cryptography (PQC) standards, NVD, and frameworks",
+      "enabled": true
+    },
+    {
+      "id": "src_krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "topic": "Data Breaches",
+      "scoutGroup": "net_sec",
+      "focus": "Investigative reporting on breaches, cybercrime, and fraud",
+      "enabled": true
+    },
+    {
+      "id": "src_the_record",
+      "name": "The Record",
+      "url": "https://therecord.media/",
+      "topic": "Data Breaches",
+      "scoutGroup": "net_sec",
+      "focus": "Global cyber incidents, ransomware disclosures, and policy",
+      "enabled": true
+    },
+    {
+      "id": "src_verizon_dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "topic": "Data Breaches",
+      "scoutGroup": "net_sec",
+      "focus": "Annual empirical Data Breach Investigations Report",
+      "enabled": true
+    },
+    {
+      "id": "src_jmlr",
+      "name": "JMLR",
+      "url": "https://www.jmlr.org/",
+      "topic": "Machine Learning",
+      "scoutGroup": "ai_quantum",
+      "focus": "Open-access peer-reviewed original machine learning research",
+      "enabled": true
+    },
+    {
+      "id": "src_neurips",
+      "name": "NeurIPS",
+      "url": "https://neurips.cc/",
+      "topic": "Machine Learning",
+      "scoutGroup": "ai_quantum",
+      "focus": "AI and machine learning proceedings and foundational breakthroughs",
+      "enabled": true
+    },
+    {
+      "id": "src_icml",
+      "name": "ICML",
+      "url": "https://icml.cc/",
+      "topic": "Machine Learning",
+      "scoutGroup": "ai_quantum",
+      "focus": "International Conference on Machine Learning peer-reviewed papers",
+      "enabled": true
+    },
+    {
+      "id": "src_openai_research",
+      "name": "OpenAI Research",
+      "url": "https://openai.com/research/",
+      "topic": "AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "Frontier AI reasoning models, alignment, and scaling research",
+      "enabled": true
+    },
+    {
+      "id": "src_deepmind_research",
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/research/",
+      "topic": "AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "AI, reasoning, multimodal models, and scientific discovery",
+      "enabled": true
+    },
+    {
+      "id": "src_anthropic_research",
+      "name": "Anthropic Research",
+      "url": "https://www.anthropic.com/research",
+      "topic": "AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "LLMs, mechanistic interpretability, and AI safety research",
+      "enabled": true
+    },
+    {
+      "id": "src_huggingface",
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "Open models, datasets, benchmarks, and LLM releases",
+      "enabled": true
+    },
+    {
+      "id": "src_eleutherai",
+      "name": "EleutherAI",
+      "url": "https://www.eleuther.ai/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "Open LLM architectures, interpretability, and evaluation research",
+      "enabled": true
+    },
+    {
+      "id": "src_arxiv",
+      "name": "arXiv",
+      "url": "https://arxiv.org/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "Original AI, ML, LLM, and quantum physics preprints",
+      "enabled": true
+    },
+    {
+      "id": "src_owasp_genai",
+      "name": "OWASP GenAI",
+      "url": "https://genai.owasp.org/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "LLM vulnerabilities, prompt injection, and AI application security",
+      "enabled": true
+    },
+    {
+      "id": "src_deepmind_security",
+      "name": "Google DeepMind Security",
+      "url": "https://deepmind.google/research/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "Adversarial AI, model red-teaming, and frontier safety research",
+      "enabled": true
+    },
+    {
+      "id": "src_nature_quantum",
+      "name": "Nature & Nature Physics",
+      "url": "https://www.nature.com/nphys/",
+      "topic": "Quantum Computing",
+      "scoutGroup": "ai_quantum",
+      "focus": "Topological qubits, fault-tolerant error correction, and quantum physics",
+      "enabled": true
+    },
+    {
+      "id": "src_qst",
+      "name": "Quantum Science and Technology",
+      "url": "https://iopscience.iop.org/journal/2058-9565",
+      "topic": "Quantum Computing",
+      "scoutGroup": "ai_quantum",
+      "focus": "Peer-reviewed qLDPC codes, quantum networking, and hardware",
+      "enabled": true
+    }
+  ]
+}

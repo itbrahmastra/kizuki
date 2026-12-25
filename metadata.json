@@ -1,0 +1,6 @@
+{
+  "name": "Kizuki",
+  "description": "Research curation and LinkedIn publishing workflow across Networking, Cybersecurity, Zero-Day Vulnerabilities, Data Breaches, Machine Learning, Frontier AI, and LLMs with live web search, preview approval gate, and scheduling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
