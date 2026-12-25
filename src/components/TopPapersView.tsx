@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import type { DomainKey, PaperItem, ScoutSource } from '../shared/types.ts';
 import { getHostname, safeHref } from '../utils/formatting.ts';
 
@@ -43,12 +43,23 @@ export function getDomainBadgeClass(domain: DomainKey | string): string {
 
 export function TopPapersView({ papers, sources, onGoToRun }: TopPapersViewProps) {
   const [filter, setFilter] = useState<'All' | DomainKey>('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [expandedRank, setExpandedRank] = useState<number | null>(1);
 
-  const filtered = useMemo(
-    () => (filter === 'All' ? papers : papers.filter((p) => p.domain === filter)),
-    [papers, filter],
-  );
+  const filtered = useMemo(() => {
+    let result = filter === 'All' ? papers : papers.filter((p) => p.domain === filter);
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.authors.toLowerCase().includes(q) ||
+          p.venue.toLowerCase().includes(q) ||
+          p.breakthrough.toLowerCase().includes(q)
+      );
+    }
+    return result;
+  }, [papers, filter, searchQuery]);
 
   if (papers.length === 0) {
     return (
@@ -98,6 +109,16 @@ export function TopPapersView({ papers, sources, onGoToRun }: TopPapersViewProps
             </button>
           ))}
         </div>
+      </div>
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+        <input
+          type="text"
+          placeholder="Search papers..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="pl-9 pr-4 py-2 w-full text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/20 focus:border-[#0A66C2]"
+        />
       </div>
 
       {/* Papers List */}

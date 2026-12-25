@@ -38,15 +38,25 @@ export function sanitizeExternalUrl(raw: string | undefined): string {
   }
 }
 
+let memoryCache: StoreData | null = null;
+let lastReadTime = 0;
+
 export function readStore(): StoreData {
   ensureDataDir();
+  const mtime = fs.existsSync(STORE_FILE) ? fs.statSync(STORE_FILE).mtimeMs : 0;
+  if (memoryCache && mtime === lastReadTime && mtime !== 0) {
+    return memoryCache;
+  }
+
   if (!fs.existsSync(STORE_FILE)) {
-    return { runs: [], posts: [], sources: [...DEFAULT_RESEARCH_SOURCES] };
+    memoryCache = { runs: [], posts: [], sources: [...DEFAULT_RESEARCH_SOURCES] };
+    lastReadTime = 0;
+    return memoryCache;
   }
   try {
     const content = fs.readFileSync(STORE_FILE, 'utf8');
     const parsed = JSON.parse(content) as Partial<StoreData>;
-    return {
+    memoryCache = {
       runs: Array.isArray(parsed.runs) ? parsed.runs : [],
       posts: Array.isArray(parsed.posts) ? parsed.posts : [],
       sources:
@@ -54,6 +64,8 @@ export function readStore(): StoreData {
           ? parsed.sources
           : [...DEFAULT_RESEARCH_SOURCES],
     };
+    lastReadTime = mtime;
+    return memoryCache;
   } catch (err) {
     console.error('Failed to read store.json:', err);
     return { ...EMPTY_STORE };
@@ -63,22 +75,35 @@ export function readStore(): StoreData {
 export function writeStore(data: StoreData): void {
   ensureDataDir();
   const tmpFile = `${STORE_FILE}.tmp`;
+  const bakFile = `${STORE_FILE}.bak`;
+  if (fs.existsSync(STORE_FILE)) {
+    fs.copyFileSync(STORE_FILE, bakFile);
+  }
   fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), 'utf8');
   fs.renameSync(tmpFile, STORE_FILE);
+  memoryCache = data;
+  lastReadTime = fs.statSync(STORE_FILE).mtimeMs;
 }
 
 export function saveWorkflowRun(run: WorkflowRun): void {
   const store = readStore();
   const idx = store.runs.findIndex((r) => r.id === run.id);
-  if (idx >= 0) {
+  if (idx !== -1) {
     store.runs[idx] = run;
   } else {
     store.runs.unshift(run);
-    if (store.runs.length > 25) {
-      store.runs = store.runs.slice(0, 25);
-    }
   }
+  if (store.runs.length > 50) store.runs = store.runs.slice(0, 50);
   writeStore(store);
+}
+
+export function updateWorkflowRun(id: string, partial: Partial<WorkflowRun>): WorkflowRun | null {
+  const store = readStore();
+  const idx = store.runs.findIndex((r) => r.id === id);
+  if (idx === -1) return null;
+  store.runs[idx] = { ...store.runs[idx], ...partial };
+  writeStore(store);
+  return store.runs[idx];
 }
 
 export function listWorkflowRuns(): WorkflowRun[] {

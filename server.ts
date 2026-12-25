@@ -38,7 +38,13 @@ import {
   runNetSecScout,
   runRejectionCoach,
   runTop10Curator,
+  testGeminiApiKey,
 } from './server/gemini.ts';
+import {
+  AVAILABLE_GEMINI_MODELS,
+  getSettings,
+  updateSettings,
+} from './server/config.ts';
 import {
   addResearchSource,
   deleteResearchSource,
@@ -52,6 +58,7 @@ import {
   sanitizeExternalUrl,
   saveScheduledPost,
   saveWorkflowRun,
+  updateWorkflowRun,
   updateResearchSource,
 } from './server/store.ts';
 
@@ -66,17 +73,18 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
+const isProd = process.env['NODE_ENV'] === 'production';
 const BASE_COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: true,
-  sameSite: 'none' as const,
+  secure: isProd,
+  sameSite: isProd ? ('none' as const) : ('lax' as const),
   path: '/',
 };
 
 const STATE_COOKIE_BASE = {
   httpOnly: true,
-  secure: true,
-  sameSite: 'none' as const,
+  secure: isProd,
+  sameSite: isProd ? ('none' as const) : ('lax' as const),
   path: '/auth/callback',
 };
 
@@ -265,6 +273,27 @@ app.post('/api/auth/linkedin/logout', (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- Settings & Configuration Routes ----------
+
+app.get('/api/settings', (_req, res) => {
+  res.json({
+    settings: getSettings(),
+    availableModels: AVAILABLE_GEMINI_MODELS,
+  });
+});
+
+app.post('/api/settings', (req, res) => {
+  const body = req.body || {};
+  const updated = updateSettings(body);
+  res.json({ settings: updated, availableModels: AVAILABLE_GEMINI_MODELS });
+});
+
+app.post('/api/settings/test-gemini', async (req, res) => {
+  const body = (req.body || {}) as { apiKey?: string; model?: string };
+  const result = await testGeminiApiKey(body.apiKey, body.model);
+  res.json(result);
+});
+
 // ---------- Research Sources Registry Routes ----------
 
 app.get('/api/sources', (_req, res) => {
@@ -307,7 +336,7 @@ app.post('/api/sources', (req, res) => {
     typeof body.focus === 'string' ? body.focus.trim().slice(0, 180) : 'Curated research source';
 
   const newSource: ResearchSource = {
-    id: `src_custom_${crypto.randomUUID().slice(0, 8)}`,
+    id: `src_custom_${crypto.randomUUID()}`,
     name,
     url: safeUrl,
     topic,
@@ -412,6 +441,26 @@ app.post('/api/workflow/run', async (req, res) => {
     sendEvent('node', { id, status, detail, updatedAt: new Date().toISOString() });
   };
 
+  let isAborted = false;
+  const heartbeat = setInterval(() => {
+    if (!res.writableEnded) {
+      res.write(': heartbeat\n\n');
+    }
+  }, 15000);
+
+  res.on('close', () => {
+    clearInterval(heartbeat);
+    if (!res.writableEnded) {
+      isAborted = true;
+    }
+  });
+
+  const checkAborted = () => {
+    if (isAborted) {
+      throw new Error('Client disconnected');
+    }
+  };
+
   try {
     const enabledSources = listResearchSources().filter((s) => s.enabled);
     const netSecCount = enabledSources.filter((s) => s.scoutGroup === 'net_sec').length;
@@ -428,6 +477,7 @@ app.post('/api/workflow/run', async (req, res) => {
       `Searching ${aiQuantumCount} ML, AI, LLM security & quantum sources...`,
     );
 
+    checkAborted();
     const [netSec, aiQuantum] = await Promise.all([
       runNetSecScout(focusPrompt, timeframe, enabledSources).then((result) => {
         emitNode(
@@ -447,6 +497,7 @@ app.post('/api/workflow/run', async (req, res) => {
       }),
     ]);
 
+    checkAborted();
     emitNode('join_scouts', 'running', 'Synchronizing parallel scout research...');
     const combinedSources = [...netSec.sources, ...aiQuantum.sources];
     const dedupedSources = Array.from(
@@ -458,6 +509,7 @@ app.post('/api/workflow/run', async (req, res) => {
     const papers = await runTop10Curator(netSec, aiQuantum, focusPrompt);
     emitNode('top10_curator', 'completed', `Selected ${papers.length} publications across target domains.`);
 
+    checkAborted();
     emitNode('linkedin_drafter', 'running', 'Drafting executive feed post & Pulse article...');
     const draft = await runLinkedInDrafter(papers, tone, authorName, coverImageUrl);
     emitNode('linkedin_drafter', 'completed', `Drafted "${draft.articleHeadline}".`);
@@ -471,7 +523,7 @@ app.post('/api/workflow/run', async (req, res) => {
     );
 
     const run: WorkflowRun = {
-      id: `run_${crypto.randomUUID().slice(0, 8)}`,
+      id: `run_${crypto.randomUUID()}`,
       createdAt: new Date().toISOString(),
       timeframe,
       focusPrompt,
@@ -485,8 +537,10 @@ app.post('/api/workflow/run', async (req, res) => {
 
     saveWorkflowRun(run);
     sendEvent('complete', { run });
+    clearInterval(heartbeat);
     res.end();
   } catch (err) {
+    clearInterval(heartbeat);
     console.error('Workflow run error:', err);
     const message = err instanceof Error ? err.message : 'Workflow execution failed.';
     sendEvent('error', { message });
@@ -584,6 +638,16 @@ app.get('/api/runs', (_req, res) => {
   res.json({ runs: listWorkflowRuns() });
 });
 
+app.patch('/api/runs/:id', (req, res) => {
+  const body = req.body as Partial<WorkflowRun>;
+  const updated = updateWorkflowRun(req.params.id, body);
+  if (!updated) {
+    res.status(404).json({ error: 'Run not found' });
+    return;
+  }
+  res.json({ run: updated });
+});
+
 // ---------- LinkedIn Publishing & Scheduling Queue ----------
 
 app.get('/api/posts', (_req, res) => {
@@ -649,7 +713,7 @@ app.post('/api/linkedin/publish', async (req, res) => {
     const apiPayload = buildLinkedInApiPayload(authorUrn, draft, topPaperUrl);
 
     const post: ScheduledPost = {
-      id: `post_${crypto.randomUUID().slice(0, 8)}`,
+      id: `post_${crypto.randomUUID()}`,
       runId: body.runId || '',
       status: 'scheduled',
       scheduleMode,

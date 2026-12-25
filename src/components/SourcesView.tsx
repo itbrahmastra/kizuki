@@ -49,10 +49,16 @@ export function SourcesView({ sources, onRefresh }: SourcesViewProps) {
     return map;
   }, [sources]);
 
-  const filteredSources = useMemo(
-    () => (selectedTopic === 'All' ? sources : sources.filter((s) => s.topic === selectedTopic)),
-    [sources, selectedTopic],
-  );
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredSources = useMemo(() => {
+    let result = selectedTopic === 'All' ? sources : sources.filter((s) => s.topic === selectedTopic);
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(s => s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q));
+    }
+    return result;
+  }, [sources, selectedTopic, searchQuery]);
 
   const totalEnabled = useMemo(() => sources.filter((s) => s.enabled).length, [sources]);
 
@@ -285,21 +291,32 @@ export function SourcesView({ sources, onRefresh }: SourcesViewProps) {
         })}
       </div>
 
-      {/* Filter Indicator */}
-      <div className="flex items-center justify-between text-xs text-slate-600">
-        <span>
-          Showing <span className="font-semibold tabular-nums text-slate-900">{filteredSources.length}</span>{' '}
-          {selectedTopic === 'All' ? 'sources across all topics' : `sources in ${selectedTopic}`}
-        </span>
-        {selectedTopic !== 'All' && (
-          <button
-            type="button"
-            onClick={() => setSelectedTopic('All')}
-            className="font-medium text-[#0A66C2] hover:underline cursor-pointer"
-          >
-            Show all topics
-          </button>
-        )}
+      {/* Filter Indicator & Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600">
+        <div className="flex items-center gap-4">
+          <span>
+            Showing <span className="font-semibold tabular-nums text-slate-900">{filteredSources.length}</span>{' '}
+            {selectedTopic === 'All' ? 'sources across all topics' : `sources in ${selectedTopic}`}
+          </span>
+          {selectedTopic !== 'All' && (
+            <button
+              onClick={() => setSelectedTopic('All')}
+              className="text-[#0A66C2] hover:underline"
+            >
+              Clear filter
+            </button>
+          )}
+        </div>
+        <div className="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input
+            type="text"
+            placeholder="Search sources..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-8 pr-3 py-1.5 w-full sm:w-64 text-sm bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/20 focus:border-[#0A66C2]"
+          />
+        </div>
       </div>
 
       {/* Sources Table */}

@@ -1,4 +1,6 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const STATE_TTL_MS = 10 * 60 * 1000;
 const MAX_PENDING_STATES = 1000;
@@ -23,19 +25,46 @@ export interface SessionEntry {
   expiresAt: number;
 }
 
+const SESSIONS_FILE = path.resolve(process.cwd(), 'data', 'oauth_sessions.json');
+
+function loadSessions(): Map<string, SessionEntry> {
+  try {
+    if (fs.existsSync(SESSIONS_FILE)) {
+      const content = fs.readFileSync(SESSIONS_FILE, 'utf8');
+      return new Map(Object.entries(JSON.parse(content)));
+    }
+  } catch (err) {
+    console.error('Failed to load OAuth sessions:', err);
+  }
+  return new Map();
+}
+
+function saveSessionsToDisk(map: Map<string, SessionEntry>) {
+  try {
+    fs.mkdirSync(path.dirname(SESSIONS_FILE), { recursive: true });
+    const obj = Object.fromEntries(map);
+    fs.writeFileSync(SESSIONS_FILE, JSON.stringify(obj, null, 2), 'utf8');
+  } catch (err) {
+    console.error('Failed to save OAuth sessions:', err);
+  }
+}
+
 const globalStore = globalThis as typeof globalThis & {
   __linkedInPendingStates?: Map<string, PendingStateEntry>;
   __linkedInSessions?: Map<string, SessionEntry>;
 };
 
 const pendingStates = (globalStore.__linkedInPendingStates ??= new Map());
-const sessions = (globalStore.__linkedInSessions ??= new Map());
+const sessions = (globalStore.__linkedInSessions ??= loadSessions());
 
 export const STATE_COOKIE_NAME = 'oauth_state_nonce';
 export const SESSION_COOKIE_NAME = 'oauth_session';
 
 export function getAppUrl(): string {
-  const raw = process.env['APP_URL'] || 'http://localhost:3000';
+  const raw = process.env['APP_URL'];
+  if (!raw || raw === 'MY_APP_URL' || !raw.startsWith('http')) {
+    return 'http://localhost:3000';
+  }
   return raw.replace(/\/+$/, '');
 }
 
@@ -45,7 +74,19 @@ export function getExpectedOrigin(): string {
 
 export function isAllowedRequestOrigin(originHeader: string | undefined): boolean {
   if (!originHeader) return false;
-  return originHeader === getExpectedOrigin();
+  const expected = getExpectedOrigin();
+  if (originHeader === expected) return true;
+  // Allow localhost/127.0.0.1 equivalents for local dev
+  if (expected.includes('://localhost:') || expected.includes('://127.0.0.1:')) {
+    const port = new URL(expected).port;
+    if (
+      originHeader === `http://localhost:${port}` ||
+      originHeader === `http://127.0.0.1:${port}`
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function getRedirectUri(callbackPath = '/auth/callback'): string {
@@ -117,6 +158,7 @@ export function saveSessionEntry(
     profile,
     expiresAt: now + ttlMs,
   });
+  saveSessionsToDisk(sessions);
 }
 
 export function getSessionEntry(sessionId: string | undefined): SessionEntry | null {
@@ -125,6 +167,7 @@ export function getSessionEntry(sessionId: string | undefined): SessionEntry | n
   if (!entry) return null;
   if (entry.expiresAt <= Date.now()) {
     sessions.delete(sessionId);
+    saveSessionsToDisk(sessions);
     return null;
   }
   return entry;
@@ -132,18 +175,27 @@ export function getSessionEntry(sessionId: string | undefined): SessionEntry | n
 
 export function getLatestActiveSession(): SessionEntry | null {
   const now = Date.now();
+  let changed = false;
   for (const [key, entry] of sessions.entries()) {
     if (entry.expiresAt <= now) {
       sessions.delete(key);
+      changed = true;
       continue;
     }
+  }
+  if (changed) saveSessionsToDisk(sessions);
+  
+  for (const entry of sessions.values()) {
     return entry;
   }
   return null;
 }
 
 export function deleteSessionEntry(sessionId: string | undefined): void {
-  if (sessionId) sessions.delete(sessionId);
+  if (sessionId && sessions.has(sessionId)) {
+    sessions.delete(sessionId);
+    saveSessionsToDisk(sessions);
+  }
 }
 
 export function renderOAuthCallbackHtml(success: boolean, errorMessage?: string): string {

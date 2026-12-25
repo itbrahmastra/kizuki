@@ -21,6 +21,65 @@ function getAiClient(): GoogleGenAI {
   });
 }
 
+export function getScoutModel(): string {
+  const m = process.env['GEMINI_SCOUT_MODEL'];
+  if (!m || m === 'gemini-2.5-pro' || m === 'models/gemini-2.5-pro') return 'gemini-3.8-flash';
+  return m;
+}
+export function getCuratorModel(): string {
+  const m = process.env['GEMINI_CURATOR_MODEL'];
+  if (!m || m === 'gemini-2.5-pro' || m === 'models/gemini-2.5-pro') return 'gemini-3.8-flash';
+  return m;
+}
+export function getDrafterModel(): string {
+  const m = process.env['GEMINI_DRAFTER_MODEL'];
+  if (!m || m === 'gemini-2.5-pro' || m === 'models/gemini-2.5-pro') return 'gemini-3.8-flash';
+  return m;
+}
+
+export async function testGeminiApiKey(
+  apiKey?: string,
+  model?: string,
+): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const key = apiKey || process.env['GEMINI_API_KEY'];
+    if (!key) {
+      return { ok: false, error: 'GEMINI_API_KEY is not configured.' };
+    }
+    const ai = new GoogleGenAI({
+      apiKey: key,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    const targetModel = model || getScoutModel();
+    const result = await ai.models.generateContent({
+      model: targetModel,
+      contents: 'Respond with OK',
+    });
+    if (result && result.text) {
+      return { ok: true };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : 'API test failed.' };
+  }
+}
+
+async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
+  let attempt = 0;
+  while (true) {
+    try {
+      return await fn();
+    } catch (err: any) {
+      attempt++;
+      if (attempt >= maxRetries || (err?.status !== 429 && err?.status !== 503)) {
+        throw err;
+      }
+      const delayMs = Math.min(1000 * 2 ** attempt + Math.random() * 1000, 10000);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 function extractCitations(steps: unknown): ScoutSource[] {
   const seen = new Set<string>();
   const sources: ScoutSource[] = [];
@@ -129,14 +188,14 @@ Find at least 8 distinct, real, verifiable publications, reports, or articles. F
 - Core Technical Innovation / Breach Root Cause
 - Strategic/Engineering Impact for technology leaders.`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-helium',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getScoutModel(),
     system_instruction:
       'You are an expert Research Scout covering Computer Networking, Cybersecurity, Hacks & Vulnerabilities, and Data Breaches. Always ground every paper/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including Cloudflare Radar, RIPE Labs, CAIDA, Google Project Zero, Unit 42, CISA, NIST, Cisco Talos, Google GTI, Krebs on Security, and The Record. Never invent papers or placeholder URLs.',
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
-  });
+  }));
 
   const sources = extractCitations(interaction.steps);
   return {
@@ -181,14 +240,14 @@ Find at least 8 distinct, real, verifiable papers or major publications. For eac
 - Core Technical Innovation
 - Strategic/Practical Implications for engineering leaders.`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-helium',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getScoutModel(),
     system_instruction:
       'You are an expert Research Scout covering Machine Learning, AI, LLMs, AI Security, and Quantum Computing. Always ground every paper/model/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including JMLR, NeurIPS, ICML, arXiv, OpenAI, Google DeepMind, Anthropic, Hugging Face, EleutherAI, and OWASP GenAI. Never invent papers or placeholder URLs.',
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
-  });
+  }));
 
   const sources = extractCitations(interaction.steps);
   return {
@@ -279,8 +338,8 @@ ${sourceList || 'Use only verified URLs present in the scout findings above.'}
 Criteria: technical novelty, venue credibility, real-world disruption, and strategic relevance for CTOs / Principal Engineers.
 Rank from 1 (highest strategic impact) to 10. Ensure every url is a real https:// link from the scout findings above.`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-4-hydrogen',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getCuratorModel(),
     system_instruction:
       'You are a Principal Research Editor curating a CTO-level frontier technology digest. Return strictly valid JSON matching the requested schema. Never fabricate URLs or paper titles.',
     input,
@@ -323,7 +382,7 @@ Rank from 1 (highest strategic impact) to 10. Ensure every url is a real https:/
         required: ['papers'],
       },
     },
-  });
+  }));
 
   const parsed = parseJsonResponse<{ papers: PaperItem[] }>(
     interaction.output_text,
@@ -381,8 +440,8 @@ Desired tone: ${tone || 'Executive CTO — incisive, technically grounded, edito
 CURATED TOP 10 PAPERS:
 ${papersJson}`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-helium',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getDrafterModel(),
     system_instruction:
       'You are a Principal CTO ghostwriter crafting publication-ready LinkedIn feed posts and Pulse articles. Preserve every verified source URL exactly. Output clean plain prose (no markdown **asterisks** in feedPost). Return strictly valid JSON.',
     input,
@@ -437,7 +496,7 @@ ${papersJson}`;
         ],
       },
     },
-  });
+  }));
 
   const parsed = parseJsonResponse<Omit<LinkedInDraft, 'coverImageUrl'>>(
     interaction.output_text,
@@ -480,8 +539,8 @@ Provide:
 1. A brief, clear summary acknowledging why publication is paused.
 2. Exactly 3-4 specific, actionable recommendations for revising the copy, paper emphasis, or tone before resubmitting for approval.`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-3.5-flash-lite',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getDrafterModel(),
     system_instruction:
       'You are an editorial review coordinator. Be crisp, constructive, and specific. Return strictly valid JSON.',
     input: prompt,
@@ -501,7 +560,7 @@ Provide:
         required: ['summary', 'recommendations'],
       },
     },
-  });
+  }));
 
   const parsed = parseJsonResponse<{ summary: string; recommendations: string[] }>(
     interaction.output_text,
@@ -538,8 +597,8 @@ ${JSON.stringify(papers, null, 2)}
 
 Return the complete revised JSON draft matching the exact schema.`;
 
-  const interaction = await ai.interactions.create({
-    model: 'gemini-helium',
+  const interaction = await withRetry(() => ai.interactions.create({
+    model: getDrafterModel(),
     system_instruction:
       'You are a senior technology editor revising a LinkedIn post and Pulse article per reviewer feedback. Keep verified URLs unchanged and avoid markdown bold asterisks inside feedPost. Return strictly valid JSON.',
     input,
@@ -594,7 +653,7 @@ Return the complete revised JSON draft matching the exact schema.`;
         ],
       },
     },
-  });
+  }));
 
   const parsed = parseJsonResponse<Omit<LinkedInDraft, 'coverImageUrl'>>(
     interaction.output_text,

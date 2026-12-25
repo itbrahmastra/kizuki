@@ -18,8 +18,9 @@ import { TopPapersView } from './components/TopPapersView.tsx';
 import { ScheduleQueueView } from './components/ScheduleQueueView.tsx';
 import { WorkflowCodeView } from './components/WorkflowCodeView.tsx';
 import { SourcesView } from './components/SourcesView.tsx';
+import { SettingsView } from './components/SettingsView.tsx';
 
-type NavTab = 'workspace' | 'papers' | 'sources' | 'queue' | 'workflow';
+type NavTab = 'workspace' | 'papers' | 'sources' | 'queue' | 'workflow' | 'settings';
 
 const INITIAL_NODES: WorkflowNodeProgress[] = [
   { id: 'net_sec_scout', label: 'Net & Sec Scout', status: 'idle' },
@@ -198,8 +199,20 @@ export default function App() {
     }
   };
 
-  const handleUpdateDraft = (updatedDraft: LinkedInDraft) => {
+  const handleUpdateDraft = async (updatedDraft: LinkedInDraft) => {
     setActiveRun((prev) => (prev ? { ...prev, draft: updatedDraft } : prev));
+    if (activeRun) {
+      try {
+        await fetch(`/api/runs/${activeRun.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ draft: updatedDraft }),
+        });
+        void refreshRuns();
+      } catch (err) {
+        console.error('Failed to auto-save draft', err);
+      }
+    }
   };
 
   const handlePublished = (post: ScheduledPost) => {
@@ -238,6 +251,7 @@ export default function App() {
       label: posts.length > 0 ? `Schedule Queue (${posts.length})` : 'Schedule Queue',
     },
     { id: 'workflow', label: 'Workflow Code' },
+    { id: 'settings', label: 'Settings' },
   ];
 
   return (
@@ -396,6 +410,10 @@ export default function App() {
         )}
 
         {activeTab === 'workflow' && <WorkflowCodeView />}
+
+        {activeTab === 'settings' && (
+          <SettingsView onSettingsSaved={() => void refreshAuth()} />
+        )}
       </main>
 
       <footer className="border-t border-slate-200 bg-white mt-12">

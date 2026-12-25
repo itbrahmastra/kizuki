@@ -478,3 +478,26 @@ export const DEFAULT_RESEARCH_SOURCES: ResearchSource[] = [
     enabled: true,
   },
 ];
+
+export interface AppSettings {
+  geminiApiKeyConfigured: boolean;
+  geminiApiKeyMasked: string;
+  scoutModel: string;
+  curatorModel: string;
+  drafterModel: string;
+  appUrl: string;
+  linkedInClientId: string;
+  linkedInClientSecretConfigured: boolean;
+  linkedInClientSecretMasked: string;
+}
+
+export interface SettingsUpdatePayload {
+  geminiApiKey?: string;
+  scoutModel?: string;
+  curatorModel?: string;
+  drafterModel?: string;
+  appUrl?: string;
+  linkedInClientId?: string;
+  linkedInClientSecret?: string;
+}
+

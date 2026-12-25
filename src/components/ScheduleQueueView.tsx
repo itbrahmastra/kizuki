@@ -43,6 +43,17 @@ export function ScheduleQueueView({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [payloadPostId, setPayloadPostId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('All');
+
+  const filteredPosts = posts.filter(post => {
+    if (statusFilter !== 'All' && post.status !== statusFilter) return false;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return (post.draft?.articleHeadline?.toLowerCase().includes(q) || post.draft?.feedPost?.toLowerCase().includes(q));
+    }
+    return true;
+  });
 
   const handlePublishNow = async (id: string) => {
     setBusyId(id);
