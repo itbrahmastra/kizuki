@@ -10,19 +10,29 @@ import {
   Key,
   Link as LinkIcon,
   Loader2,
+  Monitor,
+  Moon,
   RefreshCw,
   Save,
   Server,
   Sparkles,
+  Sun,
 } from 'lucide-react';
 import type { AppSettings, SettingsUpdatePayload } from '../shared/types.ts';
 import { copyTextReliable } from '../utils/formatting.ts';
+import { applyTheme, getInitialTheme, type ThemeMode } from '../utils/theme.ts';
 
 interface SettingsViewProps {
   onSettingsSaved?: () => void;
 }
 
 export function SettingsView({ onSettingsSaved }: SettingsViewProps) {
+  const [currentTheme, setCurrentTheme] = useState<ThemeMode>(getInitialTheme);
+
+  const handleThemeChange = (mode: ThemeMode) => {
+    setCurrentTheme(mode);
+    applyTheme(mode);
+  };
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [availableModels, setAvailableModels] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -519,6 +529,63 @@ export function SettingsView({ onSettingsSaved }: SettingsViewProps) {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Appearance & Color Theme */}
+        <section className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2.5">
+            <Sun className="w-4 h-4 text-amber-500" />
+            <h2 className="text-sm font-semibold text-slate-900">Appearance &amp; Interface Theme</h2>
+          </div>
+
+          <div className="p-6 space-y-3">
+            <label className="block text-xs font-semibold text-slate-700">
+              Color Theme Preference
+            </label>
+            <div className="grid grid-cols-3 gap-3 max-w-sm">
+              <button
+                type="button"
+                onClick={() => handleThemeChange('light')}
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                  currentTheme === 'light'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5 text-amber-500" />
+                <span>Light</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleThemeChange('dark')}
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                  currentTheme === 'dark'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5 text-slate-400" />
+                <span>Dark</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleThemeChange('system')}
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                  currentTheme === 'system'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                }`}
+              >
+                <Monitor className="w-3.5 h-3.5 text-slate-400" />
+                <span>System</span>
+              </button>
+            </div>
+            <p className="text-xs text-slate-500">
+              Kizuki adapts cleanly to dark mode across all research tables, cards, preview editors, and podcast audio players.
+            </p>
           </div>
         </section>
 

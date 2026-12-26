@@ -93,6 +93,11 @@ Ships pre-configured with 29 high-signal research sources:
 - **Schedule Queue View:** Search and filter by publication status (`Scheduled`, `Published`, `Ready for Manual Copy`, `Failed`).
 - **Research Sources View:** Search websites by name or URL, add custom blogs/portals, and toggle sources on/off.
 
+### 7. 🌓 Dark & Light Mode Toggle
+- **Instant Switching:** 1-click Sun/Moon toggle in the header navigation and full theme manager in the **Settings** tab (`Light`, `Dark`, or `System Auto`).
+- **Cohesive Dark Palette:** Deep obsidian canvas (`#0B0F17`), midnight blue surface cards (`#131B2E`), high-contrast typography, and dark-adapted inputs, tables, and audio player controls.
+- **Persistent:** Saves your preference to `localStorage` automatically.
+
 ---
 
 ## 💻 Non-Developer Easy Setup Guide

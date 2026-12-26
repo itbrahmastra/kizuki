@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import { applyTheme, getInitialTheme, type ThemeMode } from './utils/theme.ts';
 import {
   DEFAULT_AVATAR_URL,
   type AuthorProfile,
@@ -35,7 +37,17 @@ const INITIAL_NODES: WorkflowNodeProgress[] = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('workspace');
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const outputRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   const [timeframe, setTimeframe] = useState('past 12 months (2025–2026)');
   const [focusPrompt, setFocusPrompt] = useState('');
   const [tone, setTone] = useState(
@@ -296,14 +308,30 @@ export default function App() {
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => void handleRunWorkflow()}
-            disabled={isRunning}
-            className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-medium text-white bg-[#0A66C2] hover:bg-[#004182] disabled:bg-slate-300 disabled:text-slate-600 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
-          >
-            {isRunning ? 'Running…' : 'Run Research'}
-          </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              className="p-2 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer border border-transparent hover:border-slate-200"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-600" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleRunWorkflow()}
+              disabled={isRunning}
+              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-medium text-white bg-[#0A66C2] hover:bg-[#004182] disabled:bg-slate-300 disabled:text-slate-600 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
+            >
+              {isRunning ? 'Running…' : 'Run Research'}
+            </button>
+          </div>
         </div>
       </header>
 
