@@ -33,7 +33,7 @@ describe('formatting utils', () => {
       expect(post).toContain('Alice and Bob');
       expect(post).toContain('ACM SIGCOMM 2026');
       expect(post).not.toContain('itbrahmastra');
-      expect(post).not.toContain('itbrahmastra');
+      expect(post).not.toContain('— ');
       expect(post).toContain('https://example.com/paper');
       expect(post).toContain('Key Technical Findings');
       expect(post).toContain('Strategic Takeaway for Engineering Leaders');
