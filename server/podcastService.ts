@@ -43,6 +43,47 @@ export const EDGE_VOICES = {
   ],
 };
 
+export const TOPIC_DEFINITIONS = [
+  {
+    id: 'Machine Learning & LLMs',
+    label: 'Machine Learning & LLMs',
+    match: (d: string) => d.includes('machine') || d.includes('ai') || d.includes('llm'),
+  },
+  {
+    id: 'Cybersecurity & Hacks',
+    label: 'Cybersecurity & Hacks',
+    match: (d: string) => d.includes('cyber') || d.includes('hack') || d.includes('vuln'),
+  },
+  {
+    id: 'Networking & Infrastructure',
+    label: 'Networking & Distributed Systems',
+    match: (d: string) => d.includes('net'),
+  },
+  {
+    id: 'Quantum Computing',
+    label: 'Quantum Computing & PQC',
+    match: (d: string) => d.includes('quant'),
+  },
+  {
+    id: 'Data Breaches',
+    label: 'Data Breaches & Incident Forensics',
+    match: (d: string) => d.includes('breach'),
+  },
+];
+
+export function getTopicsForPapers(papers: PaperItem[]): Array<{ id: string; label: string; count: number }> {
+  const result: Array<{ id: string; label: string; count: number }> = [];
+  result.push({ id: 'All Topics', label: 'All Topics (Roundup)', count: papers.length });
+
+  for (const def of TOPIC_DEFINITIONS) {
+    const matching = papers.filter((p) => def.match(p.domain.toLowerCase()));
+    if (matching.length > 0) {
+      result.push({ id: def.id, label: def.label, count: matching.length });
+    }
+  }
+  return result;
+}
+
 function ensurePodcastDirs(): void {
   if (!fs.existsSync(PODCASTS_DIR)) {
     fs.mkdirSync(PODCASTS_DIR, { recursive: true });
@@ -279,4 +320,43 @@ export async function generatePodcastEpisode(options: {
 
   saveEpisode(episode);
   return episode;
+}
+
+export async function generateAllTopicPodcasts(options: {
+  runId: string;
+  draft: LinkedInDraft;
+  papers: PaperItem[];
+  engine?: PodcastEngine;
+  alexVoice?: string;
+  samVoice?: string;
+}): Promise<PodcastEpisode[]> {
+  const topics = getTopicsForPapers(options.papers);
+  const created: PodcastEpisode[] = [];
+
+  // Generate deep-dive episodes for each specific topic first
+  const deepDiveTopics = topics.filter((t) => t.id !== 'All Topics');
+  for (const t of deepDiveTopics) {
+    try {
+      const ep = await generatePodcastEpisode({
+        ...options,
+        topic: t.id,
+      });
+      created.push(ep);
+    } catch (err) {
+      console.error(`Failed to generate episode for topic "${t.id}":`, err);
+    }
+  }
+
+  // Then generate the executive all-topics roundup
+  try {
+    const roundupEp = await generatePodcastEpisode({
+      ...options,
+      topic: 'All Topics',
+    });
+    created.unshift(roundupEp);
+  } catch (err) {
+    console.error('Failed to generate roundup episode:', err);
+  }
+
+  return created;
 }

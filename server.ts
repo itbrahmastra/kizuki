@@ -47,9 +47,11 @@ import {
 } from './server/config.ts';
 import {
   EDGE_VOICES,
+  generateAllTopicPodcasts,
   generatePodcastEpisode,
   getEpisodeAudioPath,
   getEpisodeById,
+  getTopicsForPapers,
   listEpisodesForRun,
   KOKORO_VOICES,
 } from './server/podcastService.ts';
@@ -365,6 +367,48 @@ app.post('/api/podcast/generate', async (req, res) => {
     console.error('Failed to generate podcast episode:', err);
     res.status(500).json({
       error: err instanceof Error ? err.message : 'Podcast audio generation failed.',
+    });
+  }
+});
+
+app.get('/api/podcast/topics/run/:runId', (req, res) => {
+  const run = getWorkflowRun(req.params.runId);
+  if (!run) {
+    res.status(404).json({ error: 'Run not found' });
+    return;
+  }
+  res.json({ topics: getTopicsForPapers(run.papers) });
+});
+
+app.post('/api/podcast/generate-all', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const runId = body.runId;
+    if (!runId || typeof runId !== 'string') {
+      res.status(400).json({ error: 'runId is required to generate podcast series.' });
+      return;
+    }
+
+    const run = getWorkflowRun(runId);
+    if (!run) {
+      res.status(404).json({ error: 'Workflow run not found.' });
+      return;
+    }
+
+    const episodes = await generateAllTopicPodcasts({
+      runId: run.id,
+      draft: run.draft,
+      papers: run.papers,
+      engine: body.engine === 'edge-tts' ? 'edge-tts' : 'kokoro',
+      alexVoice: body.alexVoice,
+      samVoice: body.samVoice,
+    });
+
+    res.json({ episodes });
+  } catch (err) {
+    console.error('Failed to generate podcast series:', err);
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Podcast series generation failed.',
     });
   }
 });

@@ -98,6 +98,7 @@ export function PodcastView({ activeRun, onGoToRun }: PodcastViewProps) {
   } | null>(null);
 
   const [generating, setGenerating] = useState(false);
+  const [generatingAll, setGeneratingAll] = useState(false);
   const [generationStep, setGenerationStep] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [episode, setEpisode] = useState<PodcastEpisode | null>(null);
@@ -178,6 +179,50 @@ export function PodcastView({ activeRun, onGoToRun }: PodcastViewProps) {
     }
     return counts;
   }, [activeRun]);
+
+  const handleGenerateAll = async () => {
+    if (!activeRun) return;
+    setGeneratingAll(true);
+    setError(null);
+    setGenerationStep('Synthesizing podcast deep-dives for each domain (this may take a few minutes)...');
+
+    try {
+      const resp = await fetch('/api/podcast/generate-all', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          runId: activeRun.id,
+          engine,
+          alexVoice,
+          samVoice,
+        }),
+      });
+
+      const text = await resp.text();
+      let data: { episodes?: PodcastEpisode[]; error?: string } = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        // fallback
+      }
+
+      if (!resp.ok || !data.episodes) {
+        throw new Error(data.error || 'Failed to generate podcast series.');
+      }
+
+      setAllEpisodes(data.episodes);
+      if (data.episodes.length > 0) {
+        setEpisode(data.episodes[0]);
+        setSelectedTopic(data.episodes[0].topic || 'All Topics');
+        setDuration(data.episodes[0].durationSeconds);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Podcast series generation failed.');
+    } finally {
+      setGeneratingAll(false);
+      setGenerationStep(null);
+    }
+  };
 
   const handleGenerate = async () => {
     if (!activeRun) return;
@@ -324,25 +369,45 @@ export function PodcastView({ activeRun, onGoToRun }: PodcastViewProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            disabled={generating}
-            onClick={() => void handleGenerate()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer disabled:opacity-50 shadow-xs shrink-0"
-          >
-            {generating ? (
-              <Loader2 className="w-4 h-4 animate-spin text-white" />
-            ) : (
-              <Sparkles className="w-4 h-4 text-amber-400" />
-            )}
-            <span>
-              {generating
-                ? 'Synthesizing Audio Episode...'
-                : episode
-                  ? `Regenerate "${selectedTopic}" Episode`
-                  : `Generate "${selectedTopic}" Debate`}
-            </span>
-          </button>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <button
+              type="button"
+              disabled={generating || generatingAll}
+              onClick={() => void handleGenerateAll()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] rounded-lg transition-colors cursor-pointer disabled:opacity-50 shadow-xs shrink-0"
+            >
+              {generatingAll ? (
+                <Loader2 className="w-4 h-4 animate-spin text-white" />
+              ) : (
+                <Layers className="w-4 h-4 text-white" />
+              )}
+              <span>
+                {generatingAll
+                  ? 'Synthesizing All Topics...'
+                  : 'Batch Generate Podcast for Each Topic'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={generating || generatingAll}
+              onClick={() => void handleGenerate()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer disabled:opacity-50 shadow-xs shrink-0"
+            >
+              {generating ? (
+                <Loader2 className="w-4 h-4 animate-spin text-white" />
+              ) : (
+                <Sparkles className="w-4 h-4 text-amber-400" />
+              )}
+              <span>
+                {generating
+                  ? 'Synthesizing Episode...'
+                  : episode
+                    ? `Regenerate "${selectedTopic}"`
+                    : `Generate "${selectedTopic}"`}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Topic Selector Bar */}

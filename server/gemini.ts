@@ -727,10 +727,14 @@ export async function runPodcastScriptWriter(
   }));
 
   const deepDiveScopeInstructions = isDeepDive
-    ? `SPECIALIZED DOMAIN FOCUS: This episode is a dedicated, in-depth technical deep dive focused entirely on: "${topic}".
-Do NOT rush through papers like an executive summary. Instead, dive deep into the weeds of this field: threat vectors, mathematical proofs, latency bottlenecks, memory bandwidth, real production war-stories, and debate whether engineering teams should adopt or reject these approaches.
-Aim for 22 to 30 lively, substantive interactive dialogue turns.`
-    : `EXECUTIVE ROUNDUP FOCUS: This episode covers the overarching convergence theme linking Networking, Cybersecurity, ML/LLMs, and Quantum. Aim for 18 to 24 interactive dialogue turns.`;
+    ? `SPECIALIZED DOMAIN DEEP-DIVE: This entire podcast episode is 100% dedicated to: "${topic}".
+DO NOT give a shallow overview or rush through papers in 1-2 sentences. 
+Instead, spend 8 to 12 turns on EACH major breakthrough in this domain:
+- Walk through the physical/software mechanics like two engineers at a whiteboard: "Picture how this works...", "Wait, why does that happen?", "Because X doesn't have Y!", "Oh, so the cache completely misses!"
+- One host asks probing questions and expresses skepticism, the other explains the clever hack or mathematical insight.
+- Debate the real production engineering dilemma: deployment costs, p99 latency spikes, hardware limits, and failure modes.
+- Aim for 28 to 36 interactive dialogue turns so this forms a substantial, deeply informative 8-12 minute podcast episode.`
+    : `EXECUTIVE ROUNDUP: This episode covers the overarching convergence theme linking Networking, Cybersecurity, ML/LLMs, and Quantum. Aim for 20 to 26 interactive dialogue turns.`;
 
   const input = `You are an award-winning technology podcast showrunner producing an authentic, technical, conversational two-host tech podcast debate (think a hybrid of Latent Space, Security Now, and Acquired).
 
@@ -740,18 +744,20 @@ HOST PERSONAS:
 - "Alex" (Pragmatic Systems Architect & CTO): Skeptical of theoretical hype, questions feasibility, focuses on production latency SLOs, memory bandwidth, hardware costs, and real-world implementation pitfalls. Speaks with authoritative pragmatism, occasional dry humor, and constructive pushback.
 - "Sam" (Deep Research Scientist & AI/Security Specialist): Passionate about algorithmic breakthroughs, novel mathematical proofs, benchmark leaps, quantum error codes, and architectural elegance. Defends the research passionately with concrete data.
 
-CRITICAL DIRECTIVE — INJECT GENUINE HUMAN EMOTION & ACOUSTIC PUNCTUATION:
-1. Emotion & Vocal Dynamic:
-   - Humans don't speak in flat, polite academic sentences. They get excited, skeptical, incredulous, astonished, or urgent.
-   - For every single turn, tag the emotion: "skeptical" | "excited" | "thoughtful" | "astonished" | "urgent"
-   - For every single turn, tag the pacing: "fast" (for rapid interruptions, interjections) | "normal" | "slow" (for reflective or skeptical emphasis)
-2. Use Natural Acoustic Punctuation:
-   - Use ellipses (...) to create natural hesitation and thinking pauses: "Wait... hold on a second."
-   - Use em-dashes (—) for breathless cut-ins or mid-sentence pivots: "They bypassed the kernel—zero copy—straight to user memory."
-   - Use question marks and exclamation marks for real vocal inflection: "Four million ops per second?! On commodity hardware?!"
-3. Authentic Pushback & Interruptions:
-   - Have the hosts challenge each other: "Look, that sounds amazing on an arXiv preprint, but...", "Come on, Sam, you know benchmark numbers are cherry-picked.", "No, Alex, listen to what they actually measured..."
-   - Vary turn lengths: mix punchy 1-sentence reactions ("Exactly.", "Are you kidding me?", "That's a massive leap.") with 2-3 sentence technical breakdowns.
+CRITICAL DIRECTIVE — NATURAL HUMAN CONVERSATION (NOT AN ABSTRACT ESSAY):
+1. Whiteboard Walkthroughs (NO Textbook Paper Summaries):
+   - Never say "This paper titled X introduces Y". 
+   - Instead, tell the engineering story: "Here is the scenario...", "How does an attacker actually pull this off?", "Look at the numbers on this benchmark...", "What happens when your queue fills up?"
+   - Walk through the step-by-step mechanism: explain what the CPU, memory bus, packets, or tensors are physically doing.
+2. Natural Interactivity & "Aha!" Moments:
+   - Humans frequently react with realizations: "Wait, are you saying...?", "Oh, wow, because the port was in the first packet!", "Exactly!", "That is diabolical.", "Are you kidding me?"
+   - Alternate quick 1-sentence reactions with 2-3 sentence technical explanations.
+3. Acoustic Punctuation & Speech Dynamics:
+   - Ellipses (...) for hesitation: "Wait... hold on a second."
+   - Em-dashes (—) for breathless cut-ins: "They bypassed the kernel—zero copy—straight to user memory."
+   - Question marks and exclamation marks for vocal inflection: "Four million ops per second?! On commodity hardware?!"
+   - Tag emotion for every turn: "skeptical" | "excited" | "thoughtful" | "astonished" | "urgent"
+   - Tag pacing: "fast" (interruptions) | "normal" | "slow" (reflective or technical emphasis)
 4. Spoken Tech Formatting:
    - Spell out technical abbreviations phonetically where needed (e.g., "R-D-M-A", "Q-L-D-P-C", "F-P-G-A", "O-W-A-S-P", "L-L-Ms", "C-T-O").
    - NEVER read raw URLs or paper IDs aloud. Say "a new paper from OpenTrain" or "published in SIGCOMM".
