@@ -270,6 +270,26 @@ export function WorkflowRunPanel({
           </div>
         </div>
       )}
+
+      {activeRunId && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 -mx-6 -mb-6 px-6 py-3.5 rounded-b-xl border-t border-emerald-200/70">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-xs font-semibold text-emerald-950">
+              Research Curation Complete · 11 Publication Posts Ready to Copy
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              document.getElementById('output-section')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors cursor-pointer self-start sm:self-auto shadow-2xs"
+          >
+            <span>View &amp; Copy Posts ↓</span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

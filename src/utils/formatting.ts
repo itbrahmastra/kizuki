@@ -142,6 +142,30 @@ export function formatFeedPostText(
   return body;
 }
 
+export function formatPaperSpotlightPost(
+  paper: PaperItem,
+  authorName = 'itbrahmastra',
+): string {
+  const domainTag = paper.domain.replace(/[^A-Za-z0-9]/g, '');
+  const hook = toUnicodeBold(`Breakthrough in ${paper.domain}: ${paper.title}`);
+
+  return `${hook}
+
+Recent research published in ${paper.venue} by ${paper.authors} introduces a significant advancement:
+
+Key Innovation:
+${paper.breakthrough}
+
+Strategic & Systems Takeaway:
+${paper.strategicTakeaway}
+
+Full Paper & Citation:
+${paper.url}
+
+— ${authorName}
+#TechResearch #${domainTag} #ComputerScience #${paper.domain === 'Networking' ? 'Networking' : 'TechLeaders'}`;
+}
+
 export function formatFirstCommentSources(
   draft: LinkedInDraft,
   papers?: PaperItem[],

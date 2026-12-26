@@ -4,23 +4,28 @@ import {
   Copy,
   ExternalLink,
   Globe,
+  ListChecks,
   MessageSquare,
   Monitor,
   Pencil,
   Repeat2,
   Send,
   Smartphone,
+  Sparkles,
   ThumbsUp,
 } from 'lucide-react';
 import {
   COVER_OPTIONS,
   type AuthorProfile,
   type LinkedInDraft,
+  type PaperItem,
 } from '../shared/types.ts';
 import {
   copyRichArticleToClipboard,
   copyTextReliable,
   formatFeedPostText,
+  formatFirstCommentSources,
+  formatPaperSpotlightPost,
   getHostname,
   safeHref,
 } from '../utils/formatting.ts';
@@ -28,6 +33,7 @@ import { getDomainBadgeClass } from './TopPapersView.tsx';
 
 interface LinkedInPreviewProps {
   draft: LinkedInDraft;
+  papers?: PaperItem[];
   authorProfile: AuthorProfile;
   topPaperUrl: string;
   onUpdateDraft: (updated: LinkedInDraft) => void;
@@ -35,16 +41,19 @@ interface LinkedInPreviewProps {
 
 export function LinkedInPreview({
   draft,
+  papers = [],
   authorProfile,
   topPaperUrl,
   onUpdateDraft,
 }: LinkedInPreviewProps) {
-  const [surface, setSurface] = useState<'feed' | 'article'>('feed');
+  const [surface, setSurface] = useState<'feed' | 'article' | 'posts_list'>('feed');
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [editing, setEditing] = useState(false);
   const [feedExpanded, setFeedExpanded] = useState(false);
   const [copiedPost, setCopiedPost] = useState(false);
   const [copiedArticle, setCopiedArticle] = useState(false);
+  const [copiedSpotlightRank, setCopiedSpotlightRank] = useState<number | null>(null);
+  const [copiedFirstComment, setCopiedFirstComment] = useState(false);
   const [imageError, setImageError] = useState<Record<string, boolean>>({});
 
   const foldThreshold = viewport === 'mobile' ? 140 : 220;
@@ -71,6 +80,24 @@ export function LinkedInPreview({
     if (result !== 'failed') {
       setCopiedArticle(true);
       window.setTimeout(() => setCopiedArticle(false), 1800);
+    }
+  };
+
+  const handleCopySpotlight = async (paper: PaperItem) => {
+    const text = formatPaperSpotlightPost(paper, authorProfile.name);
+    const ok = await copyTextReliable(text);
+    if (ok) {
+      setCopiedSpotlightRank(paper.rank);
+      window.setTimeout(() => setCopiedSpotlightRank(null), 1800);
+    }
+  };
+
+  const handleCopyFirstCommentSources = async () => {
+    const text = formatFirstCommentSources(draft, papers);
+    const ok = await copyTextReliable(text);
+    if (ok) {
+      setCopiedFirstComment(true);
+      window.setTimeout(() => setCopiedFirstComment(false), 1800);
     }
   };
 
@@ -126,36 +153,50 @@ export function LinkedInPreview({
             >
               Full Article
             </button>
+            <button
+              type="button"
+              onClick={() => setSurface('posts_list')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                surface === 'posts_list'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ListChecks className="w-3.5 h-3.5 text-[#0A66C2]" />
+              <span>All Posts List ({papers.length > 0 ? papers.length + 1 : 1})</span>
+            </button>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
-            <button
-              type="button"
-              onClick={() => setViewport('desktop')}
-              aria-label="Desktop preview"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                viewport === 'desktop'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              Desktop
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewport('mobile')}
-              aria-label="Mobile preview"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                viewport === 'mobile'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              Mobile
-            </button>
-          </div>
+          {surface !== 'posts_list' && (
+            <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+              <button
+                type="button"
+                onClick={() => setViewport('desktop')}
+                aria-label="Desktop preview"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  viewport === 'desktop'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Monitor className="w-3.5 h-3.5" />
+                Desktop
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewport('mobile')}
+                aria-label="Mobile preview"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  viewport === 'mobile'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                Mobile
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -291,14 +332,150 @@ export function LinkedInPreview({
         </div>
       )}
 
-      {/* Preview Stage (LinkedIn Neutral Backdrop) */}
-      <div className="bg-[#F3F2EF] border border-slate-200 rounded-xl p-4 sm:p-8 flex justify-center">
+      {/* Preview Stage */}
+      <div
+        className={`rounded-xl flex justify-center transition-all ${
+          surface === 'posts_list'
+            ? 'bg-transparent border-0 p-0'
+            : 'bg-[#F3F2EF] border border-slate-200 p-4 sm:p-8'
+        }`}
+      >
         <div
           className={`w-full transition-all duration-200 ${
-            viewport === 'mobile' ? 'max-w-[390px]' : surface === 'feed' ? 'max-w-[580px]' : 'max-w-[740px]'
+            surface === 'posts_list'
+              ? 'max-w-none'
+              : viewport === 'mobile'
+                ? 'max-w-[390px]'
+                : surface === 'feed'
+                  ? 'max-w-[580px]'
+                  : 'max-w-[740px]'
           }`}
         >
-          {surface === 'feed' ? (
+          {surface === 'posts_list' ? (
+            /* ---------- All Generated Posts Stream ---------- */
+            <div className="space-y-6 w-full">
+              <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5 shadow-xs">
+                <div className="flex items-center gap-2 text-[#0A66C2]">
+                  <Sparkles className="w-4 h-4" />
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    Generated Publications ({(papers.length || 0) + 1} Posts Ready to Copy)
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Click &ldquo;Copy Post&rdquo; on any post below to copy formatted text with citations and hashtags. Paste directly into LinkedIn, X/Twitter, or internal technical newsletters.
+                </p>
+              </div>
+
+              {/* Master Executive Roundup Post */}
+              <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 text-xs font-semibold bg-[#0A66C2]/10 text-[#0A66C2] rounded-full">
+                        Post 1 · Master Roundup Post
+                      </span>
+                      <span className="text-xs text-slate-400">·</span>
+                      <span className="text-xs text-slate-500 font-mono">
+                        {draft.feedPost.length} / 3,000 chars
+                      </span>
+                    </div>
+                    <h4 className="font-serif text-base font-semibold text-slate-900">
+                      {draft.articleHeadline}
+                    </h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyPost()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
+                  >
+                    {copiedPost ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    <span>{copiedPost ? 'Copied Feed Post!' : 'Copy Feed Post'}</span>
+                  </button>
+                </div>
+
+                <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
+                  {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
+                </div>
+              </div>
+
+              {/* Individual Paper Spotlight Posts */}
+              {papers.map((paper) => {
+                const spotlightText = formatPaperSpotlightPost(paper, authorProfile.name);
+                const isCopied = copiedSpotlightRank === paper.rank;
+                const safe = safeHref(paper.url);
+
+                return (
+                  <div key={paper.rank} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-mono text-xs font-bold text-slate-500">
+                            Post {paper.rank + 1}
+                          </span>
+                          <span className={`px-2 py-0.5 text-[11px] font-medium border rounded-full ${getDomainBadgeClass(paper.domain)}`}>
+                            {paper.domain}
+                          </span>
+                          <span className="text-xs text-slate-400">·</span>
+                          <span className="text-xs text-slate-500 truncate max-w-sm">{paper.venue}</span>
+                        </div>
+                        <h4 className="font-serif text-base font-semibold text-slate-900 leading-snug">
+                          {paper.title}
+                        </h4>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        {safe && (
+                          <a
+                            href={safe}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md transition-colors"
+                          >
+                            <span>Paper</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => void handleCopySpotlight(paper)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                        >
+                          {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#0A66C2]" />}
+                          <span>{isCopied ? 'Copied Post!' : 'Copy This Post'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
+                      {spotlightText}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* First Comment Source Links */}
+              <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h4 className="text-sm font-semibold text-slate-900">
+                      LinkedIn 1st Comment Source Pack
+                    </h4>
+                    <p className="text-xs text-slate-500">
+                      Formatted list of all 10 verified citations to paste as your first comment on LinkedIn to avoid reach penalties.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyFirstCommentSources()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    {copiedFirstComment ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#0A66C2]" />}
+                    <span>{copiedFirstComment ? 'Copied Links!' : 'Copy 1st Comment'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : surface === 'feed' ? (
             /* ---------- LinkedIn Feed Card Simulation ---------- */
             <article className="bg-white rounded-lg border border-[#E0DFDC] overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
               {/* Author Header */}

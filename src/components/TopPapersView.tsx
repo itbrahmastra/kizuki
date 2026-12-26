@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, Search, Copy, Check } from 'lucide-react';
 import type { DomainKey, PaperItem, ScoutSource } from '../shared/types.ts';
-import { getHostname, safeHref } from '../utils/formatting.ts';
+import { copyTextReliable, formatPaperSpotlightPost, getHostname, safeHref } from '../utils/formatting.ts';
 
 interface TopPapersViewProps {
   papers: PaperItem[];
@@ -45,6 +45,16 @@ export function TopPapersView({ papers, sources, onGoToRun }: TopPapersViewProps
   const [filter, setFilter] = useState<'All' | DomainKey>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedRank, setExpandedRank] = useState<number | null>(1);
+  const [copiedRank, setCopiedRank] = useState<number | null>(null);
+
+  const handleCopyPost = async (paper: PaperItem) => {
+    const text = formatPaperSpotlightPost(paper, 'itbrahmastra');
+    const ok = await copyTextReliable(text);
+    if (ok) {
+      setCopiedRank(paper.rank);
+      window.setTimeout(() => setCopiedRank(null), 2000);
+    }
+  };
 
   const filtered = useMemo(() => {
     let result = filter === 'All' ? papers : papers.filter((p) => p.domain === filter);
@@ -149,6 +159,19 @@ export function TopPapersView({ papers, sources, onGoToRun }: TopPapersViewProps
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyPost(paper)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors whitespace-nowrap cursor-pointer shadow-2xs"
+                  >
+                    {copiedRank === paper.rank ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-[#0A66C2] shrink-0" />
+                    )}
+                    <span>{copiedRank === paper.rank ? 'Copied Post' : 'Copy Post'}</span>
+                  </button>
+
                   {href && (
                     <a
                       href={href}

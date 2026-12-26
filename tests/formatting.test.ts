@@ -4,6 +4,7 @@ import {
   getOptimalScheduleSlot,
   isTrustedOAuthOrigin,
   safeHref,
+  formatPaperSpotlightPost,
 } from '../src/utils/formatting.js';
 
 describe('formatting utils', () => {
@@ -13,6 +14,29 @@ describe('formatting utils', () => {
       // Just verifying it doesn't crash and returns a string
       expect(typeof result).toBe('string');
       expect(result).not.toBe('Hello 123');
+    });
+  });
+
+  describe('formatPaperSpotlightPost', () => {
+    it('formats a standalone spotlight post for a paper', () => {
+      const post = formatPaperSpotlightPost(
+        {
+          rank: 1,
+          domain: 'Networking',
+          title: 'Fast RDMA Fabric Routing',
+          authors: 'Alice and Bob',
+          venue: 'ACM SIGCOMM 2026',
+          publishedDate: 'Dec 2026',
+          url: 'https://example.com/paper',
+          breakthrough: 'Novel congestion control protocol.',
+          strategicTakeaway: 'Reduces tail latency by 40%.',
+        },
+        'itbrahmastra',
+      );
+      expect(post).toContain('Alice and Bob');
+      expect(post).toContain('itbrahmastra');
+      expect(post).not.toContain('itbrahmastra');
+      expect(post).toContain('https://example.com/paper');
     });
   });
 

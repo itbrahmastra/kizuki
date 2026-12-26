@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DEFAULT_AVATAR_URL,
   type AuthorProfile,
@@ -34,6 +34,7 @@ const INITIAL_NODES: WorkflowNodeProgress[] = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('workspace');
+  const outputRef = useRef<HTMLDivElement>(null);
   const [timeframe, setTimeframe] = useState('past 12 months (2025–2026)');
   const [focusPrompt, setFocusPrompt] = useState('');
   const [tone, setTone] = useState(
@@ -187,6 +188,9 @@ export default function App() {
           } else if (eventName === 'complete' && payload.run) {
             setActiveRun(payload.run);
             setSavedRuns((prev) => [payload.run!, ...prev.filter((r) => r.id !== payload.run!.id)]);
+            window.setTimeout(() => {
+              outputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
           } else if (eventName === 'error') {
             throw new Error(payload.message || 'Workflow execution failed.');
           }
@@ -321,10 +325,15 @@ export default function App() {
             />
 
             {activeRun ? (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div
+                ref={outputRef}
+                id="output-section"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-20"
+              >
                 <div className="lg:col-span-8 min-w-0">
                   <LinkedInPreview
                     draft={activeRun.draft}
+                    papers={activeRun.papers}
                     authorProfile={authorProfile}
                     topPaperUrl={activeRun.papers[0]?.url || ''}
                     onUpdateDraft={handleUpdateDraft}
