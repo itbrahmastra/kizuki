@@ -178,6 +178,48 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser!
 
 ---
 
+## 🐳 Running with Docker / Hosting as a Container Pod
+
+You can host Kizuki as a self-contained Docker container or pod on your local machine, home lab, or cloud VM (e.g. Ubuntu). The container includes Node 22, FFmpeg, and native dependencies for Kokoro TTS.
+
+### 1. 1-Click Launch with Docker Compose (Recommended)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/itbrahmastra/kizuki.git
+cd kizuki
+
+# 2. Build and launch the container in the background
+docker compose up -d --build
+```
+
+Kizuki will start on **`http://localhost:3000`** (or `http://<YOUR_SERVER_IP>:3000`).
+
+### 2. Opening the Firewall (UFW) on Linux Servers
+If you host Kizuki on a Linux server protected with UFW:
+```bash
+sudo ufw allow 3000/tcp
+sudo ufw reload
+```
+
+### 3. Standalone Docker Run
+```bash
+# Build the image
+docker build -t kizuki:latest .
+
+# Run with persistent volume for data and podcast audio
+docker run -d \
+  --name kizuki \
+  --restart unless-stopped \
+  -p 3000:3000 \
+  -v kizuki_data:/app/data \
+  kizuki:latest
+```
+
+The container automatically persists your settings, saved runs, and generated podcast MP3s in the `kizuki_data` volume across restarts.
+
+---
+
 ## 🎧 How to Use
 
 ### 1. Scouting Research & Generating Posts

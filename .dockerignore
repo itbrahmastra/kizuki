@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.env*
+!.env.example
+data/podcasts/*.mp3
+data/podcasts/*.wav
+data/podcasts/tmp_*
+data/*.bak
+data/*.tmp
+*.log
+.DS_Store
+coverage

@@ -1,0 +1,23 @@
+services:
+  kizuki:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kizuki
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - APP_URL=${APP_URL:-http://localhost:3000}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_SCOUT_MODEL=${GEMINI_SCOUT_MODEL:-gemini-3.8-flash}
+      - GEMINI_CURATOR_MODEL=${GEMINI_CURATOR_MODEL:-gemini-3.8-flash}
+      - GEMINI_DRAFTER_MODEL=${GEMINI_DRAFTER_MODEL:-gemini-3.8-flash}
+    volumes:
+      - kizuki_data:/app/data
+
+volumes:
+  kizuki_data:
+    driver: local
