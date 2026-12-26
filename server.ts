@@ -46,6 +46,14 @@ import {
   updateSettings,
 } from './server/config.ts';
 import {
+  EDGE_VOICES,
+  generatePodcastEpisode,
+  getEpisodeAudioPath,
+  getEpisodeById,
+  listEpisodesForRun,
+  KOKORO_VOICES,
+} from './server/podcastService.ts';
+import {
   addResearchSource,
   deleteResearchSource,
   deleteScheduledPost,
@@ -292,6 +300,73 @@ app.post('/api/settings/test-gemini', async (req, res) => {
   const body = (req.body || {}) as { apiKey?: string; model?: string };
   const result = await testGeminiApiKey(body.apiKey, body.model);
   res.json(result);
+});
+
+// ---------- Podcast Audio Studio Routes ----------
+
+app.get('/api/podcast/voices', (_req, res) => {
+  res.json({
+    kokoro: KOKORO_VOICES,
+    edge: EDGE_VOICES,
+  });
+});
+
+app.get('/api/podcast/episode/:id', (req, res) => {
+  const episode = getEpisodeById(req.params.id);
+  if (!episode) {
+    res.status(404).json({ error: 'Podcast episode not found' });
+    return;
+  }
+  res.json({ episode });
+});
+
+app.get('/api/podcast/episodes/run/:runId', (req, res) => {
+  const episodes = listEpisodesForRun(req.params.runId);
+  res.json({ episodes });
+});
+
+app.get('/api/podcast/:id/audio', (req, res) => {
+  const audioPath = getEpisodeAudioPath(req.params.id);
+  if (!audioPath) {
+    res.status(404).json({ error: 'Audio file not found' });
+    return;
+  }
+  res.setHeader('Content-Type', 'audio/mpeg');
+  res.sendFile(audioPath);
+});
+
+app.post('/api/podcast/generate', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const runId = body.runId;
+    if (!runId || typeof runId !== 'string') {
+      res.status(400).json({ error: 'runId is required to generate a podcast episode.' });
+      return;
+    }
+
+    const run = getWorkflowRun(runId);
+    if (!run) {
+      res.status(404).json({ error: 'Workflow run not found.' });
+      return;
+    }
+
+    const episode = await generatePodcastEpisode({
+      runId: run.id,
+      draft: run.draft,
+      papers: run.papers,
+      topic: typeof body.topic === 'string' ? body.topic : 'All Topics',
+      engine: body.engine === 'edge-tts' ? 'edge-tts' : 'kokoro',
+      alexVoice: body.alexVoice,
+      samVoice: body.samVoice,
+    });
+
+    res.json({ episode });
+  } catch (err) {
+    console.error('Failed to generate podcast episode:', err);
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Podcast audio generation failed.',
+    });
+  }
 });
 
 // ---------- Research Sources Registry Routes ----------

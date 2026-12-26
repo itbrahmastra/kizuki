@@ -19,8 +19,9 @@ import { ScheduleQueueView } from './components/ScheduleQueueView.tsx';
 import { WorkflowCodeView } from './components/WorkflowCodeView.tsx';
 import { SourcesView } from './components/SourcesView.tsx';
 import { SettingsView } from './components/SettingsView.tsx';
+import { PodcastView } from './components/PodcastView.tsx';
 
-type NavTab = 'workspace' | 'papers' | 'sources' | 'queue' | 'workflow' | 'settings';
+type NavTab = 'workspace' | 'podcast' | 'papers' | 'sources' | 'queue' | 'workflow' | 'settings';
 
 const INITIAL_NODES: WorkflowNodeProgress[] = [
   { id: 'net_sec_scout', label: 'Net & Sec Scout', status: 'idle' },
@@ -245,6 +246,7 @@ export default function App() {
 
   const navItems: Array<{ id: NavTab; label: string }> = [
     { id: 'workspace', label: 'Run & Preview' },
+    { id: 'podcast', label: 'Podcast Studio 🎙️' },
     { id: 'papers', label: 'Top 10 Papers' },
     {
       id: 'sources',
@@ -322,6 +324,7 @@ export default function App() {
               onChangeTone={setTone}
               onRun={() => void handleRunWorkflow()}
               onSelectSavedRun={(run) => setActiveRun(run)}
+              onGoToPodcast={() => setActiveTab('podcast')}
             />
 
             {activeRun ? (
@@ -395,6 +398,13 @@ export default function App() {
               </section>
             )}
           </>
+        )}
+
+        {activeTab === 'podcast' && (
+          <PodcastView
+            activeRun={activeRun}
+            onGoToRun={() => setActiveTab('workspace')}
+          />
         )}
 
         {activeTab === 'papers' && (

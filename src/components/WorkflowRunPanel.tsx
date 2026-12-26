@@ -1,4 +1,4 @@
-import { Check, Loader2, Search, AlertCircle, Clock } from 'lucide-react';
+import { Check, Loader2, Search, AlertCircle, Clock, Headphones } from 'lucide-react';
 import type { WorkflowNodeProgress, WorkflowRun } from '../shared/types.ts';
 
 interface WorkflowRunPanelProps {
@@ -15,6 +15,7 @@ interface WorkflowRunPanelProps {
   onChangeTone: (value: string) => void;
   onRun: () => void;
   onSelectSavedRun: (run: WorkflowRun) => void;
+  onGoToPodcast?: () => void;
 }
 
 const TIMEFRAMES = [
@@ -84,6 +85,7 @@ export function WorkflowRunPanel({
   onChangeTone,
   onRun,
   onSelectSavedRun,
+  onGoToPodcast,
 }: WorkflowRunPanelProps) {
   const showPipeline = isRunning || nodes.some((n) => n.status !== 'idle');
 
@@ -279,15 +281,27 @@ export function WorkflowRunPanel({
               Research Curation Complete · 11 Publication Posts Ready to Copy
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              document.getElementById('output-section')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors cursor-pointer self-start sm:self-auto shadow-2xs"
-          >
-            <span>View &amp; Copy Posts ↓</span>
-          </button>
+          <div className="flex items-center gap-2">
+            {onGoToPodcast && (
+              <button
+                type="button"
+                onClick={onGoToPodcast}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors cursor-pointer shrink-0 shadow-2xs"
+              >
+                <Headphones className="w-3.5 h-3.5 text-[#0A66C2]" />
+                <span>Podcast Studio 🎙️</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('output-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors cursor-pointer shrink-0 shadow-2xs"
+            >
+              <span>View &amp; Copy Posts ↓</span>
+            </button>
+          </div>
         </div>
       )}
     </section>

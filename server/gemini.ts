@@ -677,3 +677,142 @@ Return the complete revised JSON draft matching the exact schema.`;
     coverImageUrl: currentDraft.coverImageUrl,
   };
 }
+
+export interface RawPodcastScript {
+  title: string;
+  subtitle: string;
+  dialogue: Array<{
+    speaker: 'Alex' | 'Sam';
+    text: string;
+    emotion?: 'skeptical' | 'excited' | 'thoughtful' | 'astonished' | 'urgent';
+    pacing?: 'fast' | 'normal' | 'slow';
+    paperRank?: number;
+  }>;
+  showNotes: string;
+}
+
+export async function runPodcastScriptWriter(
+  draft: LinkedInDraft,
+  papers: PaperItem[],
+  topic = 'All Topics',
+): Promise<RawPodcastScript> {
+  const ai = getAiClient();
+
+  const isDeepDive = topic !== 'All Topics';
+  const topicLower = topic.toLowerCase();
+
+  const relevantPapers = isDeepDive
+    ? papers.filter((p) => {
+        const d = p.domain.toLowerCase();
+        if (topicLower.includes('net') && d.includes('net')) return true;
+        if (topicLower.includes('cyber') && (d.includes('cyber') || d.includes('hack') || d.includes('vuln'))) return true;
+        if (topicLower.includes('hack') && (d.includes('hack') || d.includes('vuln'))) return true;
+        if (topicLower.includes('breach') && d.includes('breach')) return true;
+        if ((topicLower.includes('machine') || topicLower.includes('ml')) && (d.includes('machine') || d.includes('ai') || d.includes('llm'))) return true;
+        if (topicLower.includes('quantum') && d.includes('quant')) return true;
+        return d.includes(topicLower);
+      })
+    : papers;
+
+  const focalPapers = relevantPapers.length > 0 ? relevantPapers : papers;
+
+  const papersSummary = focalPapers.map((p) => ({
+    rank: p.rank,
+    domain: p.domain,
+    title: p.title,
+    venue: p.venue,
+    authors: p.authors,
+    breakthrough: p.breakthrough,
+    takeaway: p.strategicTakeaway,
+  }));
+
+  const deepDiveScopeInstructions = isDeepDive
+    ? `SPECIALIZED DOMAIN FOCUS: This episode is a dedicated, in-depth technical deep dive focused entirely on: "${topic}".
+Do NOT rush through papers like an executive summary. Instead, dive deep into the weeds of this field: threat vectors, mathematical proofs, latency bottlenecks, memory bandwidth, real production war-stories, and debate whether engineering teams should adopt or reject these approaches.
+Aim for 22 to 30 lively, substantive interactive dialogue turns.`
+    : `EXECUTIVE ROUNDUP FOCUS: This episode covers the overarching convergence theme linking Networking, Cybersecurity, ML/LLMs, and Quantum. Aim for 18 to 24 interactive dialogue turns.`;
+
+  const input = `You are an award-winning technology podcast showrunner producing an authentic, technical, conversational two-host tech podcast debate (think a hybrid of Latent Space, Security Now, and Acquired).
+
+${deepDiveScopeInstructions}
+
+HOST PERSONAS:
+- "Alex" (Pragmatic Systems Architect & CTO): Skeptical of theoretical hype, questions feasibility, focuses on production latency SLOs, memory bandwidth, hardware costs, and real-world implementation pitfalls. Speaks with authoritative pragmatism, occasional dry humor, and constructive pushback.
+- "Sam" (Deep Research Scientist & AI/Security Specialist): Passionate about algorithmic breakthroughs, novel mathematical proofs, benchmark leaps, quantum error codes, and architectural elegance. Defends the research passionately with concrete data.
+
+CRITICAL DIRECTIVE — INJECT GENUINE HUMAN EMOTION & ACOUSTIC PUNCTUATION:
+1. Emotion & Vocal Dynamic:
+   - Humans don't speak in flat, polite academic sentences. They get excited, skeptical, incredulous, astonished, or urgent.
+   - For every single turn, tag the emotion: "skeptical" | "excited" | "thoughtful" | "astonished" | "urgent"
+   - For every single turn, tag the pacing: "fast" (for rapid interruptions, interjections) | "normal" | "slow" (for reflective or skeptical emphasis)
+2. Use Natural Acoustic Punctuation:
+   - Use ellipses (...) to create natural hesitation and thinking pauses: "Wait... hold on a second."
+   - Use em-dashes (—) for breathless cut-ins or mid-sentence pivots: "They bypassed the kernel—zero copy—straight to user memory."
+   - Use question marks and exclamation marks for real vocal inflection: "Four million ops per second?! On commodity hardware?!"
+3. Authentic Pushback & Interruptions:
+   - Have the hosts challenge each other: "Look, that sounds amazing on an arXiv preprint, but...", "Come on, Sam, you know benchmark numbers are cherry-picked.", "No, Alex, listen to what they actually measured..."
+   - Vary turn lengths: mix punchy 1-sentence reactions ("Exactly.", "Are you kidding me?", "That's a massive leap.") with 2-3 sentence technical breakdowns.
+4. Spoken Tech Formatting:
+   - Spell out technical abbreviations phonetically where needed (e.g., "R-D-M-A", "Q-L-D-P-C", "F-P-G-A", "O-W-A-S-P", "L-L-Ms", "C-T-O").
+   - NEVER read raw URLs or paper IDs aloud. Say "a new paper from OpenTrain" or "published in SIGCOMM".
+   - Keep individual speaker turns between 15 and 45 words each.
+
+CURATED RESEARCH DATA TO DEBATE:
+Headline: ${draft.articleHeadline}
+Focus Topic: ${topic}
+Curated Papers:
+${JSON.stringify(papersSummary, null, 2)}
+
+Return strictly valid JSON matching the schema.`;
+
+  const interaction = await withRetry(() =>
+    ai.interactions.create({
+      model: getDrafterModel(),
+      system_instruction:
+        'You are an executive podcast scriptwriter writing realistic, natural two-host conversational audio dialogue with emotional inflection. Return strictly valid JSON.',
+      input,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            title: { type: 'string' },
+            subtitle: { type: 'string' },
+            dialogue: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  speaker: { type: 'string', enum: ['Alex', 'Sam'] },
+                  text: { type: 'string' },
+                  emotion: {
+                    type: 'string',
+                    enum: ['skeptical', 'excited', 'thoughtful', 'astonished', 'urgent'],
+                  },
+                  pacing: {
+                    type: 'string',
+                    enum: ['fast', 'normal', 'slow'],
+                  },
+                  paperRank: { type: 'integer' },
+                },
+                required: ['speaker', 'text', 'emotion', 'pacing'],
+              },
+            },
+            showNotes: { type: 'string' },
+          },
+          required: ['title', 'subtitle', 'dialogue', 'showNotes'],
+        },
+      },
+    }),
+  );
+
+  const parsed = parseJsonResponse<RawPodcastScript>(
+    interaction.output_text,
+    'Podcast script writer did not return valid JSON.',
+  );
+
+  return parsed;
+}
+

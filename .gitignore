@@ -10,4 +10,6 @@ data/settings.json
 data/oauth_sessions.json
 data/*.bak
 data/*.tmp
+data/podcasts/
+
 

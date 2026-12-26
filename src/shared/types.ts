@@ -93,6 +93,38 @@ export interface LinkedInAuthStatus {
   redirectUri: string;
 }
 
+export type PodcastEngine = 'kokoro' | 'edge-tts';
+export type PodcastEmotion = 'skeptical' | 'excited' | 'thoughtful' | 'astonished' | 'urgent';
+export type PodcastPacing = 'fast' | 'normal' | 'slow';
+
+export interface PodcastDialogueTurn {
+  id: string;
+  speaker: 'Alex' | 'Sam';
+  text: string;
+  voice: string;
+  paperRank?: number;
+  emotion?: PodcastEmotion;
+  pacing?: PodcastPacing;
+  startTime: number;
+  duration: number;
+}
+
+export interface PodcastEpisode {
+  id: string;
+  runId: string;
+  topic?: string;
+  title: string;
+  subtitle: string;
+  audioUrl: string;
+  durationSeconds: number;
+  engine: PodcastEngine;
+  alexVoice: string;
+  samVoice: string;
+  createdAt: string;
+  dialogue: PodcastDialogueTurn[];
+  showNotes: string;
+}
+
 export interface CancellationFeedback {
   reason: string;
   summary: string;
