@@ -273,9 +273,9 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FB] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F8F9FB] dark:bg-[#0B0F17] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
       {/* Top Bar Contract: 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#131B2E]/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 transition-colors">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           <a
             href="#workspace"
@@ -463,13 +463,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2E] mt-12 transition-colors">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <span>Kizuki (気づき) · Tech Research Curation &amp; LinkedIn Publishing Workflow</span>
           <button
             type="button"
             onClick={() => setActiveTab('workflow')}
-            className="hover:text-slate-900 transition-colors cursor-pointer"
+            className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors cursor-pointer"
           >
             Inspect upgraded ADK 2.0 Python &amp; JSON
           </button>
