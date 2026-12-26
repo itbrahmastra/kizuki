@@ -48,7 +48,7 @@ export function TopPapersView({ papers, sources, onGoToRun }: TopPapersViewProps
   const [copiedRank, setCopiedRank] = useState<number | null>(null);
 
   const handleCopyPost = async (paper: PaperItem) => {
-    const text = formatPaperSpotlightPost(paper, 'itbrahmastra');
+    const text = formatPaperSpotlightPost(paper);
     const ok = await copyTextReliable(text);
     if (ok) {
       setCopiedRank(paper.rank);

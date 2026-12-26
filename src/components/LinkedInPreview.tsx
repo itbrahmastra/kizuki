@@ -54,6 +54,7 @@ export function LinkedInPreview({
   const [copiedArticle, setCopiedArticle] = useState(false);
   const [copiedSpotlightRank, setCopiedSpotlightRank] = useState<number | null>(null);
   const [copiedFirstComment, setCopiedFirstComment] = useState(false);
+  const [previewModeByRank, setPreviewModeByRank] = useState<Record<number, 'card' | 'text'>>({});
   const [imageError, setImageError] = useState<Record<string, boolean>>({});
 
   const foldThreshold = viewport === 'mobile' ? 140 : 220;
@@ -84,7 +85,8 @@ export function LinkedInPreview({
   };
 
   const handleCopySpotlight = async (paper: PaperItem) => {
-    const text = formatPaperSpotlightPost(paper, authorProfile.name);
+    const section = draft.sections.find((s) => s.rank === paper.rank);
+    const text = formatPaperSpotlightPost(paper, section);
     const ok = await copyTextReliable(text);
     if (ok) {
       setCopiedSpotlightRank(paper.rank);
@@ -368,7 +370,7 @@ export function LinkedInPreview({
 
               {/* Master Executive Roundup Post */}
               <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-0.5 text-xs font-semibold bg-[#0A66C2]/10 text-[#0A66C2] rounded-full">
@@ -383,30 +385,137 @@ export function LinkedInPreview({
                       {draft.articleHeadline}
                     </h4>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyPost()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
-                  >
-                    {copiedPost ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    <span>{copiedPost ? 'Copied Feed Post!' : 'Copy Feed Post'}</span>
-                  </button>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <div className="inline-flex items-center gap-1 p-0.5 bg-slate-100 rounded-md border border-slate-200">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewModeByRank((prev) => ({ ...prev, [0]: 'card' }))}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                          (previewModeByRank[0] ?? 'card') === 'card'
+                            ? 'bg-white text-slate-900 shadow-2xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <Monitor className="w-3 h-3" />
+                        <span>Preview</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewModeByRank((prev) => ({ ...prev, [0]: 'text' }))}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                          previewModeByRank[0] === 'text'
+                            ? 'bg-white text-slate-900 shadow-2xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <Pencil className="w-3 h-3" />
+                        <span>Text</span>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyPost()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] rounded-md transition-colors cursor-pointer shadow-xs"
+                    >
+                      {copiedPost ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedPost ? 'Copied!' : 'Copy Post'}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
-                  {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
-                </div>
+                {(previewModeByRank[0] ?? 'card') === 'card' ? (
+                  <article className="bg-white rounded-lg border border-[#E0DFDC] overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                    <div className="px-4 pt-3.5 pb-2.5 flex items-start gap-3">
+                      <img
+                        src={authorProfile.avatarUrl}
+                        alt={authorProfile.name}
+                        referrerPolicy="no-referrer"
+                        className="w-10 h-10 rounded-full object-cover bg-slate-200 shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#191919] truncate">{authorProfile.name}</span>
+                          <span className="text-[11px] text-[#666666] shrink-0">· 1st</span>
+                        </div>
+                        <p className="text-[11px] text-[#666666] truncate leading-tight">{authorProfile.headline}</p>
+                        <div className="flex items-center gap-1 text-[11px] text-[#666666] mt-0.5">
+                          <span>{authorProfile.followersLabel}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Just now</span>
+                          <span aria-hidden="true">·</span>
+                          <Globe className="w-3 h-3" aria-hidden="true" />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="px-4 pb-3 text-xs sm:text-[13px] text-[#191919] leading-relaxed whitespace-pre-wrap break-words font-sans">
+                      {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
+                    </div>
+                    {topPaperUrl && (
+                      <a
+                        href={safeHref(topPaperUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block border-t border-[#E0DFDC] bg-[#F9FAFB] hover:bg-slate-100 transition-colors p-3"
+                      >
+                        <div className="space-y-0.5">
+                          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">{getHostname(topPaperUrl)}</span>
+                          <h5 className="text-xs font-semibold text-slate-900 line-clamp-1">{draft.articleHeadline}</h5>
+                          <div className="text-[11px] text-[#0A66C2] font-medium flex items-center gap-1">
+                            <span>Read featured research briefing</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </div>
+                        </div>
+                      </a>
+                    )}
+                    <div className="px-4 py-1.5 border-t border-[#E0DFDC] flex items-center justify-between text-[11px] text-[#666666]">
+                      <div className="flex items-center gap-1">
+                        <span className="inline-flex -space-x-1">
+                          <span className="w-3.5 h-3.5 rounded-full bg-[#0A66C2] flex items-center justify-center text-[8px] text-white">👍</span>
+                          <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 flex items-center justify-center text-[8px] text-white">💡</span>
+                        </span>
+                        <span className="ml-1 text-[10px]">64</span>
+                      </div>
+                      <span className="text-[10px]">14 comments</span>
+                    </div>
+                    <div className="px-2 py-0.5 border-t border-[#E0DFDC] grid grid-cols-4 gap-1 text-[#666666]">
+                      <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                        <ThumbsUp className="w-3.5 h-3.5" />
+                        <span>Like</span>
+                      </div>
+                      <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Comment</span>
+                      </div>
+                      <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                        <Repeat2 className="w-3.5 h-3.5" />
+                        <span>Repost</span>
+                      </div>
+                      <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Send</span>
+                      </div>
+                    </div>
+                  </article>
+                ) : (
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
+                    {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
+                  </div>
+                )}
               </div>
 
               {/* Individual Paper Spotlight Posts */}
               {papers.map((paper) => {
-                const spotlightText = formatPaperSpotlightPost(paper, authorProfile.name);
+                const section = draft.sections.find((s) => s.rank === paper.rank);
+                const spotlightText = formatPaperSpotlightPost(paper, section);
                 const isCopied = copiedSpotlightRank === paper.rank;
                 const safe = safeHref(paper.url);
+                const mode = previewModeByRank[paper.rank] ?? 'card';
 
                 return (
                   <div key={paper.rank} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-xs">
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-mono text-xs font-bold text-slate-500">
@@ -417,6 +526,8 @@ export function LinkedInPreview({
                           </span>
                           <span className="text-xs text-slate-400">·</span>
                           <span className="text-xs text-slate-500 truncate max-w-sm">{paper.venue}</span>
+                          <span className="text-xs text-slate-400">·</span>
+                          <span className="text-xs text-slate-500 font-mono">{spotlightText.length} chars</span>
                         </div>
                         <h4 className="font-serif text-base font-semibold text-slate-900 leading-snug">
                           {paper.title}
@@ -424,31 +535,134 @@ export function LinkedInPreview({
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
+                        <div className="inline-flex items-center gap-1 p-0.5 bg-slate-100 rounded-md border border-slate-200">
+                          <button
+                            type="button"
+                            onClick={() => setPreviewModeByRank((prev) => ({ ...prev, [paper.rank]: 'card' }))}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                              mode === 'card'
+                                ? 'bg-white text-slate-900 shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            <Monitor className="w-3 h-3" />
+                            <span>Preview</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPreviewModeByRank((prev) => ({ ...prev, [paper.rank]: 'text' }))}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                              mode === 'text'
+                                ? 'bg-white text-slate-900 shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            <Pencil className="w-3 h-3" />
+                            <span>Text</span>
+                          </button>
+                        </div>
+
                         {safe && (
                           <a
                             href={safe}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-md transition-colors"
                           >
                             <span>Paper</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         )}
+
                         <button
                           type="button"
                           onClick={() => void handleCopySpotlight(paper)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-md transition-colors cursor-pointer"
                         >
                           {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#0A66C2]" />}
-                          <span>{isCopied ? 'Copied Post!' : 'Copy This Post'}</span>
+                          <span>{isCopied ? 'Copied Post!' : 'Copy Post'}</span>
                         </button>
                       </div>
                     </div>
 
-                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
-                      {spotlightText}
-                    </div>
+                    {mode === 'card' ? (
+                      <article className="bg-white rounded-lg border border-[#E0DFDC] overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                        <div className="px-4 pt-3.5 pb-2.5 flex items-start gap-3">
+                          <img
+                            src={authorProfile.avatarUrl}
+                            alt={authorProfile.name}
+                            referrerPolicy="no-referrer"
+                            className="w-10 h-10 rounded-full object-cover bg-slate-200 shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-semibold text-[#191919] truncate">{authorProfile.name}</span>
+                              <span className="text-[11px] text-[#666666] shrink-0">· 1st</span>
+                            </div>
+                            <p className="text-[11px] text-[#666666] truncate leading-tight">{authorProfile.headline}</p>
+                            <div className="flex items-center gap-1 text-[11px] text-[#666666] mt-0.5">
+                              <span>{authorProfile.followersLabel}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>Just now</span>
+                              <span aria-hidden="true">·</span>
+                              <Globe className="w-3 h-3" aria-hidden="true" />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="px-4 pb-3 text-xs sm:text-[13px] text-[#191919] leading-relaxed whitespace-pre-wrap break-words font-sans">
+                          {spotlightText}
+                        </div>
+                        {safe && (
+                          <a
+                            href={safe}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block border-t border-[#E0DFDC] bg-[#F9FAFB] hover:bg-slate-100 transition-colors p-3"
+                          >
+                            <div className="space-y-0.5">
+                              <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">{getHostname(safe)}</span>
+                              <h5 className="text-xs font-semibold text-slate-900 line-clamp-1">{paper.title}</h5>
+                              <div className="text-[11px] text-[#0A66C2] font-medium flex items-center gap-1">
+                                <span>Read original publication</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </div>
+                            </div>
+                          </a>
+                        )}
+                        <div className="px-4 py-1.5 border-t border-[#E0DFDC] flex items-center justify-between text-[11px] text-[#666666]">
+                          <div className="flex items-center gap-1">
+                            <span className="inline-flex -space-x-1">
+                              <span className="w-3.5 h-3.5 rounded-full bg-[#0A66C2] flex items-center justify-center text-[8px] text-white">👍</span>
+                              <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 flex items-center justify-center text-[8px] text-white">💡</span>
+                            </span>
+                            <span className="ml-1 text-[10px]">48</span>
+                          </div>
+                          <span className="text-[10px]">9 comments</span>
+                        </div>
+                        <div className="px-2 py-0.5 border-t border-[#E0DFDC] grid grid-cols-4 gap-1 text-[#666666]">
+                          <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                            <ThumbsUp className="w-3.5 h-3.5" />
+                            <span>Like</span>
+                          </div>
+                          <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                            <MessageSquare className="w-3.5 h-3.5" />
+                            <span>Comment</span>
+                          </div>
+                          <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                            <Repeat2 className="w-3.5 h-3.5" />
+                            <span>Repost</span>
+                          </div>
+                          <div className="flex items-center justify-center gap-1 py-1.5 text-xs font-medium hover:bg-slate-100 rounded">
+                            <Send className="w-3.5 h-3.5" />
+                            <span>Send</span>
+                          </div>
+                        </div>
+                      </article>
+                    ) : (
+                      <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
+                        {spotlightText}
+                      </div>
+                    )}
                   </div>
                 );
               })}

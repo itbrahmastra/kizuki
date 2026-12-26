@@ -18,25 +18,26 @@ describe('formatting utils', () => {
   });
 
   describe('formatPaperSpotlightPost', () => {
-    it('formats a standalone spotlight post for a paper', () => {
-      const post = formatPaperSpotlightPost(
-        {
-          rank: 1,
-          domain: 'Networking',
-          title: 'Fast RDMA Fabric Routing',
-          authors: 'Alice and Bob',
-          venue: 'ACM SIGCOMM 2026',
-          publishedDate: 'Dec 2026',
-          url: 'https://example.com/paper',
-          breakthrough: 'Novel congestion control protocol.',
-          strategicTakeaway: 'Reduces tail latency by 40%.',
-        },
-        'itbrahmastra',
-      );
+    it('formats a substantive standalone spotlight post without author signatures', () => {
+      const post = formatPaperSpotlightPost({
+        rank: 1,
+        domain: 'Networking',
+        title: 'Fast RDMA Fabric Routing',
+        authors: 'Alice and Bob',
+        venue: 'ACM SIGCOMM 2026',
+        publishedDate: 'Dec 2026',
+        url: 'https://example.com/paper',
+        breakthrough: 'Novel congestion control protocol with microsecond telemetry.',
+        strategicTakeaway: 'Reduces tail latency by 40% in large-scale LLM training clusters.',
+      });
       expect(post).toContain('Alice and Bob');
-      expect(post).toContain('itbrahmastra');
+      expect(post).toContain('ACM SIGCOMM 2026');
+      expect(post).not.toContain('itbrahmastra');
       expect(post).not.toContain('itbrahmastra');
       expect(post).toContain('https://example.com/paper');
+      expect(post).toContain('Key Technical Findings');
+      expect(post).toContain('Strategic Takeaway for Engineering Leaders');
+      expect(post).toContain('#Networking');
     });
   });
 

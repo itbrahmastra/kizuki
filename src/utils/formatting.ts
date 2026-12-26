@@ -1,4 +1,4 @@
-import type { LinkedInDraft, PaperItem, ScheduleMode } from '../shared/types.ts';
+import type { ArticleSection, DomainKey, LinkedInDraft, PaperItem, ScheduleMode } from '../shared/types.ts';
 
 export function isTrustedOAuthOrigin(origin: string): boolean {
   return origin === window.location.origin;
@@ -132,6 +132,9 @@ export function formatFeedPostText(
     }
   }
 
+  // Strip any trailing signature lines like "\n\n— Name"
+  body = body.replace(/\n+\s*—\s*.*$/i, '').trim();
+
   if (includeHashtags && !body.includes('#') && draft.hashtags.length > 0) {
     const tags = draft.hashtags
       .map((h) => `#${h.replace(/^#+/, '').replace(/\s+/g, '')}`)
@@ -142,28 +145,78 @@ export function formatFeedPostText(
   return body;
 }
 
+export function getDomainHashtags(domain: DomainKey | string): string[] {
+  switch (domain) {
+    case 'Networking':
+      return ['#Networking', '#ComputerNetworking', '#CloudInfrastructure', '#TechResearch'];
+    case 'Cybersecurity':
+      return ['#Cybersecurity', '#InfoSec', '#SecurityArchitecture', '#AppSec', '#TechResearch'];
+    case 'Hacks & Vulnerabilities':
+      return ['#Cybersecurity', '#ZeroDay', '#VulnerabilityResearch', '#ExploitAnalysis', '#InfoSec'];
+    case 'Data Breaches':
+      return ['#DataBreach', '#Cybersecurity', '#IncidentResponse', '#ThreatIntel', '#Security'];
+    case 'Machine Learning':
+      return ['#MachineLearning', '#AI', '#DeepLearning', '#MLOps', '#TechResearch'];
+    case 'AI & LLM':
+      return ['#GenerativeAI', '#LLMs', '#ArtificialIntelligence', '#FrontierAI', '#TechResearch'];
+    case 'Quantum Computing':
+      return ['#QuantumComputing', '#QuantumTech', '#DeepTech', '#Physics', '#TechResearch'];
+    default:
+      return ['#TechResearch', '#SoftwareEngineering', '#SystemsArchitecture'];
+  }
+}
+
 export function formatPaperSpotlightPost(
   paper: PaperItem,
-  authorName = 'itbrahmastra',
+  section?: ArticleSection,
 ): string {
-  const domainTag = paper.domain.replace(/[^A-Za-z0-9]/g, '');
-  const hook = toUnicodeBold(`Breakthrough in ${paper.domain}: ${paper.title}`);
+  const domain = paper.domain;
+  const heading = toUnicodeBold(`Breakthrough in ${domain}: ${paper.title}`);
 
-  return `${hook}
+  // Detail narrative from article section or paper breakthrough
+  const detail =
+    section?.summary && section.summary.trim().length > 0
+      ? section.summary.trim()
+      : paper.breakthrough?.trim() || '';
 
-Recent research published in ${paper.venue} by ${paper.authors} introduces a significant advancement:
+  // Multi-point technical findings
+  const takeaways: string[] = [];
+  if (section?.takeaways && section.takeaways.length > 0) {
+    for (const t of section.takeaways) {
+      if (t.trim()) takeaways.push(`• ${t.trim()}`);
+    }
+  } else {
+    if (paper.breakthrough) {
+      takeaways.push(`• Core Innovation: ${paper.breakthrough.trim()}`);
+    }
+    if (paper.strategicTakeaway) {
+      takeaways.push(`• Architecture & Systems Impact: ${paper.strategicTakeaway.trim()}`);
+    }
+  }
 
-Key Innovation:
-${paper.breakthrough}
+  const takeawaysBlock =
+    takeaways.length > 0
+      ? `\n\nKey Technical Findings & Methodology:\n${takeaways.join('\n')}`
+      : '';
 
-Strategic & Systems Takeaway:
-${paper.strategicTakeaway}
+  const strategicBlock =
+    paper.strategicTakeaway
+      ? `\n\nStrategic Takeaway for Engineering Leaders:\n${paper.strategicTakeaway.trim()}`
+      : '';
 
-Full Paper & Citation:
+  const hashtags = getDomainHashtags(domain).join(' ');
+
+  return `${heading}
+
+Published in ${paper.venue} (${paper.publishedDate})
+Authors: ${paper.authors}
+
+${detail}${takeawaysBlock}${strategicBlock}
+
+Read the full research paper:
 ${paper.url}
 
-— ${authorName}
-#TechResearch #${domainTag} #ComputerScience #${paper.domain === 'Networking' ? 'Networking' : 'TechLeaders'}`;
+${hashtags}`.trim();
 }
 
 export function formatFirstCommentSources(

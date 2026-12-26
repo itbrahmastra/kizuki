@@ -422,6 +422,7 @@ export async function runLinkedInDrafter(
    - Briefly highlight the overarching convergence theme linking the topics (Networking, Cybersecurity, Zero-Day Vulnerabilities, Data Breaches, Machine Learning, AI & LLMs, Quantum).
    - Preview 4 standout highlights from different domains in crisp single-line bullets without markdown bold asterisks (**).
    - End with a thoughtful executive question inviting CTOs and architects to weigh in.
+   - Do NOT append any signature or author signoff (e.g. do NOT end with "— Name"). The post will be published natively from the author's own account.
    - Keep feedPost between 1,100 and 1,800 characters (clean line breaks, zero fluff, zero fake hype emojis).
 
 2. A complete authoritative LinkedIn Pulse long-form article:
@@ -600,7 +601,7 @@ Return the complete revised JSON draft matching the exact schema.`;
   const interaction = await withRetry(() => ai.interactions.create({
     model: getDrafterModel(),
     system_instruction:
-      'You are a senior technology editor revising a LinkedIn post and Pulse article per reviewer feedback. Keep verified URLs unchanged and avoid markdown bold asterisks inside feedPost. Return strictly valid JSON.',
+      'You are a senior technology editor revising a LinkedIn post and Pulse article per reviewer feedback. Keep verified URLs unchanged, avoid markdown bold asterisks inside feedPost, and never append any author signature line (e.g. "— Name") to feedPost. Return strictly valid JSON.',
     input,
     store: false,
     response_format: {
