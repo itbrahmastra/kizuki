@@ -56,13 +56,19 @@ export function readStore(): StoreData {
   try {
     const content = fs.readFileSync(STORE_FILE, 'utf8');
     const parsed = JSON.parse(content) as Partial<StoreData>;
+    const existingSources = Array.isArray(parsed.sources) ? parsed.sources : [];
+    // Automatically merge new default sources into existing store
+    const mergedSources = [...existingSources];
+    for (const def of DEFAULT_RESEARCH_SOURCES) {
+      if (!mergedSources.some((s) => s.id === def.id || s.url === def.url)) {
+        mergedSources.push(def);
+      }
+    }
+
     memoryCache = {
       runs: Array.isArray(parsed.runs) ? parsed.runs : [],
       posts: Array.isArray(parsed.posts) ? parsed.posts : [],
-      sources:
-        Array.isArray(parsed.sources) && parsed.sources.length > 0
-          ? parsed.sources
-          : [...DEFAULT_RESEARCH_SOURCES],
+      sources: mergedSources.length > 0 ? mergedSources : [...DEFAULT_RESEARCH_SOURCES],
     };
     lastReadTime = mtime;
     return memoryCache;

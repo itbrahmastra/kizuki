@@ -22,6 +22,7 @@ const DEFAULT_SCOUT_FOR_TOPIC: Record<SourceTopic, ScoutGroup> = {
   AI: 'ai_quantum',
   'LLM & AI Security': 'ai_quantum',
   'Quantum Computing': 'ai_quantum',
+  'Medical & Healthcare AI': 'ai_quantum',
 };
 
 export function SourcesView({ sources, onRefresh }: SourcesViewProps) {

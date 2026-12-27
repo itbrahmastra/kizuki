@@ -69,6 +69,11 @@ export const TOPIC_DEFINITIONS = [
     label: 'Data Breaches & Incident Forensics',
     match: (d: string) => d.includes('breach'),
   },
+  {
+    id: 'Medical & Healthcare AI',
+    label: 'Medical & Healthcare AI Breakthroughs',
+    match: (d: string) => d.includes('med') || d.includes('health') || d.includes('clinic') || d.includes('bio'),
+  },
 ];
 
 export function getTopicsForPapers(papers: PaperItem[]): Array<{ id: string; label: string; count: number }> {

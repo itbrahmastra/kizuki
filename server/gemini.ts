@@ -225,12 +225,16 @@ export async function runAiQuantumScout(
 
 3. Quantum Computing:
    - Topics: Fault-tolerant error correction, qLDPC codes, topological qubits, logical qubit scaling, neutral-atom/trapped-ion architectures, quantum networking & interconnects.
-   - Priority sources & venues: Nature, Nature Physics, Physical Review Letters, Quantum Science and Technology, arXiv quant-ph, IBM/Google Quantum AI/Quantinuum/QuEra.
+   - Priority sources & venues: Nature, Nature Physics, Physical Review Letters, Quantum Science and Technology, Quanta Magazine, IEEE Spectrum, arXiv quant-ph, IBM/Google Quantum AI/Quantinuum/QuEra.
+
+4. Medical Research, Clinical Trials & Healthcare AI:
+   - Topics: Biomedical foundation models, protein structure & molecular design, clinical diagnostic LLMs, AI-driven drug discovery, medical imaging breakthroughs, and peer-reviewed clinical trials.
+   - Priority sources & venues: Nature Medicine (nature.com/nm), Journal of Medical Internet Research / JMIR (jmir.org), The Lancet Digital Health, NEJM AI.
 
 PRIORITIZE THESE CONFIGURED RESEARCH WEBSITES:
-${sourcesBlock || 'JMLR, NeurIPS, ICML, arXiv, OpenAI Research, Google DeepMind, Anthropic Research, Hugging Face, EleutherAI, OWASP GenAI, Google DeepMind Security, Nature Quantum.'}
+${sourcesBlock || 'JMLR, NeurIPS, ICML, arXiv, OpenAI Research, Google DeepMind, Anthropic Research, Hugging Face, EleutherAI, OWASP GenAI, Google DeepMind Security, Nature Quantum, Nature Medicine, JMIR.'}
 
-Additional user focus: ${focusPrompt || 'Balanced coverage across frontier ML/LLM models, AI vulnerabilities, and quantum.'}
+Additional user focus: ${focusPrompt || 'Balanced coverage across frontier ML/LLM models, AI vulnerabilities, medical AI, and quantum.'}
 
 Find at least 8 distinct, real, verifiable papers or major publications. For each item include:
 - Exact Title
@@ -243,7 +247,7 @@ Find at least 8 distinct, real, verifiable papers or major publications. For eac
   const interaction = await withRetry(() => ai.interactions.create({
     model: getScoutModel(),
     system_instruction:
-      'You are an expert Research Scout covering Machine Learning, AI, LLMs, AI Security, and Quantum Computing. Always ground every paper/model/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including JMLR, NeurIPS, ICML, arXiv, OpenAI, Google DeepMind, Anthropic, Hugging Face, EleutherAI, and OWASP GenAI. Never invent papers or placeholder URLs.',
+      'You are an expert Research Scout covering Machine Learning, AI, LLMs, AI Security, Quantum Computing, and Medical/Healthcare AI breakthroughs. Always ground every paper/model/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including Nature Medicine, JMIR, JMLR, NeurIPS, ICML, arXiv, OpenAI, Google DeepMind, Anthropic, Hugging Face, EleutherAI, and OWASP GenAI. Never invent papers or placeholder URLs.',
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
@@ -264,10 +268,14 @@ const VALID_DOMAINS: DomainKey[] = [
   'Machine Learning',
   'AI & LLM',
   'Quantum Computing',
+  'Medical & Healthcare AI',
 ];
 
 function normalizeDomain(value: string): DomainKey {
   const lower = (value || '').toLowerCase();
+  if (lower.includes('med') || lower.includes('health') || lower.includes('clinic') || lower.includes('bio')) {
+    return 'Medical & Healthcare AI';
+  }
   if (lower.includes('breach')) return 'Data Breaches';
   if (lower.includes('hack') || lower.includes('vuln') || lower.includes('zero-day') || lower.includes('exploit')) {
     return 'Hacks & Vulnerabilities';

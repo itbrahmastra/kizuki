@@ -71,16 +71,17 @@ Turn your research briefings into broadcast-grade podcast debates:
 - **Search Grounding:** Every paper title, author group, venue, and URL is verified against live Google Search results—never fabricated.
 - **Resilience:** Built-in exponential backoff retries (handling 429/503 rate limits), SSE keep-alive heartbeats, and client disconnect guards.
 
-### 4. 🌐 Curated 8-Domain Coverage & 29+ Authoritative Sources
-Ships pre-configured with 29 high-signal research sources:
-- **Networking:** Cloudflare Radar, RIPE Labs, CAIDA, ACM SIGCOMM, IEEE ComSoc.
-- **Cybersecurity & Threat Intel:** Google Threat Intelligence (GTI), Cisco Talos, Microsoft Security, USENIX Security.
-- **Hacks & Vulnerabilities:** Google Project Zero, Palo Alto Unit 42, CISA Advisories & KEV, NIST NVD.
-- **Data Breaches:** Krebs on Security, The Record Media, Verizon DBIR.
-- **Machine Learning:** JMLR, NeurIPS, ICML, ICLR.
-- **Frontier AI:** OpenAI Research, Google DeepMind, Anthropic Research, Meta FAIR.
-- **LLM & AI Security:** Hugging Face, EleutherAI, arXiv (cs.CL, cs.AI, cs.CR), OWASP GenAI, DeepMind Security.
-- **Quantum Computing:** Nature Physics, Quantum Science & Technology (QST), Physical Review Letters.
+### 4. 🌐 Curated 9-Domain Coverage & 44 Authoritative Sources
+Ships pre-configured with 44 peer-reviewed and specialized intelligence sources:
+- **Networking:** Cloudflare Radar, RIPE Labs, CAIDA, ACM SIGCOMM, IEEE ComSoc, APNIC Blog, CNCF (Cloud Native Computing).
+- **Cybersecurity & Threat Intel:** Google Threat Intelligence (GTI), Cisco Talos, Microsoft Security, USENIX Security, The DFIR Report, Check Point Research, Google Security Blog.
+- **Hacks & Vulnerabilities:** Google Project Zero, Palo Alto Unit 42, CISA Advisories & KEV, NIST NVD, PortSwigger Web Security Research.
+- **Data Breaches:** Krebs on Security, The Record Media, Verizon DBIR, BleepingComputer.
+- **Machine Learning & Systems:** JMLR, NeurIPS, ICML, ICLR, Microsoft Research.
+- **Frontier AI & LLMs:** OpenAI Research, Google DeepMind, Anthropic Research, Meta FAIR, Google Research, MIT Technology Review.
+- **LLM & AI Security:** Hugging Face, EleutherAI, arXiv (cs.CL, cs.AI, cs.CR), OWASP GenAI, DeepMind Security, Simon Willison Research.
+- **Quantum Computing & Deep Tech:** Nature Physics, Quantum Science & Technology (QST), Physical Review Letters, Quanta Magazine, IEEE Spectrum.
+- **Medical & Healthcare AI Breakthroughs:** Nature Medicine, Journal of Medical Internet Research (JMIR).
 
 ### 5. ⚙️ In-UI System Settings & Model Management
 - **No File Editing Required:** Configure API keys, model assignments, and hosting URLs directly inside the new **Settings** UI tab.

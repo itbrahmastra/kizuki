@@ -3789,6 +3789,141 @@
       "scoutGroup": "ai_quantum",
       "focus": "Peer-reviewed qLDPC codes, quantum networking, and hardware",
       "enabled": true
+    },
+    {
+      "id": "src_portswigger",
+      "name": "PortSwigger Research",
+      "url": "https://portswigger.net/research",
+      "topic": "Hacks & Vulnerabilities",
+      "scoutGroup": "net_sec",
+      "focus": "Novel web protocol attack classes, HTTP request smuggling, and prototype pollution",
+      "enabled": true
+    },
+    {
+      "id": "src_dfir_report",
+      "name": "The DFIR Report",
+      "url": "https://thedfirreport.com/",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Real-world intrusion forensics, ransomware deployment timelines, and adversary TTPs",
+      "enabled": true
+    },
+    {
+      "id": "src_bleepingcomputer",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "topic": "Data Breaches",
+      "scoutGroup": "net_sec",
+      "focus": "Breaking enterprise data breaches, ransomware disclosures, and cyber incidents",
+      "enabled": true
+    },
+    {
+      "id": "src_apnic_blog",
+      "name": "APNIC Blog",
+      "url": "https://blog.apnic.net/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Global internet routing health, BGP route leaks, IPv6, and DNS measurements",
+      "enabled": true
+    },
+    {
+      "id": "src_cncf",
+      "name": "Cloud Native Computing Foundation (CNCF)",
+      "url": "https://www.cncf.io/",
+      "topic": "Networking",
+      "scoutGroup": "net_sec",
+      "focus": "Distributed systems, eBPF network tracing, Envoy proxies, and service mesh performance",
+      "enabled": true
+    },
+    {
+      "id": "src_microsoft_research",
+      "name": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/",
+      "topic": "Machine Learning",
+      "scoutGroup": "ai_quantum",
+      "focus": "Foundational AI, test-time compute, 1-bit LLMs (BitNet), and tensor systems",
+      "enabled": true
+    },
+    {
+      "id": "src_simon_willison",
+      "name": "Simon Willison Research",
+      "url": "https://simonwillison.net/",
+      "topic": "LLM & AI Security",
+      "scoutGroup": "ai_quantum",
+      "focus": "Prompt injection vulnerabilities, autonomous agent security, and open-weights models",
+      "enabled": true
+    },
+    {
+      "id": "src_quanta_magazine",
+      "name": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/",
+      "topic": "Quantum Computing",
+      "scoutGroup": "ai_quantum",
+      "focus": "Theoretical computer science, quantum error correction (qLDPC), and mathematical proofs",
+      "enabled": true
+    },
+    {
+      "id": "src_google_security_blog",
+      "name": "Google Security Blog",
+      "url": "https://security.googleblog.com/",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Memory safety transitions (Rust in Linux/Android), post-quantum TLS, and hardware keys",
+      "enabled": true
+    },
+    {
+      "id": "src_checkpoint_research",
+      "name": "Check Point Research",
+      "url": "https://research.checkpoint.com/",
+      "topic": "Security",
+      "scoutGroup": "net_sec",
+      "focus": "Nation-state APT reverse engineering, mobile malware, and cloud vulnerabilities",
+      "enabled": true
+    },
+    {
+      "id": "src_google_research",
+      "name": "Google Research",
+      "url": "https://research.google/",
+      "topic": "AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "Machine intelligence, quantum algorithms, robotics, and algorithmic foundations",
+      "enabled": true
+    },
+    {
+      "id": "src_ieee_spectrum",
+      "name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/",
+      "topic": "Quantum Computing",
+      "scoutGroup": "ai_quantum",
+      "focus": "Semiconductor scaling, high-bandwidth memory (HBM), optical interconnects, and qubits",
+      "enabled": true
+    },
+    {
+      "id": "src_mit_tech_review",
+      "name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/",
+      "topic": "AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "Frontier AI developments, neurotech, and emerging technology breakthroughs",
+      "enabled": true
+    },
+    {
+      "id": "src_nature_medicine",
+      "name": "Nature Medicine",
+      "url": "https://www.nature.com/nm/",
+      "topic": "Medical & Healthcare AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "Peer-reviewed clinical AI, biomedical foundation models, and therapeutic breakthroughs",
+      "enabled": true
+    },
+    {
+      "id": "src_jmir",
+      "name": "Journal of Medical Internet Research (JMIR)",
+      "url": "https://www.jmir.org/",
+      "topic": "Medical & Healthcare AI",
+      "scoutGroup": "ai_quantum",
+      "focus": "Digital medicine, clinical generative AI trials, and healthcare informatics",
+      "enabled": true
     }
   ]
 }

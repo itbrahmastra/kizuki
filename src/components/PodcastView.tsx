@@ -85,6 +85,11 @@ const PODCAST_TOPIC_CATEGORIES = [
     label: 'Data Breaches & Incident Forensics',
     match: (d: string) => d.includes('breach'),
   },
+  {
+    id: 'Medical & Healthcare AI',
+    label: 'Medical & Healthcare AI',
+    match: (d: string) => d.includes('med') || d.includes('health') || d.includes('clinic') || d.includes('bio'),
+  },
 ];
 
 export function PodcastView({ activeRun, onGoToRun }: PodcastViewProps) {
