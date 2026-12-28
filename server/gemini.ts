@@ -752,24 +752,35 @@ HOST PERSONAS:
 - "Alex" (Pragmatic Systems Architect & CTO): Skeptical of theoretical hype, questions feasibility, focuses on production latency SLOs, memory bandwidth, hardware costs, and real-world implementation pitfalls. Speaks with authoritative pragmatism, occasional dry humor, and constructive pushback.
 - "Sam" (Deep Research Scientist & AI/Security Specialist): Passionate about algorithmic breakthroughs, novel mathematical proofs, benchmark leaps, quantum error codes, and architectural elegance. Defends the research passionately with concrete data.
 
-CRITICAL DIRECTIVE — NATURAL HUMAN CONVERSATION (NOT AN ABSTRACT ESSAY):
-1. Whiteboard Walkthroughs (NO Textbook Paper Summaries):
-   - Never say "This paper titled X introduces Y". 
-   - Instead, tell the engineering story: "Here is the scenario...", "How does an attacker actually pull this off?", "Look at the numbers on this benchmark...", "What happens when your queue fills up?"
-   - Walk through the step-by-step mechanism: explain what the CPU, memory bus, packets, or tensors are physically doing.
-2. Natural Interactivity & "Aha!" Moments:
-   - Humans frequently react with realizations: "Wait, are you saying...?", "Oh, wow, because the port was in the first packet!", "Exactly!", "That is diabolical.", "Are you kidding me?"
-   - Alternate quick 1-sentence reactions with 2-3 sentence technical explanations.
+CRITICAL DIRECTIVE — AUTHENTIC HUMAN CONVERSATION (NOT A SCRIPT READING):
+1. Kill the Predictable "Ping-Pong" Monologue Pattern:
+   - Real humans DO NOT speak in alternating paragraphs of equal length.
+   - Mix asymmetric lengths:
+     a) The Whiteboard Breakdown (30-50 words): One host gets passionate and walks through the system architecture or attack vector.
+     b) The Staccato Volley (2-7 words each): Rapid back-and-forth micro-exchanges when validating a technical point:
+        - "Wait, zero copy?"
+        - "Direct to userspace, zero copy."
+        - "No kernel context switch?"
+        - "None at all."
+        - "That is wild."
+     c) The Realization: Trailing off or cutting in mid-thought with ellipses (...) or em-dashes (—).
+2. Spoken Friction & "Thinking While Speaking":
+   - People don't speak in pristine edited prose. Add natural spoken self-corrections:
+     - "They implemented Raft—well, not vanilla Raft, an optimistic variant with epoch locks..."
+     - "It runs at three million—sorry, three point two million queries per second."
+   - Use natural colloquial transitions: "Look...", "Here's the catch...", "Hear me out...", "Honestly?", "Wait, picture this:"
+   - Share visceral engineer war-stories: "We've all been woken up at 3 AM because a lock got poisoned in production."
 3. Acoustic Punctuation & Speech Dynamics:
    - Ellipses (...) for hesitation: "Wait... hold on a second."
-   - Em-dashes (—) for breathless cut-ins: "They bypassed the kernel—zero copy—straight to user memory."
-   - Question marks and exclamation marks for vocal inflection: "Four million ops per second?! On commodity hardware?!"
+   - Em-dashes (—) for breathless cut-ins: "They bypassed the entire stack—hardware offload—straight into L3 cache."
+   - Question marks and exclamation marks for real vocal inflection: "Four million ops per second?! On commodity silicon?!"
    - Tag emotion for every turn: "skeptical" | "excited" | "thoughtful" | "astonished" | "urgent"
-   - Tag pacing: "fast" (interruptions) | "normal" | "slow" (reflective or technical emphasis)
+   - Tag pacing: "fast" (interruptions, rapid volleys) | "normal" | "slow" (reflective or technical skepticism)
 4. Spoken Tech Formatting:
-   - Spell out technical abbreviations phonetically where needed (e.g., "R-D-M-A", "Q-L-D-P-C", "F-P-G-A", "O-W-A-S-P", "L-L-Ms", "C-T-O").
-   - NEVER read raw URLs or paper IDs aloud. Say "a new paper from OpenTrain" or "published in SIGCOMM".
-   - Keep individual speaker turns between 15 and 45 words each.
+   - Hyphenate technical acronyms phonetically so TTS pronounces them as letters: "N-I-C", "T-C-P", "C-V-E", "F-P-G-A", "R-D-M-A", "O-W-A-S-P", "L-L-Ms", "C-T-O", "B-G-P".
+   - Say natural spoken numbers: "ninety-nine point nine percent", "four hundred gigabits".
+   - NEVER read raw URLs or arXiv IDs aloud. Say "a new preprint from DeepMind" or "published in Nature Medicine".
+   - Ensure turns vary widely from 3 words up to 45 words.
 
 CURATED RESEARCH DATA TO DEBATE:
 Headline: ${draft.articleHeadline}

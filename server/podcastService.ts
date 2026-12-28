@@ -20,26 +20,57 @@ export const KOKORO_VOICES = {
     { id: 'am_michael', label: 'Michael (Pragmatic & Confident)' },
     { id: 'am_adam', label: 'Adam (Direct & Focused)' },
     { id: 'am_fenrir', label: 'Fenrir (Deep Resonant CTO)' },
-    { id: 'bm_george', label: 'George (British Architect)' },
+    { id: 'am_echo', label: 'Echo (Clear & Articulate)' },
+    { id: 'am_eric', label: 'Eric (Conversational Tech Host)' },
+    { id: 'am_liam', label: 'Liam (Smooth Systems Lead)' },
+    { id: 'am_onyx', label: 'Onyx (Deep & Authoritative)' },
+    { id: 'am_puck', label: 'Puck (Dynamic & Fast-Paced)' },
+    { id: 'bm_george', label: 'George (British Principal Architect)' },
+    { id: 'bm_daniel', label: 'Daniel (British Classic Broadcaster)' },
+    { id: 'bm_lewis', label: 'Lewis (British Academic Specialist)' },
   ],
   sam: [
     { id: 'af_heart', label: 'Heart (Natural, Expressive)' },
     { id: 'af_bella', label: 'Bella (Incisive & Clear)' },
     { id: 'af_sarah', label: 'Sarah (Energetic & Sharp)' },
-    { id: 'bf_emma', label: 'Emma (British Specialist)' },
+    { id: 'af_nicole', label: 'Nicole (Confident & Polished)' },
+    { id: 'af_sky', label: 'Sky (Bright & Analytical)' },
+    { id: 'af_alloy', label: 'Alloy (Modern & Direct)' },
+    { id: 'af_nova', label: 'Nova (Deep Research Fellow)' },
+    { id: 'af_jessica', label: 'Jessica (Measured & Professional)' },
+    { id: 'bf_emma', label: 'Emma (British Research Specialist)' },
+    { id: 'bf_isabella', label: 'Isabella (British Analytical Precision)' },
+    { id: 'bf_alice', label: 'Alice (British Academic Fellow)' },
+    { id: 'bf_lily', label: 'Lily (British Warm & Engaging)' },
   ],
 };
 
 export const EDGE_VOICES = {
   alex: [
-    { id: 'en-US-GuyNeural', label: 'Guy (US Broadcaster)' },
-    { id: 'en-US-AndrewNeural', label: 'Andrew (US Conversational)' },
+    { id: 'en-US-GuyNeural', label: 'Guy (US Broadcast Host)' },
+    { id: 'en-US-AndrewNeural', label: 'Andrew (US Conversational & Natural)' },
+    { id: 'en-US-ChristopherNeural', label: 'Christopher (Authoritative CTO)' },
+    { id: 'en-US-EricNeural', label: 'Eric (Casual Tech Lead)' },
+    { id: 'en-US-RogerNeural', label: 'Roger (Deep Resonant Engineer)' },
+    { id: 'en-US-BrianNeural', label: 'Brian (Crisp Technical Speaker)' },
     { id: 'en-GB-RyanNeural', label: 'Ryan (British Tech Host)' },
+    { id: 'en-GB-ThomasNeural', label: 'Thomas (British Principal Architect)' },
+    { id: 'en-CA-LiamNeural', label: 'Liam (Canadian Systems Lead)' },
+    { id: 'en-AU-WilliamNeural', label: 'William (Australian Infrastructure Lead)' },
+    { id: 'en-IN-PrabhatNeural', label: 'Prabhat (Global Enterprise Architect)' },
   ],
   sam: [
-    { id: 'en-US-JennyNeural', label: 'Jenny (US Analytical)' },
-    { id: 'en-US-AvaNeural', label: 'Ava (US Expressive)' },
+    { id: 'en-US-JennyNeural', label: 'Jenny (US Analytical & Crisp)' },
+    { id: 'en-US-AvaNeural', label: 'Ava (US Expressive & Engaging)' },
+    { id: 'en-US-EmmaNeural', label: 'Emma (US Deep Research Host)' },
+    { id: 'en-US-AnaNeural', label: 'Ana (US Fast-Paced & Sharp)' },
+    { id: 'en-US-MichelleNeural', label: 'Michelle (US Technical Interviewer)' },
     { id: 'en-GB-SoniaNeural', label: 'Sonia (British Research Specialist)' },
+    { id: 'en-GB-LibbyNeural', label: 'Libby (British Warm & Analytical)' },
+    { id: 'en-GB-MaisieNeural', label: 'Maisie (British Tech Journalist)' },
+    { id: 'en-CA-ClaraNeural', label: 'Clara (Canadian Data Scientist)' },
+    { id: 'en-AU-NatashaNeural', label: 'Natasha (Australian Quantum Specialist)' },
+    { id: 'en-IN-NeerjaNeural', label: 'Neerja (Global AI Researcher)' },
   ],
 };
 
@@ -197,14 +228,14 @@ export async function generatePodcastEpisode(options: {
   // Step 1: Write deep-dive conversational script with Gemini
   const script = await runPodcastScriptWriter(options.draft, options.papers, topic);
 
-  // Step 2: Generate 3 natural pause files for emotional rhythm
+  // Step 2: Generate natural stereo pause files for rhythm transitions
   const silenceFast = path.join(tmpDir, 'silence_fast.wav');
   const silenceNorm = path.join(tmpDir, 'silence_norm.wav');
   const silenceSlow = path.join(tmpDir, 'silence_slow.wav');
 
-  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '0.08', '-acodec', 'pcm_s16le', silenceFast]);
-  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '0.18', '-acodec', 'pcm_s16le', silenceNorm]);
-  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '0.40', '-acodec', 'pcm_s16le', silenceSlow]);
+  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', '0.04', '-acodec', 'pcm_s16le', silenceFast]);
+  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', '0.16', '-acodec', 'pcm_s16le', silenceNorm]);
+  execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', '0.36', '-acodec', 'pcm_s16le', silenceSlow]);
 
   // Step 3: Synthesize dialogue turns
   const processedDialogue: PodcastDialogueTurn[] = [];
@@ -221,7 +252,8 @@ export async function generatePodcastEpisode(options: {
     const speakerVoice = turn.speaker === 'Alex' ? alexVoice : samVoice;
     const turnId = `turn_${String(i).padStart(3, '0')}`;
     const turnExt = engine === 'kokoro' ? 'wav' : 'mp3';
-    const turnFile = path.join(tmpDir, `${turnId}.${turnExt}`);
+    const turnRaw = path.join(tmpDir, `${turnId}_raw.${turnExt}`);
+    const turnStaged = path.join(tmpDir, `${turnId}_staged.wav`);
 
     // Modulate speed based on emotion and pacing
     const isFast = turn.pacing === 'fast' || turn.emotion === 'excited' || turn.emotion === 'urgent';
@@ -232,21 +264,43 @@ export async function generatePodcastEpisode(options: {
     if (engine === 'kokoro') {
       try {
         const audio = await kokoroTts.generate(turn.text, { voice: speakerVoice, speed });
-        audio.save(turnFile);
+        audio.save(turnRaw);
       } catch (err) {
         console.warn(`Kokoro failed on turn ${i}, falling back to EdgeTTS:`, err);
         const { EdgeTTS } = await import('node-edge-tts');
         const fallbackVoice = turn.speaker === 'Alex' ? 'en-US-GuyNeural' : 'en-US-JennyNeural';
         const edge = new EdgeTTS({ voice: fallbackVoice, rate: edgeRate });
-        await edge.ttsPromise(turn.text, turnFile);
+        await edge.ttsPromise(turn.text, turnRaw);
       }
     } else {
       const { EdgeTTS } = await import('node-edge-tts');
       const edge = new EdgeTTS({ voice: speakerVoice, rate: edgeRate });
-      await edge.ttsPromise(turn.text, turnFile);
+      await edge.ttsPromise(turn.text, turnRaw);
     }
 
-    const duration = getAudioDuration(turnFile);
+    const rawDuration = getAudioDuration(turnRaw);
+
+    // Spatial soundstage placement:
+    // Alex sitting on Left (-12%), Sam sitting on Right (+12%)
+    // Apply micro-fades at edges to eliminate digital clicks
+    const panFilter =
+      turn.speaker === 'Alex'
+        ? 'pan=stereo|c0=0.88*c0|c1=0.68*c0'
+        : 'pan=stereo|c0=0.68*c0|c1=0.88*c0';
+
+    const safeFadeOutStart = Math.max(0, rawDuration - 0.025);
+    const audioFilters = `${panFilter},afade=t=in:ss=0:d=0.015,afade=t=out:st=${safeFadeOutStart.toFixed(3)}:d=0.025`;
+
+    execFileSync('ffmpeg', [
+      '-y',
+      '-i', turnRaw,
+      '-af', audioFilters,
+      '-ar', '44100',
+      '-ac', '2',
+      turnStaged,
+    ]);
+
+    const duration = getAudioDuration(turnStaged);
     processedDialogue.push({
       id: `${episodeId}_${i}`,
       speaker: turn.speaker,
@@ -259,28 +313,38 @@ export async function generatePodcastEpisode(options: {
       duration: Math.round(duration * 100) / 100,
     });
 
-    concatListLines.push(`file '${turnFile}'`);
+    concatListLines.push(`file '${turnStaged}'`);
 
-    // Choose rhythm-responsive pause between speakers
+    // Choose rhythm-responsive pause between speakers:
+    // Snappy 0.04s cut-in for interruptions / staccato volleys
+    // Contemplative 0.36s pause for questions or thoughtful scrutiny
+    // Crisp 0.16s for normal conversational turns
     let pauseFile = silenceNorm;
-    let pauseSeconds = 0.18;
-    if (turn.text.endsWith('?') || turn.emotion === 'thoughtful') {
+    let pauseSeconds = 0.16;
+    if (turn.text.endsWith('?') || turn.emotion === 'thoughtful' || turn.emotion === 'skeptical') {
       pauseFile = silenceSlow;
-      pauseSeconds = 0.40;
-    } else if (turn.text.endsWith('—') || turn.text.endsWith('-') || isFast) {
+      pauseSeconds = 0.36;
+    } else if (
+      turn.text.endsWith('—') ||
+      turn.text.endsWith('-') ||
+      isFast ||
+      turn.text.startsWith('Wait') ||
+      turn.text.startsWith('No') ||
+      turn.text.startsWith('Exactly')
+    ) {
       pauseFile = silenceFast;
-      pauseSeconds = 0.08;
+      pauseSeconds = 0.04;
     }
 
     concatListLines.push(`file '${pauseFile}'`);
     currentTime += duration + pauseSeconds;
   }
 
-  // Step 4: Stitch together into final MP3 with ffmpeg
+  // Step 4: Stitch dialogue turns, mix subtle analog studio room tone bed, and run Broadcast Mastering Chain
   const concatManifest = path.join(tmpDir, 'manifest.txt');
   fs.writeFileSync(concatManifest, concatListLines.join('\n'), 'utf8');
 
-  const finalMp3Path = path.join(PODCASTS_DIR, `${episodeId}.mp3`);
+  const speechRaw = path.join(tmpDir, 'speech_raw.wav');
   execFileSync('ffmpeg', [
     '-y',
     '-f',
@@ -290,6 +354,54 @@ export async function generatePodcastEpisode(options: {
     '-i',
     concatManifest,
     '-c:a',
+    'pcm_s16le',
+    '-ar',
+    '44100',
+    '-ac',
+    '2',
+    speechRaw,
+  ]);
+
+  const speechDuration = getAudioDuration(speechRaw);
+  const totalSecs = Math.max(1, Math.ceil(speechDuration) + 1);
+
+  // Generate subtle continuous pink-noise room tone bed (-54dB) to eliminate eerie digital zero silence
+  const roomToneFile = path.join(tmpDir, 'room_tone.wav');
+  execFileSync('ffmpeg', [
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    `anoisesrc=d=${totalSecs}:color=pink:amplitude=0.0008,lowpass=f=2200,volume=-54dB`,
+    '-ar',
+    '44100',
+    '-ac',
+    '2',
+    roomToneFile,
+  ]);
+
+  // Master via FFmpeg complex filter:
+  // 1. Layer room tone under dialogue
+  // 2. High-pass filter at 75Hz (removes synthetic rumble/clicks)
+  // 3. Gentle compressor for podcast vocal warmth
+  // 4. EBU R128 international broadcast standard loudness normalization (-16 LUFS)
+  const finalMp3Path = path.join(PODCASTS_DIR, `${episodeId}.mp3`);
+  const masteringFilter = [
+    '[0:a][1:a]amix=inputs=2:duration=first:weights=1.0 0.12[mixed]',
+    '[mixed]highpass=f=75,lowpass=f=16500,acompressor=threshold=-20dB:ratio=2.5:attack=15:release=120:makeup=2dB,loudnorm=I=-16:TP=-1.5:LRA=11[mastered]',
+  ].join(';');
+
+  execFileSync('ffmpeg', [
+    '-y',
+    '-i',
+    speechRaw,
+    '-i',
+    roomToneFile,
+    '-filter_complex',
+    masteringFilter,
+    '-map',
+    '[mastered]',
+    '-c:a',
     'libmp3lame',
     '-b:a',
     '192k',
@@ -298,7 +410,7 @@ export async function generatePodcastEpisode(options: {
     finalMp3Path,
   ]);
 
-  const totalDuration = Math.round(currentTime);
+  const totalDuration = Math.round(speechDuration);
 
   // Clean up tmp files
   try {
