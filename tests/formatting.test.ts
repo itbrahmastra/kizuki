@@ -30,8 +30,8 @@ describe('formatting utils', () => {
         breakthrough: 'Novel congestion control — cuts tail latency with microsecond telemetry.',
         strategicTakeaway: 'Reduces tail latency by 40% in large-scale LLM training clusters.',
       });
-      expect(post).toContain('Alice and Bob');
-      expect(post).toContain('ACM SIGCOMM 2026');
+      expect(post).not.toContain('Alice and Bob');
+      expect(post).not.toContain('Published in');
       expect(post).toContain(toUnicodeBold('Fast RDMA Fabric Routing'));
       expect(post).not.toContain('itbrahmastra');
       expect(post).not.toContain('—');
