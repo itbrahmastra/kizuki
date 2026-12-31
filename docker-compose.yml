@@ -17,7 +17,17 @@ services:
       - GEMINI_DRAFTER_MODEL=${GEMINI_DRAFTER_MODEL:-gemini-3.8-flash}
     volumes:
       - kizuki_data:/app/data
+    networks:
+      - default
+      - ingress-net
 
 volumes:
   kizuki_data:
     driver: local
+
+networks:
+  default:
+    driver: bridge
+  ingress-net:
+    name: ingress-net
+    external: true
