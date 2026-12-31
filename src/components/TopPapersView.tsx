@@ -19,6 +19,9 @@ const DOMAIN_FILTERS: Array<'All' | DomainKey> = [
   'AI & LLM',
   'Quantum Computing',
   'Medical & Healthcare AI',
+  'Robotics & Autonomous Systems',
+  'Privacy & Digital Rights',
+  'Distributed Systems & IT',
 ];
 
 export function getDomainBadgeClass(domain: DomainKey | string): string {
@@ -39,6 +42,12 @@ export function getDomainBadgeClass(domain: DomainKey | string): string {
       return 'bg-indigo-50 text-indigo-800 border-indigo-200';
     case 'Medical & Healthcare AI':
       return 'bg-teal-50 text-teal-800 border-teal-200';
+    case 'Robotics & Autonomous Systems':
+      return 'bg-orange-50 text-orange-800 border-orange-200';
+    case 'Privacy & Digital Rights':
+      return 'bg-cyan-50 text-cyan-800 border-cyan-200';
+    case 'Distributed Systems & IT':
+      return 'bg-blue-50 text-blue-800 border-blue-200';
     default:
       return 'bg-slate-100 text-slate-700 border-slate-200';
   }

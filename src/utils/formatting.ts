@@ -193,6 +193,14 @@ export function getDomainHashtags(domain: DomainKey | string): string[] {
       return ['#GenerativeAI', '#LLMs', '#ArtificialIntelligence', '#FrontierAI', '#TechResearch'];
     case 'Quantum Computing':
       return ['#QuantumComputing', '#QuantumTech', '#DeepTech', '#Physics', '#TechResearch'];
+    case 'Medical & Healthcare AI':
+      return ['#MedicalAI', '#HealthcareTech', '#BiomedicalResearch', '#ClinicalTrials', '#TechResearch'];
+    case 'Robotics & Autonomous Systems':
+      return ['#Robotics', '#RobotLearning', '#EmbodiedAI', '#AutonomousSystems', '#TechResearch'];
+    case 'Privacy & Digital Rights':
+      return ['#Privacy', '#DigitalRights', '#Cryptography', '#Surveillance', '#Security'];
+    case 'Distributed Systems & IT':
+      return ['#DistributedSystems', '#CloudArchitecture', '#SRE', '#SoftwareEngineering', '#TechResearch'];
     default:
       return ['#TechResearch', '#SoftwareEngineering', '#SystemsArchitecture'];
   }

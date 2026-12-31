@@ -30,39 +30,59 @@ const TIMEFRAMES = [
 
 const SUGGESTED_TOPICS = [
   {
-    label: 'All 7 Topics',
+    label: 'All Topics',
     value:
-      'Balanced coverage across all 7 topics: Networking (Cloudflare Radar, RIPE), Hacks & Zero-Days (Project Zero, Unit 42), Data Breaches (Krebs, The Record), ML & LLMs (JMLR, NeurIPS, Hugging Face, arXiv), Frontier AI (OpenAI, DeepMind, Anthropic), and AI Security (OWASP GenAI).',
+      'Balanced coverage across all domains: Networking, Hacks & Zero-Days, Data Breaches, ML & LLMs, Frontier AI, LLM Security, Quantum Computing, Medical & Healthcare AI, Robotics, and Privacy.',
+  },
+  {
+    label: 'Medical & Healthcare AI',
+    value:
+      'Biomedical foundation models, protein structure & molecular design, clinical diagnostic LLMs, AI drug discovery, and clinical trial results from Nature Medicine, JMIR, NEJM AI, and The Lancet Digital Health.',
+  },
+  {
+    label: 'Robotics & Embodied AI',
+    value:
+      'Humanoid robotics, vision-language-action (VLA) foundation models, robot learning, simulation-to-real transfer, SLAM, and physical manipulation from Science Robotics, IEEE RA-L, CoRL, RSS, and BAIR.',
+  },
+  {
+    label: 'Privacy & Digital Rights',
+    value:
+      'Digital privacy, commercial zero-click spyware forensics (Pegasus), applied cryptography, surveillance tech, and censorship evasion from EFF Deeplinks, Citizen Lab, Schneier on Security, and Tor Project.',
+  },
+  {
+    label: 'Quantum Computing',
+    value:
+      'Fault-tolerant quantum error correction, qLDPC codes, topological qubits, and quantum state teleportation from Nature Physics, PRX Quantum, Quantum Journal, and QST.',
   },
   {
     label: 'Hacks & Zero-Days',
     value:
-      'Zero-day vulnerabilities, active exploit techniques, and patch analysis from Google Project Zero, Unit 42, and CISA KEV.',
+      'Zero-day vulnerabilities, active exploit techniques, and patch analysis from Google Project Zero, Unit 42, PortSwigger, and CISA KEV.',
   },
   {
     label: 'Data Breaches',
     value:
-      'Major corporate/cloud data breaches, ransomware incident forensics, and exfiltration disclosures from Krebs on Security, The Record, and Verizon DBIR.',
+      'Major corporate/cloud data breaches, ransomware incident forensics, and credential compromise disclosures from Krebs on Security, The Record, BleepingComputer, and Troy Hunt.',
   },
   {
     label: 'ML & LLMs',
     value:
-      'Breakthrough machine learning architectures, reasoning models, and open-weights releases from JMLR, NeurIPS, ICML, arXiv, and Hugging Face.',
+      'Breakthrough machine learning architectures, reasoning models, and open-weights releases from JMLR, NeurIPS, ICML, arXiv, Microsoft Research, and Hugging Face.',
   },
   {
     label: 'Frontier AI Labs',
     value:
-      'Frontier model reasoning, test-time compute, and safety findings from OpenAI Research, Google DeepMind, and Anthropic.',
+      'Frontier model reasoning, test-time compute, and safety findings from OpenAI Research, Google DeepMind, Anthropic, and Meta FAIR.',
   },
   {
     label: 'LLM & AI Security',
     value:
-      'Adversarial attacks, prompt injection, model jailbreaks, and defense frameworks from OWASP GenAI and Google DeepMind Security.',
+      'Adversarial attacks, prompt injection, model jailbreaks, and defense frameworks from OWASP GenAI, Google DeepMind Security, and Simon Willison.',
   },
   {
-    label: 'Networking',
+    label: 'Networking & IT Systems',
     value:
-      'Internet infrastructure, BGP/RPKI security, and traffic anomaly forensics from Cloudflare Radar, RIPE Labs, and CAIDA.',
+      'Internet infrastructure, BGP/RPKI security, eBPF tracing, and distributed cloud resilience from Cloudflare Radar, RIPE Labs, CAIDA, APNIC, CNCF, and ACM Queue.',
   },
 ];
 
@@ -99,9 +119,7 @@ export function WorkflowRunPanel({
             Kizuki · Tech research to LinkedIn edition
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Searches Cloudflare Radar, Project Zero, Unit 42, Krebs, JMLR, NeurIPS, OpenAI,
-            DeepMind, Anthropic, Hugging Face, and top venues across networking, cybersecurity,
-            vulnerabilities, data breaches, ML/LLMs, and quantum computing.
+            Searches 67 top research venues across Medical &amp; Clinical AI (Nature Medicine, JMIR, NEJM AI), Robotics (Science Robotics, CoRL), ML/LLMs (JMLR, NeurIPS, OpenAI, DeepMind), Cybersecurity &amp; Zero-Days (Project Zero, Unit 42, PortSwigger), Data Breaches (Krebs, BleepingComputer), Privacy (EFF, Citizen Lab), Networking, and Quantum Computing.
           </p>
         </div>
 

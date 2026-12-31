@@ -105,6 +105,21 @@ export const TOPIC_DEFINITIONS = [
     label: 'Medical & Healthcare AI Breakthroughs',
     match: (d: string) => d.includes('med') || d.includes('health') || d.includes('clinic') || d.includes('bio'),
   },
+  {
+    id: 'Robotics & Autonomous Systems',
+    label: 'Robotics & Embodied AI',
+    match: (d: string) => d.includes('robot') || d.includes('embodied') || d.includes('kinematic'),
+  },
+  {
+    id: 'Privacy & Digital Rights',
+    label: 'Privacy & Cryptography',
+    match: (d: string) => d.includes('privac') || d.includes('spyware') || d.includes('tor'),
+  },
+  {
+    id: 'Distributed Systems & IT',
+    label: 'Distributed Systems & IT Architecture',
+    match: (d: string) => d.includes('distribut') || d.includes('cloud') || d.includes('architecture') || d.includes('sre'),
+  },
 ];
 
 export function getTopicsForPapers(papers: PaperItem[]): Array<{ id: string; label: string; count: number }> {

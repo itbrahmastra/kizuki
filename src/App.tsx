@@ -65,7 +65,7 @@ export default function App() {
 
   const [authorProfile, setAuthorProfile] = useState<AuthorProfile>({
     name: 'itbrahmastra',
-    headline: 'Principal Technology Leader · Networking, Security, AI & Quantum',
+    headline: 'Principal Technology Leader · AI, Systems, Security & Medicine',
     followersLabel: 'Executive Edition',
     avatarUrl: DEFAULT_AVATAR_URL,
     isLinkedInConnected: false,

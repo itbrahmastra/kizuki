@@ -6,7 +6,10 @@ export type DomainKey =
   | 'Machine Learning'
   | 'AI & LLM'
   | 'Quantum Computing'
-  | 'Medical & Healthcare AI';
+  | 'Medical & Healthcare AI'
+  | 'Robotics & Autonomous Systems'
+  | 'Privacy & Digital Rights'
+  | 'Distributed Systems & IT';
 
 export type WorkflowNodeId =
   | 'net_sec_scout'
@@ -208,7 +211,10 @@ export type SourceTopic =
   | 'AI'
   | 'LLM & AI Security'
   | 'Quantum Computing'
-  | 'Medical & Healthcare AI';
+  | 'Medical & Healthcare AI'
+  | 'Robotics & Autonomous Systems'
+  | 'Privacy & Digital Rights'
+  | 'Distributed Systems & IT';
 
 export type ScoutGroup = 'net_sec' | 'ai_quantum';
 
@@ -233,6 +239,9 @@ export const SOURCE_TOPICS: SourceTopic[] = [
   'LLM & AI Security',
   'Quantum Computing',
   'Medical & Healthcare AI',
+  'Robotics & Autonomous Systems',
+  'Privacy & Digital Rights',
+  'Distributed Systems & IT',
 ];
 
 export const DEFAULT_RESEARCH_SOURCES: ResearchSource[] = [
@@ -654,6 +663,225 @@ export const DEFAULT_RESEARCH_SOURCES: ResearchSource[] = [
     topic: 'Medical & Healthcare AI',
     scoutGroup: 'ai_quantum',
     focus: 'Digital medicine, clinical generative AI trials, and healthcare informatics',
+    enabled: true,
+  },
+
+  // --- Robotics & Autonomous Systems ---
+  {
+    id: 'src_science_robotics',
+    name: 'Science Robotics',
+    url: 'https://www.science.org/journal/scirobotics',
+    topic: 'Robotics & Autonomous Systems',
+    scoutGroup: 'ai_quantum',
+    focus: 'Humanoid robotics, autonomous locomotion, soft actuators, and surgical robotic systems',
+    enabled: true,
+  },
+  {
+    id: 'src_ieee_ral',
+    name: 'IEEE Robotics and Automation Letters (RA-L)',
+    url: 'https://www.ieee-ras.org/publications/ra-l',
+    topic: 'Robotics & Autonomous Systems',
+    scoutGroup: 'ai_quantum',
+    focus: 'Robot kinematics, visual-inertial SLAM, spatial manipulation, and sensor fusion',
+    enabled: true,
+  },
+  {
+    id: 'src_corl',
+    name: 'Conference on Robot Learning (CoRL)',
+    url: 'https://www.corl.org/',
+    topic: 'Robotics & Autonomous Systems',
+    scoutGroup: 'ai_quantum',
+    focus: 'Reinforcement learning for manipulation, imitation learning, and physical foundation models',
+    enabled: true,
+  },
+  {
+    id: 'src_rss',
+    name: 'Robotics: Science and Systems (RSS)',
+    url: 'https://roboticsconference.org/',
+    topic: 'Robotics & Autonomous Systems',
+    scoutGroup: 'ai_quantum',
+    focus: 'Foundational algorithmic robotics, non-linear dynamics, and multi-robot coordination',
+    enabled: true,
+  },
+  {
+    id: 'src_bair',
+    name: 'Berkeley AI Research (BAIR)',
+    url: 'https://bair.berkeley.edu/blog/',
+    topic: 'Robotics & Autonomous Systems',
+    scoutGroup: 'ai_quantum',
+    focus: 'Vision-language-action (VLA) models, robotic diffusion policies, and embodied AI',
+    enabled: true,
+  },
+
+  // --- Privacy & Digital Rights ---
+  {
+    id: 'src_eff_deeplinks',
+    name: 'EFF Deeplinks',
+    url: 'https://www.eff.org/deeplinks',
+    topic: 'Privacy & Digital Rights',
+    scoutGroup: 'net_sec',
+    focus: 'Digital privacy law, encryption policy, surveillance tech, and biometric safeguards',
+    enabled: true,
+  },
+  {
+    id: 'src_citizen_lab',
+    name: 'The Citizen Lab',
+    url: 'https://citizenlab.ca/',
+    topic: 'Privacy & Digital Rights',
+    scoutGroup: 'net_sec',
+    focus: 'Commercial zero-click spyware forensic investigations, Pegasus, and state surveillance',
+    enabled: true,
+  },
+  {
+    id: 'src_schneier',
+    name: 'Schneier on Security',
+    url: 'https://www.schneier.com/',
+    topic: 'Privacy & Digital Rights',
+    scoutGroup: 'net_sec',
+    focus: 'Applied cryptography analysis, security protocol economics, and intelligence policy',
+    enabled: true,
+  },
+  {
+    id: 'src_tor_blog',
+    name: 'The Tor Project Blog',
+    url: 'https://blog.torproject.org/',
+    topic: 'Privacy & Digital Rights',
+    scoutGroup: 'net_sec',
+    focus: 'Onion routing protocols, traffic analysis defenses, and anti-censorship systems',
+    enabled: true,
+  },
+
+  // --- Security & Threat Actor Intelligence ---
+  {
+    id: 'src_troy_hunt',
+    name: 'Troy Hunt / Have I Been Pwned',
+    url: 'https://www.troyhunt.com/',
+    topic: 'Data Breaches',
+    scoutGroup: 'net_sec',
+    focus: 'Credential stuffing analysis, corporate data dump forensics, and account hygiene',
+    enabled: true,
+  },
+  {
+    id: 'src_securelist',
+    name: 'Securelist (Kaspersky GReAT)',
+    url: 'https://securelist.com/',
+    topic: 'Security',
+    scoutGroup: 'net_sec',
+    focus: 'Nation-state APT reverse engineering, bootkit/firmware rootkits, and SCADA attacks',
+    enabled: true,
+  },
+  {
+    id: 'src_dark_reading',
+    name: 'Dark Reading',
+    url: 'https://www.darkreading.com/',
+    topic: 'Security',
+    scoutGroup: 'net_sec',
+    focus: 'Enterprise vulnerability advisories, cloud misconfigurations, and active exploits',
+    enabled: true,
+  },
+  {
+    id: 'src_sans_isc',
+    name: 'SANS Internet Storm Center',
+    url: 'https://isc.sans.edu/',
+    topic: 'Hacks & Vulnerabilities',
+    scoutGroup: 'net_sec',
+    focus: 'Honeypot telemetry, rapid port exploit spikes, and active packet scanning alerts',
+    enabled: true,
+  },
+
+  // --- Advanced Medical & Clinical Research ---
+  {
+    id: 'src_nejm_ai',
+    name: 'NEJM AI (New England Journal of Medicine)',
+    url: 'https://ai.nejm.org/',
+    topic: 'Medical & Healthcare AI',
+    scoutGroup: 'ai_quantum',
+    focus: 'Rigorous clinical validation of diagnostic foundation models and hospital deployment',
+    enabled: true,
+  },
+  {
+    id: 'src_lancet_dh',
+    name: 'The Lancet Digital Health',
+    url: 'https://www.thelancet.com/journals/landig/',
+    topic: 'Medical & Healthcare AI',
+    scoutGroup: 'ai_quantum',
+    focus: 'Global medical health algorithms, clinical safety metrics, and EHR predictive models',
+    enabled: true,
+  },
+  {
+    id: 'src_nature_biotech',
+    name: 'Nature Biotechnology',
+    url: 'https://www.nature.com/nbt/',
+    topic: 'Medical & Healthcare AI',
+    scoutGroup: 'ai_quantum',
+    focus: 'Computational protein design, CRISPR gene editing models, and synthetic biology',
+    enabled: true,
+  },
+
+  // --- Quantum Deep Physics ---
+  {
+    id: 'src_prx_quantum',
+    name: 'PRX Quantum (APS)',
+    url: 'https://journals.aps.org/prxquantum/',
+    topic: 'Quantum Computing',
+    scoutGroup: 'ai_quantum',
+    focus: 'Fault-tolerant topological error correction, superconducting qubits, and neutral atoms',
+    enabled: true,
+  },
+  {
+    id: 'src_quantum_journal',
+    name: 'Quantum Journal',
+    url: 'https://quantum-journal.org/',
+    topic: 'Quantum Computing',
+    scoutGroup: 'ai_quantum',
+    focus: 'Diamond open-access peer-reviewed quantum algorithms and computational complexity',
+    enabled: true,
+  },
+  {
+    id: 'src_npj_quantum',
+    name: 'npj Quantum Information',
+    url: 'https://www.nature.com/npjqi/',
+    topic: 'Quantum Computing',
+    scoutGroup: 'ai_quantum',
+    focus: 'Quantum networking, photonic state teleportation, and quantum key distribution',
+    enabled: true,
+  },
+
+  // --- Distributed Systems & IT Architecture ---
+  {
+    id: 'src_acm_queue',
+    name: 'ACM Queue',
+    url: 'https://queue.acm.org/',
+    topic: 'Distributed Systems & IT',
+    scoutGroup: 'net_sec',
+    focus: 'Distributed consensus algorithms, memory barriers, real-world systems architecture',
+    enabled: true,
+  },
+  {
+    id: 'src_usenix_login',
+    name: 'USENIX ;login:',
+    url: 'https://www.usenix.org/publications/login',
+    topic: 'Distributed Systems & IT',
+    scoutGroup: 'net_sec',
+    focus: 'SRE architectures, kernel eBPF tracing, scalable storage engines, and cloud reliability',
+    enabled: true,
+  },
+  {
+    id: 'src_aws_architecture',
+    name: 'AWS Architecture Blog',
+    url: 'https://aws.amazon.com/blogs/architecture/',
+    topic: 'Distributed Systems & IT',
+    scoutGroup: 'net_sec',
+    focus: 'Multi-region active-active architectures, cellular cloud design, and partition tolerance',
+    enabled: true,
+  },
+  {
+    id: 'src_netflix_tech',
+    name: 'Netflix Technology Blog',
+    url: 'https://netflixtechblog.com/',
+    topic: 'Distributed Systems & IT',
+    scoutGroup: 'net_sec',
+    focus: 'Chaos engineering, terabit media streaming pipelines, and microservice resiliency',
     enabled: true,
   },
 ];

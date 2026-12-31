@@ -291,8 +291,16 @@ Domains to cover:
    - Topics: Major corporate/infrastructure data breaches, identity and credential compromises, ransomware campaign forensics, exfiltration vectors, threat actor attribution.
    - Priority sources & venues: Krebs on Security (krebsonsecurity.com), The Record Media (therecord.media), Verizon Data Breach Investigations Report (DBIR), Dark Reading.
 
+4. Privacy & Digital Rights:
+   - Topics: Digital privacy, applied cryptography, end-to-end encryption, commercial spyware (Pegasus), metadata surveillance, and anonymous networking.
+   - Priority sources & venues: EFF Deeplinks (eff.org/deeplinks), The Citizen Lab (citizenlab.ca), Schneier on Security (schneier.com), Tor Project Blog (blog.torproject.org).
+
+5. Distributed Systems & IT Infrastructure:
+   - Topics: Distributed consensus, multi-region database replication, SRE architectures, eBPF kernel tracing, and large-scale cloud resilience.
+   - Priority sources & venues: ACM Queue (queue.acm.org), USENIX ;login: (usenix.org/publications/login), AWS Architecture Blog, Netflix TechBlog.
+
 PRIORITIZE THESE CONFIGURED RESEARCH WEBSITES:
-${sourcesBlock || 'Cloudflare Radar, RIPE Labs, CAIDA, Google Project Zero, Unit 42, CISA, NIST, Cisco Talos, Google Threat Intelligence, Microsoft Security, Krebs on Security, The Record, Verizon DBIR.'}
+${sourcesBlock || 'Cloudflare Radar, RIPE Labs, CAIDA, Google Project Zero, Unit 42, CISA, NIST, Cisco Talos, Google Threat Intelligence, Microsoft Security, Krebs on Security, The Record, Verizon DBIR, PortSwigger, DFIR Report, BleepingComputer, EFF Deeplinks, Citizen Lab, Schneier on Security, ACM Queue.'}
 
 Additional user focus: ${focusPrompt || 'Balanced coverage across networking, active vulnerabilities, and major data breach investigations.'}
 
@@ -354,12 +362,16 @@ Domains to cover:
 
 4. Medical Research, Clinical Trials & Healthcare AI:
    - Topics: Biomedical foundation models, protein structure & molecular design, clinical diagnostic LLMs, AI-driven drug discovery, medical imaging breakthroughs, and peer-reviewed clinical trials.
-   - Priority sources & venues: Nature Medicine (nature.com/nm), Journal of Medical Internet Research / JMIR (jmir.org), The Lancet Digital Health, NEJM AI.
+   - Priority sources & venues: Nature Medicine (nature.com/nm), Journal of Medical Internet Research / JMIR (jmir.org), The Lancet Digital Health, NEJM AI, Nature Biotechnology.
+
+5. Robotics & Embodied Autonomous Systems:
+   - Topics: Humanoid robotics, vision-language-action (VLA) foundation models, robot learning, simulation-to-real transfer, SLAM, and embodied manipulation.
+   - Priority sources & venues: Science Robotics (science.org/journal/scirobotics), IEEE RA-L, CoRL (corl.org), RSS (roboticsconference.org), Berkeley AI Research (BAIR - bair.berkeley.edu).
 
 PRIORITIZE THESE CONFIGURED RESEARCH WEBSITES:
-${sourcesBlock || 'JMLR, NeurIPS, ICML, arXiv, OpenAI Research, Google DeepMind, Anthropic Research, Hugging Face, EleutherAI, OWASP GenAI, Google DeepMind Security, Nature Quantum, Nature Medicine, JMIR.'}
+${sourcesBlock || 'JMLR, NeurIPS, ICML, arXiv, OpenAI Research, Google DeepMind, Anthropic Research, Hugging Face, EleutherAI, OWASP GenAI, Google DeepMind Security, Nature Quantum, Nature Medicine, JMIR, Science Robotics, IEEE RA-L, CoRL, NEJM AI, PRX Quantum, Quantum Journal.'}
 
-Additional user focus: ${focusPrompt || 'Balanced coverage across frontier ML/LLM models, AI vulnerabilities, medical AI, and quantum.'}
+Additional user focus: ${focusPrompt || 'Balanced coverage across frontier ML/LLM models, AI vulnerabilities, medical AI, robotics, and quantum.'}
 
 For each verified item published between ${window.startIso} and ${window.endIso}, include:
 - Exact Title
@@ -372,7 +384,7 @@ For each verified item published between ${window.startIso} and ${window.endIso}
   const interaction = await withRetry(() => ai.interactions.create({
     model: getScoutModel(),
     system_instruction:
-      `You are a technical Research Scout covering Machine Learning, AI, LLMs, AI Security, Quantum Computing, and Medical/Healthcare AI. Today is ${window.endReadable} (${window.endIso}). Only report items published strictly between ${window.startIso} and ${window.endIso}. Reject any article from earlier dates. Always return exact deep article URLs grounded in live Google Search results. Never invent papers, dates, or homepage URLs. Never use em-dashes ("—").`,
+      `You are a technical Research Scout covering Machine Learning, AI, LLMs, AI Security, Quantum Computing, Medical AI, and Robotics. Today is ${window.endReadable} (${window.endIso}). Only report items published strictly between ${window.startIso} and ${window.endIso}. Reject any article from earlier dates. Always return exact deep article URLs grounded in live Google Search results. Never invent papers, dates, or homepage URLs. Never use em-dashes ("—").`,
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
@@ -394,10 +406,22 @@ const VALID_DOMAINS: DomainKey[] = [
   'AI & LLM',
   'Quantum Computing',
   'Medical & Healthcare AI',
+  'Robotics & Autonomous Systems',
+  'Privacy & Digital Rights',
+  'Distributed Systems & IT',
 ];
 
 function normalizeDomain(value: string): DomainKey {
   const lower = (value || '').toLowerCase();
+  if (lower.includes('robot') || lower.includes('embodied') || lower.includes('kinematic') || lower.includes('actuator')) {
+    return 'Robotics & Autonomous Systems';
+  }
+  if (lower.includes('privac') || lower.includes('spyware') || lower.includes('tor') || lower.includes('surveillance')) {
+    return 'Privacy & Digital Rights';
+  }
+  if (lower.includes('distribut') || lower.includes('sre') || lower.includes('cloud arch') || lower.includes('consensus')) {
+    return 'Distributed Systems & IT';
+  }
   if (lower.includes('med') || lower.includes('health') || lower.includes('clinic') || lower.includes('bio')) {
     return 'Medical & Healthcare AI';
   }

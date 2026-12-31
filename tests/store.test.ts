@@ -24,11 +24,12 @@ describe('sanitizeExternalUrl', () => {
 });
 
 describe('DEFAULT_RESEARCH_SOURCES', () => {
-  it('contains expected sources including medical and intelligence feeds', () => {
-    expect(DEFAULT_RESEARCH_SOURCES.length).toBeGreaterThanOrEqual(44);
+  it('contains expected sources including medical, robotics, privacy, and IT feeds', () => {
+    expect(DEFAULT_RESEARCH_SOURCES.length).toBeGreaterThanOrEqual(67);
     expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name === 'Nature Medicine')).toBe(true);
-    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('JMIR'))).toBe(true);
-    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('PortSwigger'))).toBe(true);
-    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('DFIR'))).toBe(true);
+    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('Science Robotics'))).toBe(true);
+    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('EFF Deeplinks'))).toBe(true);
+    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('ACM Queue'))).toBe(true);
+    expect(DEFAULT_RESEARCH_SOURCES.some((s) => s.name.includes('PRX Quantum'))).toBe(true);
   });
 });
