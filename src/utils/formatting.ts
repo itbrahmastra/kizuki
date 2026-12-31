@@ -441,9 +441,35 @@ export function formatArticleHtml(draft: LinkedInDraft): string {
 }
 
 export async function copyTextReliable(text: string): Promise<boolean> {
+  // Preserve empty line breaks for LinkedIn editor paste:
+  // LinkedIn collapses empty lines if they only contain \n\n.
+  // Using zero-width space (\u200B) on empty lines forces LinkedIn to keep the line break!
+  const plainText = text.replace(/\n\s*\n/g, '\n\u200B\n');
+
+  // Convert plain text with paragraphs and links into clean HTML for rich paste
+  const htmlParagraphs = text
+    .split(/\n\s*\n/)
+    .map((p) => {
+      const escaped = escapeHtml(p).replace(/\n/g, '<br>');
+      const linked = escaped.replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1">$1</a>',
+      );
+      return `<p>${linked}</p>`;
+    })
+    .join('');
+
   try {
+    if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+      const item = new ClipboardItem({
+        'text/plain': new Blob([plainText], { type: 'text/plain' }),
+        'text/html': new Blob([htmlParagraphs], { type: 'text/html' }),
+      });
+      await navigator.clipboard.write([item]);
+      return true;
+    }
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(plainText);
       return true;
     }
   } catch {
@@ -451,7 +477,7 @@ export async function copyTextReliable(text: string): Promise<boolean> {
   }
   try {
     const textarea = document.createElement('textarea');
-    textarea.value = text;
+    textarea.value = plainText;
     textarea.setAttribute('readonly', '');
     textarea.style.position = 'fixed';
     textarea.style.opacity = '0';

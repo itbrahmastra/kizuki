@@ -98,12 +98,7 @@ export function LinkedInPreview({
   };
 
   const handleCopyPost = async () => {
-    const text = formatFeedPostText(draft, {
-      boldHook: true,
-      includeHashtags: true,
-      includeSources: true,
-      papers,
-    });
+    const text = fullFormattedFeedPost;
     const ok = await copyTextReliable(text);
     if (ok) {
       setCopiedPost(true);
@@ -671,7 +666,7 @@ export function LinkedInPreview({
                           </div>
                         </div>
                         <div className="px-4 pb-3 text-xs sm:text-[13px] text-[#191919] leading-relaxed whitespace-pre-wrap break-words font-sans">
-                          {spotlightText}
+                          {renderLinkedText(spotlightText)}
                         </div>
                         {safe && (
                           <a
