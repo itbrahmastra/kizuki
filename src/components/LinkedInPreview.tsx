@@ -4,6 +4,7 @@ import {
   Copy,
   ExternalLink,
   Globe,
+  Image as ImageIcon,
   ListChecks,
   MessageSquare,
   Monitor,
@@ -59,7 +60,7 @@ export function LinkedInPreview({
   const [imageError, setImageError] = useState<Record<string, boolean>>({});
 
   const fullFormattedFeedPost = formatFeedPostText(draft, {
-    boldHook: false,
+    boldHook: true,
     includeHashtags: true,
     includeSources: true,
     papers,
@@ -74,9 +75,31 @@ export function LinkedInPreview({
     .map((h) => `#${h.replace(/^#+/, '').replace(/\s+/g, '')}`)
     .join(' ');
 
+  const renderLinkedText = (text: string) => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = text.split(urlRegex);
+
+    return parts.map((part, idx) => {
+      if (part.match(urlRegex)) {
+        return (
+          <a
+            key={idx}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0A66C2] hover:underline font-normal break-all"
+          >
+            {part}
+          </a>
+        );
+      }
+      return part;
+    });
+  };
+
   const handleCopyPost = async () => {
     const text = formatFeedPostText(draft, {
-      boldHook: false,
+      boldHook: true,
       includeHashtags: true,
       includeSources: true,
       papers,
@@ -426,6 +449,20 @@ export function LinkedInPreview({
                       </button>
                     </div>
 
+                    {draft.coverImageUrl && (
+                      <a
+                        href={draft.coverImageUrl}
+                        download="kizuki-cover-image.jpg"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Download cover image to attach to your LinkedIn post"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors cursor-pointer"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5 text-slate-500" />
+                        <span>Save Image</span>
+                      </a>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => void handleCopyPost()}
@@ -462,8 +499,20 @@ export function LinkedInPreview({
                       </div>
                     </div>
                     <div className="px-4 pb-3 text-xs sm:text-[13px] text-[#191919] leading-relaxed whitespace-pre-wrap break-words font-sans">
-                      {fullFormattedFeedPost}
+                      {renderLinkedText(fullFormattedFeedPost)}
                     </div>
+
+                    {/* Rich Cover Image Attachment */}
+                    {draft.coverImageUrl && (
+                      <div className="border-t border-[#E0DFDC] bg-slate-100 overflow-hidden">
+                        <img
+                          src={draft.coverImageUrl}
+                          alt={draft.articleHeadline}
+                          className="w-full aspect-[1.91/1] object-cover"
+                        />
+                      </div>
+                    )}
+
                     {topPaperUrl && (
                       <a
                         href={safeHref(topPaperUrl)}

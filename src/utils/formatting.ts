@@ -125,45 +125,77 @@ export function formatFeedPostText(
     papers?: PaperItem[];
   },
 ): string {
-  const boldHook = options?.boldHook ?? false;
+  const boldHook = options?.boldHook ?? true;
   const includeHashtags = options?.includeHashtags ?? true;
   const includeSources = options?.includeSources ?? true;
-  let body = stripEmDashes(draft.feedPost.trim().replace(/\*\*(.*?)\*\*/g, '$1'));
+  let rawBody = stripEmDashes(draft.feedPost.trim().replace(/\*\*(.*?)\*\*/g, '$1'));
 
-  if (boldHook) {
-    const lines = body.split('\n');
-    const firstNonEmpty = lines.findIndex((line) => line.trim().length > 0);
-    if (firstNonEmpty >= 0 && lines[firstNonEmpty].length <= 180) {
-      lines[firstNonEmpty] = toUnicodeBold(lines[firstNonEmpty]);
-      body = lines.join('\n');
+  // Separate paragraphs with clean double newlines
+  const rawParagraphs = rawBody.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const formattedParagraphs: string[] = [];
+
+  for (let i = 0; i < rawParagraphs.length; i++) {
+    let p = rawParagraphs[i];
+
+    // Strip any trailing signature lines like "\n\n- Name"
+    p = p.replace(/\n+\s*[\u2014-]\s*[A-Z][A-Za-z .]{1,40}$/i, '').trim();
+
+    if (boldHook && i === 0 && p.length <= 260) {
+      // Bold opening hook paragraph in Unicode bold
+      p = toUnicodeBold(p);
+    } else if (boldHook) {
+      // Bold subheadings like "Key findings..." or "Takeaways:"
+      if (/^(key findings|takeaways|core findings|summary|observations):?/i.test(p)) {
+        p = toUnicodeBold(p.endsWith(':') ? p : `${p}:`);
+      } else {
+        // Bold bullet labels: "- Label: text" -> "• 𝗟𝗮𝗯𝗲𝗹: text"
+        const lines = p.split('\n');
+        const formattedLines = lines.map((line) => {
+          const bulletMatch = line.match(/^(\s*[-•*]\s*)([^:\n]{2,35}:)(.*)$/);
+          if (bulletMatch) {
+            const label = bulletMatch[2].trim();
+            const rest = bulletMatch[3].trim();
+            return `• ${toUnicodeBold(label)} ${rest}`;
+          }
+          return line;
+        });
+        p = formattedLines.join('\n');
+      }
     }
+
+    if (p) formattedParagraphs.push(p);
   }
 
-  // Strip any trailing signature lines like "\n\n- Name"
-  body = body.replace(/\n+\s*[\u2014-]\s*[A-Z][A-Za-z .]{1,40}$/i, '').trim();
+  let body = formattedParagraphs.join('\n\n');
 
-  // Always include direct original article links when the post body does not already contain URLs
+  // Always include clean, compact original article links without bloated titles
   if (includeSources && !/https?:\/\//i.test(body)) {
-    const sourceLines: string[] = [];
     const candidates =
       options?.papers && options.papers.length > 0
-        ? options.papers.map((p) => ({ title: p.title, url: safeHref(p.url) }))
-        : draft.sections.map((s) => ({ title: s.heading, url: safeHref(s.url) }));
+        ? options.papers.map((p) => ({
+            venue: p.venue ? p.venue.split('/')[0].split(',')[0].trim() : getHostname(p.url),
+            url: safeHref(p.url),
+          }))
+        : draft.sections.map((s) => ({
+            venue: getHostname(s.url),
+            url: safeHref(s.url),
+          }));
 
     const unique = new Map<string, string>();
     for (const c of candidates) {
       if (c.url && !unique.has(c.url)) {
-        unique.set(c.url, stripEmDashes(c.title));
+        unique.set(c.url, c.venue || getHostname(c.url));
       }
       if (unique.size >= 4) break;
     }
 
-    for (const [url, title] of unique.entries()) {
-      sourceLines.push(`- ${title}: ${url}`);
-    }
-
-    if (sourceLines.length > 0) {
-      body = `${body}\n\nOriginal articles:\n${sourceLines.join('\n')}`;
+    if (unique.size > 0) {
+      const sourceLines: string[] = [];
+      for (const [url, venue] of unique.entries()) {
+        sourceLines.push(`• ${venue}: ${url}`);
+      }
+      const sourcesHeading = boldHook ? toUnicodeBold('Sources:') : 'Sources:';
+      body = `${body}\n\n${sourcesHeading}\n${sourceLines.join('\n')}`;
     }
   }
 
@@ -211,43 +243,52 @@ export function formatPaperSpotlightPost(
   section?: ArticleSection,
 ): string {
   const domain = paper.domain;
-  const heading = stripEmDashes(`${domain}: ${paper.title}`);
+  const cleanTitle = stripEmDashes(paper.title);
+  const heading = toUnicodeBold(`Breakthrough in ${domain}: ${cleanTitle}`);
 
   // Detail narrative from article section or paper breakthrough
-  const detail = stripEmDashes(
+  const rawDetail = stripEmDashes(
     section?.summary && section.summary.trim().length > 0
       ? section.summary.trim()
       : paper.breakthrough?.trim() || '',
   );
 
-  // Multi-point technical findings
+  // Multi-point technical findings with bold labels
   const takeaways: string[] = [];
   if (section?.takeaways && section.takeaways.length > 0) {
     for (const t of section.takeaways) {
-      if (t.trim()) takeaways.push(`- ${stripEmDashes(t.trim())}`);
+      if (t.trim()) {
+        const text = stripEmDashes(t.trim());
+        const match = text.match(/^([^:\n]{2,30}:)(.*)$/);
+        if (match) {
+          takeaways.push(`• ${toUnicodeBold(match[1].trim())} ${match[2].trim()}`);
+        } else {
+          takeaways.push(`• ${text}`);
+        }
+      }
     }
   } else {
     if (paper.breakthrough) {
-      takeaways.push(`- Core Finding: ${stripEmDashes(paper.breakthrough.trim())}`);
+      takeaways.push(`• ${toUnicodeBold('Core Innovation:')} ${stripEmDashes(paper.breakthrough.trim())}`);
     }
     if (paper.strategicTakeaway) {
-      takeaways.push(`- Practical Impact: ${stripEmDashes(paper.strategicTakeaway.trim())}`);
+      takeaways.push(`• ${toUnicodeBold('Systems Impact:')} ${stripEmDashes(paper.strategicTakeaway.trim())}`);
     }
   }
 
   const takeawaysBlock =
     takeaways.length > 0
-      ? `\n\nKey Technical Findings:\n${takeaways.join('\n')}`
+      ? `\n\n${toUnicodeBold('Key Technical Findings & Methodology:')}\n${takeaways.join('\n')}`
       : '';
 
   const strategicBlock =
     paper.strategicTakeaway
-      ? `\n\nStrategic Takeaway for Engineering Leaders:\n${stripEmDashes(paper.strategicTakeaway.trim())}`
+      ? `\n\n${toUnicodeBold('Strategic Takeaway for Engineering Leaders:')}\n${stripEmDashes(paper.strategicTakeaway.trim())}`
       : '';
 
   const articleUrl = safeHref(paper.url) || safeHref(section?.url);
   const linkBlock = articleUrl
-    ? `\n\nRead the original article:\n${articleUrl}`
+    ? `\n\n${toUnicodeBold('Read the original article:')}\n${articleUrl}`
     : '';
 
   const hashtags = getDomainHashtags(domain).join(' ');
@@ -258,7 +299,7 @@ export function formatPaperSpotlightPost(
 Published in ${stripEmDashes(paper.venue)} (${stripEmDashes(paper.publishedDate)})
 Authors: ${stripEmDashes(paper.authors)}
 
-${detail}${takeawaysBlock}${strategicBlock}${linkBlock}
+${rawDetail}${takeawaysBlock}${strategicBlock}${linkBlock}
 
 ${hashtags}`.trim(),
   );
