@@ -25,7 +25,7 @@ interface ManualCopyKitProps {
 }
 
 export function ManualCopyKit({ draft, papers }: ManualCopyKitProps) {
-  const [boldHook, setBoldHook] = useState(true);
+  const [boldHook, setBoldHook] = useState(false);
   const [statusKey, setStatusKey] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
@@ -39,7 +39,12 @@ export function ManualCopyKit({ draft, papers }: ManualCopyKitProps) {
   };
 
   const handleCopyPost = async () => {
-    const text = formatFeedPostText(draft, { boldHook, includeHashtags: true });
+    const text = formatFeedPostText(draft, {
+      boldHook,
+      includeHashtags: true,
+      includeSources: true,
+      papers,
+    });
     const ok = await copyTextReliable(text);
     flash('post', ok ? 'Feed post copied. Paste directly into LinkedIn.' : 'Copy blocked by browser.');
   };
@@ -51,14 +56,14 @@ export function ManualCopyKit({ draft, papers }: ManualCopyKitProps) {
     } else if (result === 'plain') {
       flash('article', 'Plain-text article copied (browser limited rich HTML paste).');
     } else {
-      flash('article', 'Copy blocked—try Download .md below.');
+      flash('article', 'Copy blocked. Try Download .md below.');
     }
   };
 
   const handleCopyFirstComment = async () => {
     const text = formatFirstCommentSources(draft, papers);
     const ok = await copyTextReliable(text);
-    flash('comment', ok ? 'All 10 source links copied for your 1st comment.' : 'Copy blocked by browser.');
+    flash('comment', ok ? 'All source links copied for your 1st comment.' : 'Copy blocked by browser.');
   };
 
   const handleDownloadCover = async () => {

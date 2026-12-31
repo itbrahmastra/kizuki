@@ -1,4 +1,5 @@
 import type { ArticleSection, DomainKey, LinkedInDraft, PaperItem, ScheduleMode } from '../shared/types.ts';
+import { stripEmDashes } from '../shared/dateWindow.ts';
 
 export function isTrustedOAuthOrigin(origin: string): boolean {
   return origin === window.location.origin;
@@ -117,11 +118,17 @@ export function formatScheduleModeLabel(mode: ScheduleMode): string {
 
 export function formatFeedPostText(
   draft: LinkedInDraft,
-  options?: { boldHook?: boolean; includeHashtags?: boolean },
+  options?: {
+    boldHook?: boolean;
+    includeHashtags?: boolean;
+    includeSources?: boolean;
+    papers?: PaperItem[];
+  },
 ): string {
   const boldHook = options?.boldHook ?? false;
   const includeHashtags = options?.includeHashtags ?? true;
-  let body = draft.feedPost.trim().replace(/\*\*(.*?)\*\*/g, '$1');
+  const includeSources = options?.includeSources ?? true;
+  let body = stripEmDashes(draft.feedPost.trim().replace(/\*\*(.*?)\*\*/g, '$1'));
 
   if (boldHook) {
     const lines = body.split('\n');
@@ -132,8 +139,33 @@ export function formatFeedPostText(
     }
   }
 
-  // Strip any trailing signature lines like "\n\n— Name"
-  body = body.replace(/\n+\s*—\s*.*$/i, '').trim();
+  // Strip any trailing signature lines like "\n\n- Name"
+  body = body.replace(/\n+\s*[\u2014-]\s*[A-Z][A-Za-z .]{1,40}$/i, '').trim();
+
+  // Always include direct original article links when the post body does not already contain URLs
+  if (includeSources && !/https?:\/\//i.test(body)) {
+    const sourceLines: string[] = [];
+    const candidates =
+      options?.papers && options.papers.length > 0
+        ? options.papers.map((p) => ({ title: p.title, url: safeHref(p.url) }))
+        : draft.sections.map((s) => ({ title: s.heading, url: safeHref(s.url) }));
+
+    const unique = new Map<string, string>();
+    for (const c of candidates) {
+      if (c.url && !unique.has(c.url)) {
+        unique.set(c.url, stripEmDashes(c.title));
+      }
+      if (unique.size >= 4) break;
+    }
+
+    for (const [url, title] of unique.entries()) {
+      sourceLines.push(`- ${title}: ${url}`);
+    }
+
+    if (sourceLines.length > 0) {
+      body = `${body}\n\nOriginal articles:\n${sourceLines.join('\n')}`;
+    }
+  }
 
   if (includeHashtags && !body.includes('#') && draft.hashtags.length > 0) {
     const tags = draft.hashtags
@@ -142,7 +174,7 @@ export function formatFeedPostText(
     body = `${body}\n\n${tags}`;
   }
 
-  return body;
+  return stripEmDashes(body);
 }
 
 export function getDomainHashtags(domain: DomainKey | string): string[] {
@@ -171,52 +203,57 @@ export function formatPaperSpotlightPost(
   section?: ArticleSection,
 ): string {
   const domain = paper.domain;
-  const heading = toUnicodeBold(`Breakthrough in ${domain}: ${paper.title}`);
+  const heading = stripEmDashes(`${domain}: ${paper.title}`);
 
   // Detail narrative from article section or paper breakthrough
-  const detail =
+  const detail = stripEmDashes(
     section?.summary && section.summary.trim().length > 0
       ? section.summary.trim()
-      : paper.breakthrough?.trim() || '';
+      : paper.breakthrough?.trim() || '',
+  );
 
   // Multi-point technical findings
   const takeaways: string[] = [];
   if (section?.takeaways && section.takeaways.length > 0) {
     for (const t of section.takeaways) {
-      if (t.trim()) takeaways.push(`• ${t.trim()}`);
+      if (t.trim()) takeaways.push(`- ${stripEmDashes(t.trim())}`);
     }
   } else {
     if (paper.breakthrough) {
-      takeaways.push(`• Core Innovation: ${paper.breakthrough.trim()}`);
+      takeaways.push(`- Core Finding: ${stripEmDashes(paper.breakthrough.trim())}`);
     }
     if (paper.strategicTakeaway) {
-      takeaways.push(`• Architecture & Systems Impact: ${paper.strategicTakeaway.trim()}`);
+      takeaways.push(`- Practical Impact: ${stripEmDashes(paper.strategicTakeaway.trim())}`);
     }
   }
 
   const takeawaysBlock =
     takeaways.length > 0
-      ? `\n\nKey Technical Findings & Methodology:\n${takeaways.join('\n')}`
+      ? `\n\nKey Technical Findings:\n${takeaways.join('\n')}`
       : '';
 
   const strategicBlock =
     paper.strategicTakeaway
-      ? `\n\nStrategic Takeaway for Engineering Leaders:\n${paper.strategicTakeaway.trim()}`
+      ? `\n\nStrategic Takeaway for Engineering Leaders:\n${stripEmDashes(paper.strategicTakeaway.trim())}`
       : '';
+
+  const articleUrl = safeHref(paper.url) || safeHref(section?.url);
+  const linkBlock = articleUrl
+    ? `\n\nRead the original article:\n${articleUrl}`
+    : '';
 
   const hashtags = getDomainHashtags(domain).join(' ');
 
-  return `${heading}
+  return stripEmDashes(
+    `${heading}
 
-Published in ${paper.venue} (${paper.publishedDate})
-Authors: ${paper.authors}
+Published in ${stripEmDashes(paper.venue)} (${stripEmDashes(paper.publishedDate)})
+Authors: ${stripEmDashes(paper.authors)}
 
-${detail}${takeawaysBlock}${strategicBlock}
+${detail}${takeawaysBlock}${strategicBlock}${linkBlock}
 
-Read the full research paper:
-${paper.url}
-
-${hashtags}`.trim();
+${hashtags}`.trim(),
+  );
 }
 
 export function formatFirstCommentSources(
@@ -244,39 +281,40 @@ export function formatFirstCommentSources(
 
 export function formatArticleMarkdown(draft: LinkedInDraft): string {
   const lines: string[] = [
-    `# ${draft.articleHeadline}`,
+    `# ${stripEmDashes(draft.articleHeadline)}`,
     '',
-    `*${draft.articleSubtitle}*`,
+    `*${stripEmDashes(draft.articleSubtitle)}*`,
     '',
     `Reading time: ${draft.readTimeMinutes} min`,
     '',
-    draft.openingEssay,
+    stripEmDashes(draft.openingEssay),
     '',
     '---',
     '',
   ];
 
   for (const sec of draft.sections) {
-    lines.push(`## ${sec.rank}. ${sec.heading}`);
-    lines.push(`*${sec.domain} · ${sec.citationLine}*`);
+    lines.push(`## ${sec.rank}. ${stripEmDashes(sec.heading)}`);
+    lines.push(`*${sec.domain} · ${stripEmDashes(sec.citationLine)}*`);
     lines.push('');
-    lines.push(sec.summary);
+    lines.push(stripEmDashes(sec.summary));
     lines.push('');
     for (const t of sec.takeaways) {
-      lines.push(`- ${t}`);
+      lines.push(`- ${stripEmDashes(t)}`);
     }
-    if (sec.url) {
+    const safe = safeHref(sec.url);
+    if (safe) {
       lines.push('');
-      lines.push(`Source: ${sec.url}`);
+      lines.push(`Original article: ${safe}`);
     }
     lines.push('');
   }
 
   lines.push('---');
   lines.push('');
-  lines.push(draft.closingReflection);
+  lines.push(stripEmDashes(draft.closingReflection));
   lines.push('');
-  lines.push(`**Discussion:** ${draft.discussionPrompt}`);
+  lines.push(`**Discussion:** ${stripEmDashes(draft.discussionPrompt)}`);
   lines.push('');
   lines.push(draft.hashtags.map((h) => `#${h.replace(/^#+/, '')}`).join(' '));
   return lines.join('\n');
@@ -284,27 +322,27 @@ export function formatArticleMarkdown(draft: LinkedInDraft): string {
 
 export function formatArticlePlainText(draft: LinkedInDraft): string {
   const lines: string[] = [
-    draft.articleHeadline,
-    draft.articleSubtitle,
+    stripEmDashes(draft.articleHeadline),
+    stripEmDashes(draft.articleSubtitle),
     `Reading time: ${draft.readTimeMinutes} min`,
     '',
-    draft.openingEssay,
+    stripEmDashes(draft.openingEssay),
     '',
   ];
   for (const sec of draft.sections) {
-    lines.push(`${sec.rank}. ${sec.heading}`);
-    lines.push(`${sec.domain} · ${sec.citationLine}`);
-    lines.push(sec.summary);
+    lines.push(`${sec.rank}. ${stripEmDashes(sec.heading)}`);
+    lines.push(`${sec.domain} · ${stripEmDashes(sec.citationLine)}`);
+    lines.push(stripEmDashes(sec.summary));
     for (const t of sec.takeaways) {
-      lines.push(`• ${t}`);
+      lines.push(`- ${stripEmDashes(t)}`);
     }
     const safe = safeHref(sec.url);
-    if (safe) lines.push(`Source: ${safe}`);
+    if (safe) lines.push(`Original article: ${safe}`);
     lines.push('');
   }
-  lines.push(draft.closingReflection);
+  lines.push(stripEmDashes(draft.closingReflection));
   lines.push('');
-  lines.push(draft.discussionPrompt);
+  lines.push(stripEmDashes(draft.discussionPrompt));
   lines.push('');
   lines.push(draft.hashtags.map((h) => `#${h.replace(/^#+/, '')}`).join(' '));
   return lines.join('\n');
@@ -315,37 +353,37 @@ export function formatArticlePlainText(draft: LinkedInDraft): string {
  */
 export function formatArticleHtml(draft: LinkedInDraft): string {
   const parts: string[] = [
-    `<h1>${escapeHtml(draft.articleHeadline)}</h1>`,
-    `<p><em>${escapeHtml(draft.articleSubtitle)}</em></p>`,
+    `<h1>${escapeHtml(stripEmDashes(draft.articleHeadline))}</h1>`,
+    `<p><em>${escapeHtml(stripEmDashes(draft.articleSubtitle))}</em></p>`,
     `<p><strong>${escapeHtml(String(draft.readTimeMinutes))} min read</strong></p>`,
   ];
 
-  for (const para of draft.openingEssay.split(/\n{2,}/)) {
+  for (const para of stripEmDashes(draft.openingEssay).split(/\n{2,}/)) {
     const clean = para.trim();
     if (clean) parts.push(`<p>${escapeHtml(clean)}</p>`);
   }
 
   for (const sec of draft.sections) {
-    parts.push(`<h2>${sec.rank}. ${escapeHtml(sec.heading)}</h2>`);
-    parts.push(`<p><em>${escapeHtml(sec.domain)} · ${escapeHtml(sec.citationLine)}</em></p>`);
-    parts.push(`<p>${escapeHtml(sec.summary)}</p>`);
+    parts.push(`<h2>${sec.rank}. ${escapeHtml(stripEmDashes(sec.heading))}</h2>`);
+    parts.push(`<p><em>${escapeHtml(sec.domain)} · ${escapeHtml(stripEmDashes(sec.citationLine))}</em></p>`);
+    parts.push(`<p>${escapeHtml(stripEmDashes(sec.summary))}</p>`);
     if (sec.takeaways.length > 0) {
       parts.push('<ul>');
       for (const t of sec.takeaways) {
-        parts.push(`<li>${escapeHtml(t)}</li>`);
+        parts.push(`<li>${escapeHtml(stripEmDashes(t))}</li>`);
       }
       parts.push('</ul>');
     }
     const safe = safeHref(sec.url);
     if (safe) {
       parts.push(
-        `<p>Source: <a href="${escapeHtml(safe)}">${escapeHtml(getHostname(safe))}</a></p>`,
+        `<p>Original article: <a href="${escapeHtml(safe)}">${escapeHtml(safe)}</a></p>`,
       );
     }
   }
 
-  parts.push(`<p>${escapeHtml(draft.closingReflection)}</p>`);
-  parts.push(`<p><strong>Discussion:</strong> ${escapeHtml(draft.discussionPrompt)}</p>`);
+  parts.push(`<p>${escapeHtml(stripEmDashes(draft.closingReflection))}</p>`);
+  parts.push(`<p><strong>Discussion:</strong> ${escapeHtml(stripEmDashes(draft.discussionPrompt))}</p>`);
   const tags = draft.hashtags
     .map((h) => `#${escapeHtml(h.replace(/^#+/, '').replace(/\s+/g, ''))}`)
     .join(' ');

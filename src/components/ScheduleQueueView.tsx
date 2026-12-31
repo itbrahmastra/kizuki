@@ -199,7 +199,11 @@ export function ScheduleQueueView({
                     onClick={() =>
                       void handleCopyText(
                         `${post.id}_post`,
-                        formatFeedPostText(post.draft, { boldHook: true, includeHashtags: true }),
+                        formatFeedPostText(post.draft, {
+                          boldHook: false,
+                          includeHashtags: true,
+                          includeSources: true,
+                        }),
                       )
                     }
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap cursor-pointer"

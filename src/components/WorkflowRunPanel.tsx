@@ -10,6 +10,7 @@ interface WorkflowRunPanelProps {
   nodes: WorkflowNodeProgress[];
   savedRuns: WorkflowRun[];
   activeRunId: string | null;
+  paperCount?: number;
   onChangeTimeframe: (value: string) => void;
   onChangeFocusPrompt: (value: string) => void;
   onChangeTone: (value: string) => void;
@@ -24,7 +25,7 @@ const TIMEFRAMES = [
   'past 30 days',
   'past 90 days',
   'past 6 months',
-  'past 12 months (2025–2026)',
+  'past 12 months',
 ];
 
 const SUGGESTED_TOPICS = [
@@ -66,9 +67,9 @@ const SUGGESTED_TOPICS = [
 ];
 
 const TONES = [
-  'Executive CTO — incisive, technically grounded, zero buzzword fluff',
-  'Principal Systems Architect — deeply technical with concrete architectural tradeoffs',
-  'Board-ready Strategist — concise business implications and investment outlook',
+  'Executive CTO: clear, direct, technically grounded, plain English',
+  'Principal Systems Architect: concise, deeply technical, concrete tradeoffs',
+  'Board-ready Strategist: brief business impact and clear priorities',
 ];
 
 export function WorkflowRunPanel({
@@ -80,6 +81,7 @@ export function WorkflowRunPanel({
   nodes,
   savedRuns,
   activeRunId,
+  paperCount,
   onChangeTimeframe,
   onChangeFocusPrompt,
   onChangeTone,
@@ -175,7 +177,7 @@ export function WorkflowRunPanel({
           >
             {TONES.map((t) => (
               <option key={t} value={t}>
-                {t.split(' — ')[0]}
+                {t.split(': ')[0]}
               </option>
             ))}
           </select>
@@ -278,7 +280,7 @@ export function WorkflowRunPanel({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="text-xs font-semibold text-emerald-950">
-              Research Curation Complete · 11 Publication Posts Ready to Copy
+              Research Curation Complete · {paperCount ? `${paperCount + 1} Publication Posts Ready to Copy` : 'Posts Ready to Copy'}
             </span>
           </div>
           <div className="flex items-center gap-2">

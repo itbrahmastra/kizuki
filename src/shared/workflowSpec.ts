@@ -34,7 +34,7 @@ export const WORKFLOW_UPGRADES: WorkflowUpgradeNote[] = [
 
 export const UPGRADED_WORKFLOW_JSON = {
   id: 'tech_research_linkedin_publisher_f87c',
-  name: 'Kizuki — Tech Research Curation & LinkedIn Publisher',
+  name: 'Kizuki: Tech Research Curation & LinkedIn Publisher',
   description:
     'Scouts publications, intelligence reports, and releases across Networking, Cybersecurity, Hacks & Zero-Day Vulnerabilities, Data Breaches, Machine Learning, Frontier AI, LLMs, and Quantum Computing with live Google Search grounding, curates the top 10 breakthrough papers, drafts an executive LinkedIn post and article, renders an interactive preview with human scheduling approval, and dispatches via LinkedIn OAuth 2.0 API.',
   mode: 'custom_studio',

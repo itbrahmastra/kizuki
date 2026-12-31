@@ -8,6 +8,12 @@ import type {
   ScoutSource,
 } from '../src/shared/types.ts';
 import { COVER_OPTIONS } from '../src/shared/types.ts';
+import {
+  getTimeframeWindow,
+  isHomepageOnlyUrl,
+  isPaperWithinTimeframe,
+  stripEmDashes,
+} from '../src/shared/dateWindow.ts';
 import { sanitizeExternalUrl } from './store.ts';
 
 function getAiClient(): GoogleGenAI {
@@ -80,10 +86,57 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3): Promise<T> {
   }
 }
 
-function extractCitations(steps: unknown): ScoutSource[] {
+async function resolveGroundingRedirectUrl(rawUrl: string): Promise<string> {
+  const safe = sanitizeExternalUrl(rawUrl);
+  if (!safe) return '';
+  let parsed: URL;
+  try {
+    parsed = new URL(safe);
+  } catch {
+    return '';
+  }
+  if (!parsed.hostname.includes('vertexaisearch.cloud.google.com')) {
+    return safe;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const resp = await fetch(safe, {
+      method: 'HEAD',
+      redirect: 'follow',
+      signal: controller.signal,
+    });
+    const finalUrl = sanitizeExternalUrl(resp.url);
+    if (finalUrl && !finalUrl.includes('vertexaisearch.cloud.google.com')) {
+      return finalUrl;
+    }
+  } catch {
+    // Try GET with manual redirect fallback if HEAD is blocked
+    try {
+      const resp = await fetch(safe, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+      const location = resp.headers.get('location');
+      const resolved = location ? sanitizeExternalUrl(location) : '';
+      if (resolved && !resolved.includes('vertexaisearch.cloud.google.com')) {
+        return resolved;
+      }
+    } catch {
+      // Keep original URL if redirect resolution times out
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
+  return safe;
+}
+
+async function extractCitations(steps: unknown): Promise<ScoutSource[]> {
   const seen = new Set<string>();
-  const sources: ScoutSource[] = [];
-  if (!Array.isArray(steps)) return sources;
+  const rawSources: ScoutSource[] = [];
+  if (!Array.isArray(steps)) return rawSources;
   for (const step of steps) {
     if (step && typeof step === 'object' && (step as { type?: string }).type === 'model_output') {
       const content = (step as { content?: unknown }).content;
@@ -103,7 +156,7 @@ function extractCitations(steps: unknown): ScoutSource[] {
               const safeUrl = sanitizeExternalUrl(rawUrl);
               if (safeUrl && !seen.has(safeUrl)) {
                 seen.add(safeUrl);
-                sources.push({ title, url: safeUrl });
+                rawSources.push({ title, url: safeUrl });
               }
             }
           }
@@ -111,7 +164,61 @@ function extractCitations(steps: unknown): ScoutSource[] {
       }
     }
   }
-  return sources;
+
+  // Resolve Google grounding redirect URLs to real original article links (limit concurrency)
+  const resolvedSources: ScoutSource[] = [];
+  const finalSeen = new Set<string>();
+  const toResolve = rawSources.slice(0, 30);
+  const settled = await Promise.all(
+    toResolve.map(async (src) => ({
+      title: src.title,
+      url: await resolveGroundingRedirectUrl(src.url),
+    })),
+  );
+  for (const src of settled) {
+    if (src.url && !finalSeen.has(src.url)) {
+      finalSeen.add(src.url);
+      resolvedSources.push(src);
+    }
+  }
+  return resolvedSources;
+}
+
+const WRITING_STYLE_RULES = `WRITING STYLE RULES (STRICT):
+- Write in plain, crisp, clear, direct, professional technical English.
+- NEVER use em-dashes ("—"), en-dashes as separators (" – "), or double-hyphens ("--"). Use periods, commas, colons, or parentheses instead.
+- Do not use buzzwords, hype, or fancy filler words (avoid: "inflection point", "convergence", "existential", "unprecedented", "systematically", "landscape", "paradigm", "watershed", "underscore", "testament", "delve", "tapestry", "revolutionize", "game-changer", "crucial", "imperative", "holistic", "seamless", "robust", "cutting-edge", "groundbreaking", "realm", "utilize").
+- Prefer short sentences and concrete technical facts: specific CVEs, protocols, metrics, benchmarks, architectures, and fixes.`;
+
+function sanitizePaper(paper: PaperItem): PaperItem {
+  return {
+    ...paper,
+    title: stripEmDashes(paper.title.trim()),
+    authors: stripEmDashes(paper.authors.trim()),
+    venue: stripEmDashes(paper.venue.trim()),
+    publishedDate: stripEmDashes(paper.publishedDate.trim()),
+    breakthrough: stripEmDashes(paper.breakthrough.trim()),
+    strategicTakeaway: stripEmDashes(paper.strategicTakeaway.trim()),
+  };
+}
+
+function sanitizeDraft(draft: LinkedInDraft): LinkedInDraft {
+  return {
+    ...draft,
+    feedPost: stripEmDashes(draft.feedPost.trim()).replace(/\n+\s*-\s*$/gm, '').trim(),
+    articleHeadline: stripEmDashes(draft.articleHeadline.trim()),
+    articleSubtitle: stripEmDashes(draft.articleSubtitle.trim()),
+    openingEssay: stripEmDashes(draft.openingEssay.trim()),
+    sections: draft.sections.map((sec) => ({
+      ...sec,
+      heading: stripEmDashes(sec.heading.trim()),
+      citationLine: stripEmDashes(sec.citationLine.trim()),
+      summary: stripEmDashes(sec.summary.trim()),
+      takeaways: sec.takeaways.map((t) => stripEmDashes(t.trim())).filter(Boolean),
+    })),
+    closingReflection: stripEmDashes(draft.closingReflection.trim()),
+    discussionPrompt: stripEmDashes(draft.discussionPrompt.trim()),
+  };
 }
 
 function parseJsonResponse<T>(text: string | undefined, fallbackMsg: string): T {
@@ -146,7 +253,7 @@ function formatSourcesBlock(sources: ResearchSource[]): string {
   for (const [topic, list] of byTopic.entries()) {
     lines.push(`${topic}:`);
     for (const src of list) {
-      lines.push(`- ${src.name} (${src.url}) — ${src.focus}`);
+      lines.push(`- ${src.name} (${src.url}): ${src.focus}`);
     }
   }
   return lines.join('\n');
@@ -158,11 +265,20 @@ export async function runNetSecScout(
   enabledSources: ResearchSource[] = [],
 ): Promise<ScoutResult> {
   const ai = getAiClient();
+  const window = getTimeframeWindow(timeframe);
   const sourcesBlock = formatSourcesBlock(
     enabledSources.filter((s) => s.scoutGroup === 'net_sec'),
   );
-  const prompt = `Search the live web for recent high-impact peer-reviewed papers, vulnerability disclosures, threat intelligence reports, and infrastructure research (${timeframe}) across:
+  const prompt = `Today is ${window.endReadable} (${window.endIso}).
+Search the live web for peer-reviewed papers, vulnerability disclosures, threat intelligence reports, and infrastructure research published STRICTLY between ${window.startReadable} (${window.startIso}) and ${window.endReadable} (${window.endIso}) (window: ${window.label}).
 
+STRICT DATE RULE:
+- Include ONLY items actually published on or after ${window.startIso} (use search operators like after:${window.startIso}).
+- Do NOT include older articles from 2024, 2025, or earlier months before ${window.startIso}, even if they are famous.
+- Verify the exact publication date (YYYY-MM-DD or Month DD, YYYY) from the article page or URL.
+- Return ONLY the exact deep original article URL (never a bare site homepage like https://krebsonsecurity.com/ or https://therecord.media/).
+
+Domains to cover:
 1. Computer Networking & Internet Infrastructure:
    - Topics: Terabit/800G-1.6T optical switching, BGP/RPKI routing security, SRv6, RDMA/RoCEv2 & AI Ethernet fabrics, programmable data planes, internet topology & outage analytics, LEO satellite routing.
    - Priority sources & venues: Cloudflare Radar (radar.cloudflare.com), RIPE Labs (labs.ripe.net), CAIDA (caida.org), IEEE ComSoc, ACM SIGCOMM, NSDI, IEEE/ACM Transactions on Networking, IETF.
@@ -173,33 +289,33 @@ export async function runNetSecScout(
 
 3. Data Breaches & Threat Actor Forensics:
    - Topics: Major corporate/infrastructure data breaches, identity and credential compromises, ransomware campaign forensics, exfiltration vectors, threat actor attribution.
-   - Priority sources & venues: Krebs on Security (krebsonsecurity.com), The Record Media (therecord.media), Verizon Data Breach Investigations Report (DBIR - verizon.com/business/resources/reports/dbir/), Dark Reading.
+   - Priority sources & venues: Krebs on Security (krebsonsecurity.com), The Record Media (therecord.media), Verizon Data Breach Investigations Report (DBIR), Dark Reading.
 
 PRIORITIZE THESE CONFIGURED RESEARCH WEBSITES:
 ${sourcesBlock || 'Cloudflare Radar, RIPE Labs, CAIDA, Google Project Zero, Unit 42, CISA, NIST, Cisco Talos, Google Threat Intelligence, Microsoft Security, Krebs on Security, The Record, Verizon DBIR.'}
 
 Additional user focus: ${focusPrompt || 'Balanced coverage across networking, active vulnerabilities, and major data breach investigations.'}
 
-Find at least 8 distinct, real, verifiable publications, reports, or articles. For each item include:
+For each verified item published between ${window.startIso} and ${window.endIso}, include:
 - Exact Title
 - Authors or Research Organization
-- Publication Venue & Date
-- Direct verified URL
-- Core Technical Innovation / Breach Root Cause
-- Strategic/Engineering Impact for technology leaders.`;
+- Publication Venue & Exact Publication Date (Month DD, YYYY or YYYY-MM-DD)
+- Direct deep original article URL (must point to the specific article, not a homepage)
+- Core Technical Fact / Root Cause (plain, concise, no jargon)
+- Practical Engineering Impact.`;
 
   const interaction = await withRetry(() => ai.interactions.create({
     model: getScoutModel(),
     system_instruction:
-      'You are an expert Research Scout covering Computer Networking, Cybersecurity, Hacks & Vulnerabilities, and Data Breaches. Always ground every paper/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including Cloudflare Radar, RIPE Labs, CAIDA, Google Project Zero, Unit 42, CISA, NIST, Cisco Talos, Google GTI, Krebs on Security, and The Record. Never invent papers or placeholder URLs.',
+      `You are a technical Research Scout covering Networking, Cybersecurity, Vulnerabilities, and Data Breaches. Today is ${window.endReadable} (${window.endIso}). Only report items published strictly between ${window.startIso} and ${window.endIso}. Reject any article from earlier dates. Always return exact deep article URLs grounded in live Google Search results. Never invent papers, dates, or homepage URLs. Never use em-dashes ("—").`,
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
   }));
 
-  const sources = extractCitations(interaction.steps);
+  const sources = await extractCitations(interaction.steps);
   return {
-    summaryText: interaction.output_text || '',
+    summaryText: stripEmDashes(interaction.output_text || ''),
     sources,
   };
 }
@@ -210,11 +326,20 @@ export async function runAiQuantumScout(
   enabledSources: ResearchSource[] = [],
 ): Promise<ScoutResult> {
   const ai = getAiClient();
+  const window = getTimeframeWindow(timeframe);
   const sourcesBlock = formatSourcesBlock(
     enabledSources.filter((s) => s.scoutGroup === 'ai_quantum'),
   );
-  const prompt = `Search the live web for recent high-impact peer-reviewed articles, preprints, technical reports, and breakthroughs (${timeframe}) in:
+  const prompt = `Today is ${window.endReadable} (${window.endIso}).
+Search the live web for peer-reviewed articles, preprints, technical reports, and breakthroughs published STRICTLY between ${window.startReadable} (${window.startIso}) and ${window.endReadable} (${window.endIso}) (window: ${window.label}).
 
+STRICT DATE RULE:
+- Include ONLY items actually published on or after ${window.startIso} (use search operators like after:${window.startIso}).
+- Do NOT include older articles from 2024, 2025, or earlier months before ${window.startIso}, even if they are famous.
+- Verify the exact publication date (YYYY-MM-DD or Month DD, YYYY) from the article page, arXiv date, or URL.
+- Return ONLY the exact deep original article URL (never a bare site homepage like https://arxiv.org/ or https://openai.com/).
+
+Domains to cover:
 1. Machine Learning, AI & Frontier LLMs:
    - Topics: Frontier reasoning models, test-time compute scaling, speculative decoding, state-space/MoE hybrid architectures, mechanistic interpretability, neuromorphic computing, foundational model releases.
    - Priority sources & venues: JMLR (jmlr.org), NeurIPS (neurips.cc), ICML (icml.cc), ICLR, Nature Machine Intelligence, arXiv (cs.LG, cs.AI, cs.CL - arxiv.org), OpenAI Research (openai.com/research), Google DeepMind (deepmind.google/research), Anthropic Research (anthropic.com/research), Hugging Face (huggingface.co), EleutherAI (eleuther.ai), Meta FAIR.
@@ -236,26 +361,26 @@ ${sourcesBlock || 'JMLR, NeurIPS, ICML, arXiv, OpenAI Research, Google DeepMind,
 
 Additional user focus: ${focusPrompt || 'Balanced coverage across frontier ML/LLM models, AI vulnerabilities, medical AI, and quantum.'}
 
-Find at least 8 distinct, real, verifiable papers or major publications. For each item include:
+For each verified item published between ${window.startIso} and ${window.endIso}, include:
 - Exact Title
 - Authors or Research Organization
-- Publication Venue & Date
-- Direct verified URL
-- Core Technical Innovation
-- Strategic/Practical Implications for engineering leaders.`;
+- Publication Venue & Exact Publication Date (Month DD, YYYY or YYYY-MM-DD)
+- Direct deep original article URL (must point to the specific article or paper, not a homepage)
+- Core Technical Fact (plain, concise, no jargon)
+- Practical Engineering Impact.`;
 
   const interaction = await withRetry(() => ai.interactions.create({
     model: getScoutModel(),
     system_instruction:
-      'You are an expert Research Scout covering Machine Learning, AI, LLMs, AI Security, Quantum Computing, and Medical/Healthcare AI breakthroughs. Always ground every paper/model/report title, venue, and URL strictly in live Google Search results. Prioritize reputable sources including Nature Medicine, JMIR, JMLR, NeurIPS, ICML, arXiv, OpenAI, Google DeepMind, Anthropic, Hugging Face, EleutherAI, and OWASP GenAI. Never invent papers or placeholder URLs.',
+      `You are a technical Research Scout covering Machine Learning, AI, LLMs, AI Security, Quantum Computing, and Medical/Healthcare AI. Today is ${window.endReadable} (${window.endIso}). Only report items published strictly between ${window.startIso} and ${window.endIso}. Reject any article from earlier dates. Always return exact deep article URLs grounded in live Google Search results. Never invent papers, dates, or homepage URLs. Never use em-dashes ("—").`,
     input: prompt,
     tools: [{ type: 'google_search' }],
     store: false,
   }));
 
-  const sources = extractCitations(interaction.steps);
+  const sources = await extractCitations(interaction.steps);
   return {
-    summaryText: interaction.output_text || '',
+    summaryText: stripEmDashes(interaction.output_text || ''),
     sources,
   };
 }
@@ -316,23 +441,39 @@ export async function runTop10Curator(
   netSec: ScoutResult,
   aiQuantum: ScoutResult,
   focusPrompt: string,
+  timeframe = 'past 30 days',
 ): Promise<PaperItem[]> {
   const ai = getAiClient();
-  const sourceList = [...netSec.sources, ...aiQuantum.sources]
+  const window = getTimeframeWindow(timeframe);
+  const allSources = [...netSec.sources, ...aiQuantum.sources];
+  const deepSources = allSources.filter((s) => !isHomepageOnlyUrl(s.url));
+  const sourceList = (deepSources.length > 0 ? deepSources : allSources)
     .slice(0, 40)
-    .map((s, idx) => `${idx + 1}. ${s.title} — ${s.url}`)
+    .map((s, idx) => `${idx + 1}. ${s.title}: ${s.url}`)
     .join('\n');
 
-  const input = `Evaluate the parallel scout findings below and select EXACTLY 10 definitive breakthrough publications spanning the target fields:
-- Networking (e.g., Cloudflare Radar, RIPE Labs, CAIDA, SIGCOMM, IEEE ComSoc)
-- Cybersecurity & Threat Intel (e.g., Google GTI, Cisco Talos, Microsoft, USENIX Security)
-- Hacks, Zero-Days & Vulnerabilities (e.g., Google Project Zero, Unit 42, CISA, NIST)
-- Data Breaches & Forensics (e.g., Krebs on Security, The Record, Verizon DBIR)
-- Machine Learning (e.g., JMLR, NeurIPS, ICML)
-- Frontier AI & LLMs (e.g., OpenAI Research, Google DeepMind, Anthropic, Hugging Face, EleutherAI, arXiv)
-- AI Security & Safety (e.g., OWASP GenAI, DeepMind Security) or Quantum Computing
+  const input = `Today is ${window.endReadable} (${window.endIso}).
+Evaluate the parallel scout findings below and select up to 10 verified publications published STRICTLY between ${window.startReadable} (${window.startIso}) and ${window.endReadable} (${window.endIso}) (window: ${window.label}).
 
-User focus: ${focusPrompt || 'Frontier convergence across networking, vulnerabilities, data breaches, frontier AI/LLMs, and computing.'}
+STRICT DATE GATE (CRITICAL):
+- EXCLUDE any paper, report, or article published before ${window.startIso}.
+- Do NOT include 2024 or 2025 articles when the window is "${window.label}".
+- If fewer than 10 verified items were published inside ${window.startIso} to ${window.endIso}, return ONLY the verified recent items (do NOT pad with old articles).
+- Check the publication date and the URL date (for example /2024/12/ or arXiv IDs starting with 2412 or 2512).
+
+URL REQUIREMENT (CRITICAL):
+- Every item MUST include its exact deep original article URL pointing to that specific article or paper (never a bare homepage like https://arxiv.org/ or https://krebsonsecurity.com/).
+
+Target fields:
+- Networking (Cloudflare Radar, RIPE Labs, CAIDA, SIGCOMM, IEEE ComSoc)
+- Cybersecurity & Threat Intel (Google GTI, Cisco Talos, Microsoft, USENIX Security)
+- Hacks, Zero-Days & Vulnerabilities (Google Project Zero, Unit 42, CISA, NIST)
+- Data Breaches & Forensics (Krebs on Security, The Record, Verizon DBIR)
+- Machine Learning (JMLR, NeurIPS, ICML)
+- Frontier AI & LLMs (OpenAI Research, Google DeepMind, Anthropic, Hugging Face, EleutherAI, arXiv)
+- AI Security & Safety (OWASP GenAI, DeepMind Security) or Quantum Computing
+
+User focus: ${focusPrompt || 'Balanced coverage across networking, vulnerabilities, data breaches, ML/LLMs, and quantum.'}
 
 NETWORKING, SECURITY, HACKS & BREACHES SCOUT FINDINGS:
 ${netSec.summaryText}
@@ -340,16 +481,18 @@ ${netSec.summaryText}
 MACHINE LEARNING, AI, LLMS, AI SECURITY & QUANTUM SCOUT FINDINGS:
 ${aiQuantum.summaryText}
 
-VERIFIED GROUNDED URLS FROM SEARCH (use these exact URLs whenever matching):
-${sourceList || 'Use only verified URLs present in the scout findings above.'}
+VERIFIED GROUNDED URLS FROM SEARCH (use the exact matching deep article URL):
+${sourceList || 'Use only verified deep article URLs present in the scout findings above.'}
 
-Criteria: technical novelty, venue credibility, real-world disruption, and strategic relevance for CTOs / Principal Engineers.
-Rank from 1 (highest strategic impact) to 10. Ensure every url is a real https:// link from the scout findings above.`;
+${WRITING_STYLE_RULES}
+
+Criteria: technical substance, source credibility, and practical relevance for engineers.
+Rank from 1 (highest relevance) to N. Use exact publication date format (e.g. "${window.endReadable}").`;
 
   const interaction = await withRetry(() => ai.interactions.create({
     model: getCuratorModel(),
     system_instruction:
-      'You are a Principal Research Editor curating a CTO-level frontier technology digest. Return strictly valid JSON matching the requested schema. Never fabricate URLs or paper titles.',
+      `You are a technical Research Editor. Today is ${window.endReadable} (${window.endIso}). Exclude all publications older than ${window.startIso}. Never include bare homepage URLs or invented links. Write plain, crisp, jargon-free technical summaries with zero em-dashes ("—"). Return strictly valid JSON matching the requested schema.`,
     input,
     store: false,
     response_format: {
@@ -397,22 +540,37 @@ Rank from 1 (highest strategic impact) to 10. Ensure every url is a real https:/
     'Curator did not return valid top-10 JSON.',
   );
 
-  const fallbackUrls = [...netSec.sources, ...aiQuantum.sources].map((s) => s.url);
-
-  return (parsed.papers || []).slice(0, 10).map((paper, i) => {
-    const safeUrl = sanitizeExternalUrl(paper.url) || fallbackUrls[i] || 'https://arxiv.org';
-    return {
+  const rawItems = (parsed.papers || []).slice(0, 10).map((paper, i) => {
+    const cleanUrl = sanitizeExternalUrl(paper.url);
+    return sanitizePaper({
       rank: i + 1,
       domain: normalizeDomain(paper.domain),
-      title: paper.title.trim(),
-      authors: paper.authors.trim(),
-      venue: paper.venue.trim(),
-      publishedDate: paper.publishedDate.trim(),
-      url: safeUrl,
-      breakthrough: paper.breakthrough.trim(),
-      strategicTakeaway: paper.strategicTakeaway.trim(),
-    };
+      title: paper.title,
+      authors: paper.authors,
+      venue: paper.venue,
+      publishedDate: paper.publishedDate,
+      url: cleanUrl,
+      breakthrough: paper.breakthrough,
+      strategicTakeaway: paper.strategicTakeaway,
+    });
   });
+
+  // Deterministic server-side date gate: drop any paper outside the selected timeframe
+  const dateFiltered = rawItems.filter((paper) => isPaperWithinTimeframe(paper, window));
+  // Prefer items with valid deep article URLs
+  const withValidUrls = dateFiltered.filter((paper) => Boolean(paper.url) && !isHomepageOnlyUrl(paper.url));
+  const finalPapers = withValidUrls.length > 0 ? withValidUrls : dateFiltered;
+
+  if (finalPapers.length === 0) {
+    throw new Error(
+      `No verified articles were found inside the selected window (${window.startIso} to ${window.endIso}). Outdated results were filtered out. Try widening the research window (for example "past 7 days" or "past 30 days").`,
+    );
+  }
+
+  return finalPapers.map((paper, i) => ({
+    ...paper,
+    rank: i + 1,
+  }));
 }
 
 export async function runLinkedInDrafter(
@@ -424,35 +582,37 @@ export async function runLinkedInDrafter(
   const ai = getAiClient();
   const papersJson = JSON.stringify(papers, null, 2);
 
-  const input = `Using the curated Top 10 frontier research papers below, write BOTH:
-1. A compelling LinkedIn companion feed post (feedPost):
-   - Open with a sharp 1-2 line hook (under 200 characters) that earns the click on "...see more" on LinkedIn.
-   - Briefly highlight the overarching convergence theme linking the topics (Networking, Cybersecurity, Zero-Day Vulnerabilities, Data Breaches, Machine Learning, AI & LLMs, Quantum).
-   - Preview 4 standout highlights from different domains in crisp single-line bullets without markdown bold asterisks (**).
-   - End with a thoughtful executive question inviting CTOs and architects to weigh in.
-   - Do NOT append any signature or author signoff (e.g. do NOT end with "— Name"). The post will be published natively from the author's own account.
-   - Keep feedPost between 1,100 and 1,800 characters (clean line breaks, zero fluff, zero fake hype emojis).
+  const input = `Using the curated research papers below (${papers.length} verified items), write BOTH:
+1. A crisp LinkedIn companion feed post (feedPost):
+   - Open with a clear 1-line factual hook (under 180 characters). No hype.
+   - Briefly state the practical takeaway linking the items in 1-2 short sentences.
+   - List 3-4 standout items as short single-line bullets (no markdown **asterisks**). Include the exact original article URL right under or at the end of each highlighted item, OR include a clean "Sources:" block at the bottom with the original article URLs.
+   - End with one direct, practical question for engineers and leaders.
+   - Do NOT append any author signoff or signature line.
+   - Keep feedPost crisp and scannable (900 to 1,700 characters total).
 
-2. A complete authoritative LinkedIn Pulse long-form article:
-   - articleHeadline: compelling editorial title (max 95 chars)
-   - articleSubtitle: sharp deck line (max 160 chars)
-   - readTimeMinutes: realistic integer (6-10)
-   - openingEssay: 2-3 cohesive paragraphs framing why these 10 publications matter together right now (plain text paragraphs separated by \\n\\n)
-   - sections: exactly 10 structured items matching ranks 1-10 with heading, citationLine (authors · venue · date), exact url, summary (2-3 crisp sentences), and takeaways (2 concrete executive bullet points each)
-   - closingReflection: short closing synthesis paragraph
-   - discussionPrompt: a single crisp closing question for LinkedIn comments
-   - hashtags: 5-7 relevant technical hashtags without leading # (e.g., "Networking", "Cybersecurity", "ZeroDay", "DataBreach", "MachineLearning", "LLM", "GenerativeAI", "QuantumComputing")
+2. A clear, concise LinkedIn Pulse long-form article:
+   - articleHeadline: direct factual editorial title (max 90 chars)
+   - articleSubtitle: plain 1-sentence deck line (max 150 chars)
+   - readTimeMinutes: realistic integer (4-10)
+   - openingEssay: 1-2 short, plain paragraphs explaining what happened and why engineers should care (plain text paragraphs separated by \\n\\n)
+   - sections: exactly ${papers.length} structured items matching ranks 1-${papers.length} with heading, citationLine (authors · venue · date), exact original article url, summary (2-3 short plain technical sentences explaining what was found and how it works), and takeaways (2 concrete, practical actions engineers can take)
+   - closingReflection: 2-3 plain sentences wrapping up the main technical point
+   - discussionPrompt: one direct question for comments
+   - hashtags: 5-6 relevant technical hashtags without leading #
 
-Author persona / voice: ${authorName || 'Principal Technology Leader'}
-Desired tone: ${tone || 'Executive CTO — incisive, technically grounded, editorial, zero buzzword fluff.'}
+${WRITING_STYLE_RULES}
 
-CURATED TOP 10 PAPERS:
+Author persona: ${authorName || 'Principal Technology Leader'}
+Desired tone: ${stripEmDashes(tone || 'Executive CTO: clear, direct, technically grounded, plain English.')}
+
+CURATED PAPERS:
 ${papersJson}`;
 
   const interaction = await withRetry(() => ai.interactions.create({
     model: getDrafterModel(),
     system_instruction:
-      'You are a Principal CTO ghostwriter crafting publication-ready LinkedIn feed posts and Pulse articles. Preserve every verified source URL exactly. Output clean plain prose (no markdown **asterisks** in feedPost). Return strictly valid JSON.',
+      'You are a senior engineer writing crisp, direct LinkedIn posts and articles. Write plain technical prose with zero jargon, zero hype, and zero em-dashes ("—"). Preserve every original article URL exactly and include original article links in feedPost. Return strictly valid JSON.',
     input,
     store: false,
     response_format: {
@@ -512,21 +672,21 @@ ${papersJson}`;
     'LinkedIn drafter did not return valid JSON.',
   );
 
-  return {
+  return sanitizeDraft({
     ...parsed,
-    readTimeMinutes: Math.max(4, Math.min(15, Number(parsed.readTimeMinutes) || 7)),
+    readTimeMinutes: Math.max(3, Math.min(15, Number(parsed.readTimeMinutes) || 6)),
     sections: (parsed.sections || []).map((sec, i) => ({
       ...sec,
       rank: i + 1,
       domain: normalizeDomain(sec.domain),
-      url: sanitizeExternalUrl(sec.url) || papers[i]?.url || 'https://arxiv.org',
+      url: sanitizeExternalUrl(sec.url) || papers[i]?.url || '',
       takeaways: Array.isArray(sec.takeaways) ? sec.takeaways.slice(0, 3) : [],
     })),
     hashtags: Array.isArray(parsed.hashtags)
       ? parsed.hashtags.map((h) => h.replace(/^#+/, '').trim()).filter(Boolean).slice(0, 8)
       : ['Networking', 'Cybersecurity', 'MachineLearning', 'QuantumComputing'],
     coverImageUrl: coverImageUrl || COVER_OPTIONS[0].url,
-  };
+  });
 }
 
 export async function runRejectionCoach(
@@ -578,8 +738,10 @@ Provide:
 
   return {
     reason: feedback,
-    summary: parsed.summary,
-    recommendations: Array.isArray(parsed.recommendations) ? parsed.recommendations.slice(0, 5) : [],
+    summary: stripEmDashes(parsed.summary),
+    recommendations: Array.isArray(parsed.recommendations)
+      ? parsed.recommendations.map((r) => stripEmDashes(r)).slice(0, 5)
+      : [],
     createdAt: new Date().toISOString(),
   };
 }
@@ -591,12 +753,14 @@ export async function runDraftRevision(
   tone: string,
 ): Promise<LinkedInDraft> {
   const ai = getAiClient();
-  const input = `Revise the LinkedIn companion feed post and long-form Pulse article strictly addressing the reviewer feedback below. Preserve all verified source URLs and paper ranks (1-10).
+  const input = `Revise the LinkedIn companion feed post and long-form Pulse article strictly addressing the reviewer feedback below. Preserve all verified original article URLs and paper ranks.
+
+${WRITING_STYLE_RULES}
 
 REVIEWER FEEDBACK TO APPLY:
 "${feedback}"
 
-TONE: ${tone || 'Executive CTO — incisive, technically grounded, zero buzzword fluff.'}
+TONE: ${stripEmDashes(tone || 'Executive CTO: clear, direct, technically grounded, plain English.')}
 
 CURRENT DRAFT:
 ${JSON.stringify(currentDraft, null, 2)}
@@ -604,12 +768,12 @@ ${JSON.stringify(currentDraft, null, 2)}
 CURATED PAPERS REFERENCE:
 ${JSON.stringify(papers, null, 2)}
 
-Return the complete revised JSON draft matching the exact schema.`;
+Make sure feedPost includes the original article URL(s) and contains zero em-dashes ("—"). Return the complete revised JSON draft matching the exact schema.`;
 
   const interaction = await withRetry(() => ai.interactions.create({
     model: getDrafterModel(),
     system_instruction:
-      'You are a senior technology editor revising a LinkedIn post and Pulse article per reviewer feedback. Keep verified URLs unchanged, avoid markdown bold asterisks inside feedPost, and never append any author signature line (e.g. "— Name") to feedPost. Return strictly valid JSON.',
+      'You are a senior technical editor revising a LinkedIn post and Pulse article per reviewer feedback. Keep verified original URLs unchanged, include links in feedPost, avoid markdown asterisks, never append an author signature line, and NEVER use em-dashes ("—"). Return strictly valid JSON.',
     input,
     store: false,
     response_format: {
@@ -669,21 +833,21 @@ Return the complete revised JSON draft matching the exact schema.`;
     'Could not parse revised LinkedIn draft.',
   );
 
-  return {
+  return sanitizeDraft({
     ...parsed,
-    readTimeMinutes: Math.max(4, Math.min(15, Number(parsed.readTimeMinutes) || 7)),
+    readTimeMinutes: Math.max(3, Math.min(15, Number(parsed.readTimeMinutes) || 6)),
     sections: (parsed.sections || []).map((sec, i) => ({
       ...sec,
       rank: i + 1,
       domain: normalizeDomain(sec.domain),
-      url: sanitizeExternalUrl(sec.url) || papers[i]?.url || 'https://arxiv.org',
+      url: sanitizeExternalUrl(sec.url) || papers[i]?.url || '',
       takeaways: Array.isArray(sec.takeaways) ? sec.takeaways.slice(0, 3) : [],
     })),
     hashtags: Array.isArray(parsed.hashtags)
       ? parsed.hashtags.map((h) => h.replace(/^#+/, '').trim()).filter(Boolean).slice(0, 8)
       : currentDraft.hashtags,
     coverImageUrl: currentDraft.coverImageUrl,
-  };
+  });
 }
 
 export interface RawPodcastScript {

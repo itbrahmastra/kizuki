@@ -16,6 +16,7 @@ import type {
   WorkflowRun,
 } from './src/shared/types.ts';
 import { SOURCE_TOPICS } from './src/shared/types.ts';
+import { getTimeframeWindow, stripEmDashes } from './src/shared/dateWindow.ts';
 import {
   SESSION_COOKIE_NAME,
   STATE_COOKIE_NAME,
@@ -106,9 +107,14 @@ function buildLinkedInApiPayload(
   const hashtagTail = draft.hashtags
     .map((h) => `#${h.replace(/^#+/, '').replace(/\s+/g, '')}`)
     .join(' ');
-  const fullCommentary = draft.feedPost.includes('#')
-    ? draft.feedPost.trim()
-    : `${draft.feedPost.trim()}\n\n${hashtagTail}`.trim();
+  const safeTopUrl = sanitizeExternalUrl(topPaperUrl);
+  let commentaryBody = stripEmDashes(draft.feedPost.trim());
+  if (safeTopUrl && !commentaryBody.includes('http://') && !commentaryBody.includes('https://')) {
+    commentaryBody = `${commentaryBody}\n\nOriginal article:\n${safeTopUrl}`;
+  }
+  const fullCommentary = commentaryBody.includes('#')
+    ? commentaryBody
+    : `${commentaryBody}\n\n${hashtagTail}`.trim();
 
   return {
     author: authorUrn,
@@ -531,11 +537,11 @@ app.post('/api/workflow/run', async (req, res) => {
   const timeframe =
     typeof body.timeframe === 'string' && body.timeframe.trim()
       ? body.timeframe.trim().slice(0, 80)
-      : 'past 12 months (2025–2026)';
+      : 'past 12 months';
   const tone =
     typeof body.tone === 'string' && body.tone.trim()
-      ? body.tone.trim().slice(0, 140)
-      : 'Principal CTO — incisive, technically grounded, zero buzzword fluff';
+      ? stripEmDashes(body.tone.trim().slice(0, 140))
+      : 'Executive CTO: clear, direct, technically grounded, plain English';
   const authorName =
     typeof body.authorName === 'string' ? body.authorName.trim().slice(0, 100) : 'Technology Leader';
   const coverImageUrl =
@@ -624,9 +630,18 @@ app.post('/api/workflow/run', async (req, res) => {
     );
     emitNode('join_scouts', 'completed', `Merged ${dedupedSources.length} unique verified sources.`);
 
-    emitNode('top10_curator', 'running', 'Ranking and selecting definitive top 10 papers...');
-    const papers = await runTop10Curator(netSec, aiQuantum, focusPrompt);
-    emitNode('top10_curator', 'completed', `Selected ${papers.length} publications across target domains.`);
+    const window = getTimeframeWindow(timeframe);
+    emitNode(
+      'top10_curator',
+      'running',
+      `Filtering publications strictly between ${window.startIso} and ${window.endIso}...`,
+    );
+    const papers = await runTop10Curator(netSec, aiQuantum, focusPrompt, timeframe);
+    emitNode(
+      'top10_curator',
+      'completed',
+      `Selected ${papers.length} verified publications from ${window.startIso} to ${window.endIso}.`,
+    );
 
     checkAborted();
     emitNode('linkedin_drafter', 'running', 'Drafting executive feed post & Pulse article...');

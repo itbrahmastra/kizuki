@@ -29,6 +29,7 @@ import {
   getHostname,
   safeHref,
 } from '../utils/formatting.ts';
+import { stripEmDashes } from '../shared/dateWindow.ts';
 import { getDomainBadgeClass } from './TopPapersView.tsx';
 
 interface LinkedInPreviewProps {
@@ -57,18 +58,29 @@ export function LinkedInPreview({
   const [previewModeByRank, setPreviewModeByRank] = useState<Record<number, 'card' | 'text'>>({});
   const [imageError, setImageError] = useState<Record<string, boolean>>({});
 
+  const fullFormattedFeedPost = formatFeedPostText(draft, {
+    boldHook: false,
+    includeHashtags: true,
+    includeSources: true,
+    papers,
+  });
   const foldThreshold = viewport === 'mobile' ? 140 : 220;
-  const shouldTruncate = draft.feedPost.length > foldThreshold && !feedExpanded;
+  const shouldTruncate = fullFormattedFeedPost.length > foldThreshold && !feedExpanded;
   const visibleFeedText = shouldTruncate
-    ? draft.feedPost.slice(0, foldThreshold).replace(/\s+\S*$/, '')
-    : draft.feedPost;
+    ? fullFormattedFeedPost.slice(0, foldThreshold).replace(/\s+\S*$/, '')
+    : fullFormattedFeedPost;
 
   const formattedHashtags = draft.hashtags
     .map((h) => `#${h.replace(/^#+/, '').replace(/\s+/g, '')}`)
     .join(' ');
 
   const handleCopyPost = async () => {
-    const text = formatFeedPostText(draft, { boldHook: true, includeHashtags: true });
+    const text = formatFeedPostText(draft, {
+      boldHook: false,
+      includeHashtags: true,
+      includeSources: true,
+      papers,
+    });
     const ok = await copyTextReliable(text);
     if (ok) {
       setCopiedPost(true);
@@ -450,7 +462,7 @@ export function LinkedInPreview({
                       </div>
                     </div>
                     <div className="px-4 pb-3 text-xs sm:text-[13px] text-[#191919] leading-relaxed whitespace-pre-wrap break-words font-sans">
-                      {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
+                      {fullFormattedFeedPost}
                     </div>
                     {topPaperUrl && (
                       <a
@@ -500,7 +512,7 @@ export function LinkedInPreview({
                   </article>
                 ) : (
                   <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
-                    {formatFeedPostText(draft, { boldHook: true, includeHashtags: true })}
+                    {fullFormattedFeedPost}
                   </div>
                 )}
               </div>
@@ -675,7 +687,7 @@ export function LinkedInPreview({
                       LinkedIn 1st Comment Source Pack
                     </h4>
                     <p className="text-xs text-slate-500">
-                      Formatted list of all 10 verified citations to paste as your first comment on LinkedIn to avoid reach penalties.
+                      Formatted list of all {papers.length || draft.sections.length} verified original article links to paste as your first comment on LinkedIn.
                     </p>
                   </div>
                   <button
@@ -737,10 +749,10 @@ export function LinkedInPreview({
                     </button>
                   </>
                 )}
-                {!shouldTruncate && !draft.feedPost.includes('#') && formattedHashtags && (
+                {!shouldTruncate && !fullFormattedFeedPost.includes('#') && formattedHashtags && (
                   <div className="mt-3 text-[#0A66C2] font-medium">{formattedHashtags}</div>
                 )}
-                {feedExpanded && draft.feedPost.length > foldThreshold && (
+                {feedExpanded && fullFormattedFeedPost.length > foldThreshold && (
                   <div className="mt-2">
                     <button
                       type="button"
@@ -773,7 +785,7 @@ export function LinkedInPreview({
               {/* Reaction summary row */}
               <div className="px-4 py-2 flex items-center justify-between text-xs text-[#666666] border-b border-[#EFECE6]">
                 <span>Preview layout · interactions disabled</span>
-                <span className="tabular-nums">10 curated papers</span>
+                <span className="tabular-nums">{papers.length || draft.sections.length} curated papers</span>
               </div>
 
               {/* Action bar */}
@@ -841,7 +853,7 @@ export function LinkedInPreview({
 
                 {/* Opening Essay */}
                 <div className="editorial-prose max-w-[65ch] text-[16px] text-slate-800 leading-[1.72]">
-                  {draft.openingEssay
+                  {stripEmDashes(draft.openingEssay)
                     .split(/\n{2,}/)
                     .map((para) => para.trim())
                     .filter(Boolean)
@@ -850,7 +862,7 @@ export function LinkedInPreview({
                     ))}
                 </div>
 
-                {/* 10 Curated Paper Sections */}
+                {/* Curated Paper Sections */}
                 <div className="divide-y divide-slate-200">
                   {draft.sections.map((sec) => {
                     const href = safeHref(sec.url);
@@ -864,13 +876,13 @@ export function LinkedInPreview({
                             {sec.domain}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span>{sec.citationLine}</span>
+                          <span>{stripEmDashes(sec.citationLine)}</span>
                         </div>
                         <h3 className="font-serif text-xl font-semibold text-slate-900 leading-snug">
-                          {sec.heading}
+                          {stripEmDashes(sec.heading)}
                         </h3>
                         <p className="text-[15px] text-slate-700 leading-[1.68] max-w-[65ch]">
-                          {sec.summary}
+                          {stripEmDashes(sec.summary)}
                         </p>
                         {sec.takeaways.length > 0 && (
                           <ul className="space-y-1.5 pt-1 max-w-[65ch]">
@@ -879,7 +891,7 @@ export function LinkedInPreview({
                                 key={idx}
                                 className="text-sm text-slate-700 leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-slate-400"
                               >
-                                {point}
+                                {stripEmDashes(point)}
                               </li>
                             ))}
                           </ul>
@@ -890,10 +902,10 @@ export function LinkedInPreview({
                               href={href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0A66C2] hover:underline"
+                              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0A66C2] hover:underline break-all"
                             >
-                              Read original publication ({getHostname(href)})
-                              <ExternalLink className="w-3 h-3" />
+                              {href}
+                              <ExternalLink className="w-3 h-3 shrink-0" />
                             </a>
                           </div>
                         )}
@@ -905,10 +917,10 @@ export function LinkedInPreview({
                 {/* Closing */}
                 <footer className="pt-6 border-t border-slate-200 space-y-4 max-w-[65ch]">
                   <p className="text-[15px] text-slate-800 leading-[1.72]">
-                    {draft.closingReflection}
+                    {stripEmDashes(draft.closingReflection)}
                   </p>
                   <p className="text-[15px] font-medium text-slate-900 leading-relaxed">
-                    {draft.discussionPrompt}
+                    {stripEmDashes(draft.discussionPrompt)}
                   </p>
                   <div className="text-sm text-[#0A66C2] font-medium pt-1">
                     {formattedHashtags}

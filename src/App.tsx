@@ -48,10 +48,10 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const [timeframe, setTimeframe] = useState('past 12 months (2025–2026)');
+  const [timeframe, setTimeframe] = useState('past 12 months');
   const [focusPrompt, setFocusPrompt] = useState('');
   const [tone, setTone] = useState(
-    'Executive CTO — incisive, technically grounded, zero buzzword fluff',
+    'Executive CTO: clear, direct, technically grounded, plain English',
   );
   const [isRunning, setIsRunning] = useState(false);
   const [runError, setRunError] = useState<string | null>(null);
@@ -347,6 +347,7 @@ export default function App() {
               nodes={nodes}
               savedRuns={savedRuns}
               activeRunId={activeRun?.id || null}
+              paperCount={activeRun?.papers.length}
               onChangeTimeframe={setTimeframe}
               onChangeFocusPrompt={setFocusPrompt}
               onChangeTone={setTone}
